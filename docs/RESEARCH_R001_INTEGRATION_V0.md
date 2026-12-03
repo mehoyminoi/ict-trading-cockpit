@@ -117,9 +117,9 @@ precommitted descriptive experiment and dependence-aware comparisons. No UI prer
 
 ## Executed validation
 
-79 focused cases PASS, including actual CLI round-trip from provider CSV to inventory and
+81 focused cases PASS, including actual CLI round-trip from provider CSV to inventory and
 reproduction, negative outcomes, future mutation, DST, zero-event/missing/closed/unknown
 days, shortened sessions, partition censoring, expiry, invalid grid, mixed contracts, raw
-encoding rejection and tampering. Full regression: 1,411 PASS / 130 isolated modules /
-106.70 seconds / four workers; no failures, errors, skips or timeouts. No market-data
+encoding rejection and tampering. Full regression: 1,413 PASS / 130 isolated modules /
+109.12 seconds / four workers; no failures, errors, skips or timeouts. No market-data
 quality or human usability acceptance inferred. Original d89 recovery separately passed 43.

@@ -225,3 +225,16 @@ def test_calendar_weekend_enumeration_and_missing_whole_day():
     r=f.evaluate(b,d)
     assert [x['status'] for x in r['days']]==['eligible','closed','closed','excluded_missing_detection']
     assert len(r['days'][-1]['missing_detection_bars'])==14
+
+
+@pytest.mark.parametrize('provider_input',[False,True])
+def test_nanosecond_timestamp_is_not_silently_truncated(provider_input):
+    if provider_input:
+        raw,m=provider()
+        with pytest.raises(ValueError):
+            db.ingest(raw.replace(b'13:45:00Z',b'13:45:00.000000001Z'),m)
+    else:
+        b,d=fixture()
+        raw=bytes.fromhex(b['source_hex']).replace(b'13:45:00+',b'13:45:00.000000001+')
+        with pytest.raises(ValueError):
+            f.evaluate(research.make_dataset(raw,b['metadata']),d)

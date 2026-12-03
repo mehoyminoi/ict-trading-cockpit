@@ -3,6 +3,8 @@
 No strategy, fills, statistical inference, database, or adopted Trade Plan effects.
 Calendar and contract facts are attested inputs, never guessed from available bars.
 """
+import csv
+import io
 from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal, localcontext
 from hashlib import sha256
@@ -32,6 +34,11 @@ def validate_nq(bundle, interval=300):
             or m['adjustment'] != 'unadjusted' or m['price_unit'] != 'index_points'
             or m['timestamp_semantics'] != 'bar_open' or m['interval_seconds'] != interval):
         raise ValueError('Requires unadjusted individual NQ contract, index_points, bar_open and declared interval')
+    # datetime truncates nanoseconds; reject sub-microsecond off-grid input before normalization.
+    for row in csv.DictReader(io.StringIO(bytes.fromhex(bundle['source_hex']).decode('utf-8-sig'))):
+        fraction = re.search(r'[.,](\d+)', row['timestamp'])
+        if fraction and any(c != '0' for c in fraction.group(1)):
+            raise ValueError('Subsecond bar-open timestamps are off grid')
     for b in bars:
         if b.start.second or b.start.microsecond or (b.start.minute * 60) % interval:
             raise ValueError('Bar start must be on the UTC interval grid')

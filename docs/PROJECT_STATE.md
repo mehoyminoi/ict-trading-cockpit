@@ -12,8 +12,8 @@ outcome-independent first selection. No DB/schema/Trade Plan/UI/execution change
 See [R001 integration](RESEARCH_R001_INTEGRATION_V0.md) and
 [data feasibility](RESEARCH_DATA_FEASIBILITY_V0.md) for exact implemented/proposed boundaries.
 
-Validation: **79 focused tests PASS**; full module-isolated suite **1,411 PASS across
-130 modules**, 106.70s, four workers, no failures/errors/skips/timeouts; collected counts
+Validation: **81 focused tests PASS**; full module-isolated suite **1,413 PASS across
+130 modules**, 109.12s, four workers, no failures/errors/skips/timeouts; collected counts
 match JUnit results and all subprocess exits are zero. Python 3.12.16/PySide6 6.12.1/pytest
 9.2.0. All new numerical evidence is synthetic. No new operator test requested or claimed.
 Historical 281–370 and separately published #117 371–373 acceptance remain unchanged.

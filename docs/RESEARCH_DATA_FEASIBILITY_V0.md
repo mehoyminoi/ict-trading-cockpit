@@ -10,7 +10,8 @@ Prefer **Databento GLBX.MDP3, raw-symbol contract-specific OHLCV-1m**, aggregate
 5m with retained bytes. Begin with ONE ordinary session, then five contiguous sessions;
 expand only after ingestion/calendar/contract QA. Example outcome-independent pilot:
 NQH4 March 4–8, 2024, full sessions (confirm raw symbol mapping/expiry/calendar in vendor
-metadata). Add separately documented DST/holiday/roll boundary samples. This tiny sample
+metadata). Treat pilot dates and any inspected outcomes as development/QA, not untouched evaluation.
+Add separately documented DST/holiday/roll boundary samples. This tiny sample
 verifies mechanics, not effect size, statistical power or trading efficacy.
 
 Larger candidate: 2020–2025, ~1,512 ordinary sessions, partitioned by raw quarterly contract
