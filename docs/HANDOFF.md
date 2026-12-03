@@ -1,3 +1,29 @@
+# Active handoff — Directive 002 (2026-12-03)
+
+Read the leading checkpoint in [PROJECT_STATE.md](PROJECT_STATE.md) first. It reconciles
+verified main `0a10928`, draft/unmerged #116/#117, historical operator acceptance and Trial B
+limits. Current local work is `feature/research-reproducibility-v0`, based on main.
+No existing draft or user data is modified. Schema 53 / Alpha 0.7 unchanged.
+
+The current frontier is empirical research and narrow workflow utility, with routine
+engineering delegated. Follow [RESEARCH_REPRODUCIBILITY_V0.md](RESEARCH_REPRODUCIBILITY_V0.md)
+for implemented contracts and the next Methodology / Design-Roadmap boundary. Historical
+frontier statements below are not current priorities. Existing source precedence applies.
+
+Use focused source/requirements/tests by default; escalate to applicable architecture,
+persistence, provenance, safety, definition and supersession records for cross-owner or
+contract changes and conflicts. Run focused tests during work, affected subsystem tests
+at integration, full regression at acceptance/merge boundaries or earlier for high risk.
+Prefer automated numerical/behavioral/interface checks. Manual acceptance targets actual
+interpretation, usability or unavailable real-environment behavior; never invent a PASS.
+This updates the older blanket manual-check/small-slice wording below under Directive 002.
+
+Completion reports give implemented behavior, executed evidence/limits, operator acceptance,
+canonical documentation/roadmap changes, exact Git state and next checkpoint. Preserve
+explicit publication and merge boundaries. No artificial repeat smoke campaign is required.
+
+## Historical handoff below
+
 # ICT Trading Cockpit — Handoff Protocol
 
 ## Current checkpoint — consolidated main baseline

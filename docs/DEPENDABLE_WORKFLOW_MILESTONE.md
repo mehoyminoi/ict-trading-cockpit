@@ -1,3 +1,19 @@
+## Current readiness clarification — 2026-12-03
+
+Directive 002 prioritizes reproducible empirical research and a narrowly useful trading
+workflow. Historical mechanics/operator passes below remain valid in their stated scope;
+they do not establish routine whole-loop readiness. Trial B exposed Review orientation
+and evidence-presentation gaps and stopped before Review-to-Study. Use PROJECT_STATE.md
+for the active checkpoint and RESEARCH_REPRODUCIBILITY_V0.md for the current batch.
+
+Exit evidence must include reproducible source/definition/results for a bounded research
+question and useful retrieval of preparation, revisions, decisions and uncertainty. Count
+No Trade/Stand Down as valid outcomes. Reserve operator review for natural usability and
+interpretation; automate repeatable mechanics. Do not require broad platform completion,
+full process editing or speculative analytics before a useful bounded experiment.
+
+## Historical milestone record
+
 # Dependable personal Study/TDA/Watch milestone
 
 Accepted priority, 2026-10-30: deliver a dependable personal cockpit integrated into the operator's daily routine before allocating substantial effort to exploratory features. Preserve the accepted design language and friction improvements where they materially support correct work; visual polish is not the release criterion.

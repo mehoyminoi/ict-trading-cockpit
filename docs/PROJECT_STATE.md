@@ -1,3 +1,81 @@
+## 2026-12-03 — Directive 002 implementation realignment (local)
+
+Verified GitHub main remains `0a10928b3200490848816f1653920446b31db250`.
+Only open PRs are #116 (`6cedf5d1b4e812a70ff1bf1dcf31631bd4b1cdb8`, design/discovery)
+and #117 (`a9974f667807f3c3399a595e5923887e1f586d11`, manual Replay reference), both draft,
+unmerged and based on main. No retarget, merge, publication or modification to either.
+#117's guide/head records operator 371–373 PASS; its PR body still says NOT TESTED.
+That metadata discrepancy is recorded, not silently changed. Main's historical gate is
+1,332 automated PASS and operator 281–370 PASS; those are not fresh executions.
+
+The new local branch `feature/research-reproducibility-v0` is based directly on verified
+main, not either draft. Fresh checkout; prior feature work and user workspaces untouched.
+Schema 53 / Alpha 0.7 unchanged. No adopted process, financial rule or execution permission
+changes. See [research boundary](RESEARCH_REPRODUCIBILITY_V0.md) for implemented ownership,
+input/experiment contracts, recovery commands and remaining methodology decisions.
+
+**Current frontier:** empirical research utility and a narrowly useful operating/learning
+workflow. Existing Study capture/resumption, versioned interpretations, AMDX, predicates,
+Replay and review history are retained. Bounded technical/operator acceptance does not
+establish full TDA/Watch readiness. PR #116 preserves accepted design clarifications and
+candidate W0–W7 responsibilities; it remains independently unmerged. Responsive workspace
+geometry and configurable revision-defined decks govern; fixed timeframes/aspect ratios
+are examples, not permanent requirements. Progressive synthesis must preserve operator
+interpretation and uncertainty, not invent market inference.
+
+**Trial B evidence (operator reports in this conversation, not local DB inspection):**
+manual clock advancement worked; preparation was recoverable but clipped/dense; a free-text
+window did not expire as a timed condition; Review's Observed channel was mistaken for
+lost Expected AMDX; transition reasons were not surfaced in the Watch observation panel.
+The last two source paths were inspected at #117's head. Guidance contributed: the outcome
+was directed into a transition-reason field and Expected/Observed was initially unexplained.
+Trial B stopped at Review, unconcluded; Review-to-Study and exact restart remain unverified.
+No strategy validity or whole-loop PASS follows. DOL horizon is independent of an entry
+window; the NYAM entry window does not imply an exit/target deadline. Lower-timeframe
+switching remains a candidate-procedure research question, not an adopted condition.
+
+**Implemented locally:** strict source-preserving OHLCV ingestion, audit and reproducible
+descriptive forward-close experiments, explicit retrospective outcomes, closed-bar access,
+partition boundaries, no-overwrite artifacts and CLI verification. No real market dataset
+was supplied or fetched; all new numerical verification uses visibly synthetic data.
+No automatic experiment result is promoted into existing evidence/competency/authorization.
+
+**Fresh validation:** 1,375 tests PASS across 129 isolated module processes in 109.15s,
+four workers, offscreen; collected/JUnit counts agree, all exits zero, no failures/errors/
+skips/timeouts. Python 3.12.16 / PySide6 6.12.1 / pytest 9.2.0. This is a complete module-
+isolated run, not a single-process Qt run. New research module: 43 PASS, including real
+CLI subprocess ingest/run/recompute and independent numerical/contamination checks.
+The initial cumulative run had 1,371 passes and two failures (unavailable local-only schema
+commits `590e31c`/`e9dd0db`). Tests now pin published v52 `5a6df7b2c530f654eeb779ab2e90e99ff6f5a791`
+and v51 `93ce461ef43bf35469fdd6d30dabc778743273fa`, assert their versions and retain all
+migration/rollback/reader-barrier assertions. No original local-object recovery is claimed.
+
+Native Help roadmap was rendered in the real Qt dialog and inspected at 760x650; content
+loading verified. No other UI behavior changed or is newly accepted. Python 3.10 grammar,
+changed Markdown fences/conflict markers, 11 relative links and diff whitespace pass.
+Existing application Python/schema/Trade Plan and smoke-result files remain unchanged.
+No new operator acceptance is requested for this CLI/tooling batch. No real market-data,
+large-file performance, provider correctness or full operating-workflow acceptance claimed.
+
+**Recovery / publication:** local commit on the named feature branch; use `git log -1`
+for its exact SHA. Source baseline is pinned above. New files live in this Git repository,
+not user workspaces. Install with `python -m pip install -e '.[dev]'`; focused command is
+`python -m pytest tests/test_research.py -q`. Full acceptance used one pytest subprocess per
+`tests/test_*.py` module, comparing their JUnit case totals with `pytest --collect-only -q`;
+retain full Git history because migration tests load published historical sources.
+For a clean reconstruction, start from main's pinned SHA and apply this batch's commit or
+provided Git bundle. Research dataset/result verification commands are in the linked guide.
+No branch push, PR creation/update, merge, rebase or user-data operation was performed.
+Publication remains a separate explicit checkpoint under the preserved repository boundary.
+
+**Next authorized work:** source-specific ingestion proof and a bounded research question
+when Methodology supplies/identifies its definition and source basis; engineering may
+prepare routine work autonomously. Coordinate content/UX with Design/Roadmap through this
+canonical checkpoint, not a parallel master specification. Useful manual acceptance is
+reserved for actual interpretive/experiential questions; do not repeat automated CLI or
+historical smoke steps. New external spending, financial meaning, irreversible changes,
+and publication/merging of restricted work still require explicit authority.
+
 ## Current checkpoint — consolidated main baseline
 
 PRs **#76–115 are merged into main** in dependency order with 40 merge commits, under explicit operator authorization. Final code merge: `4242c157c77b1cbc88c9ae3d3a1ffe0b358f69db`; tree: `169ac1902902497181a8d2b6227067a186d197a4`, exactly equal to accepted #115 `6a5605f5137d4b92597b9be75495bd546f0320af`. Every intermediate tree and both parents were verified; a final audit confirmed all PRs closed/merged into main and all 40 source branches retained. No rebase, squash, branch deletion or gate override occurred. See `CONSOLIDATION_PLAN_V0.md` for the frozen heads and actual merge record.

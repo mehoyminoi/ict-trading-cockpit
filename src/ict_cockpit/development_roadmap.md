@@ -4,7 +4,7 @@
 
 Development status only — separate from your study progress, trade plan and competency assessments. This is a snapshot shipped with your installed version, not a live GitHub tracker.
 
-**Updated:** 2026-11-01 · accepted stack consolidated on main.
+**Updated:** 2026-12-03 · local Directive 002 research batch; not yet published.
 
 ## Accepted — foundations you have exercised
 
@@ -20,22 +20,39 @@ Development status only — separate from your study progress, trade plan and co
 - **Recent correction:** review redo and the brief missing-Observation highlight passed operator checks.
 - **TDA → Watch journey:** implemented and developer-tested (two end-to-end checks); operator 366–368 PASS for the normal handoff, contextual capture/analysis return and restart. The portable chart-facing Study Find capture also works very well in practical use. Everyday launch and durable recovery are also accepted within their documented scope.
 
-Accepted means the stated behavior passed its review. This stack is now merged; final styling, every future feature and suite-wide coverage of local refinements remain separate.
+Accepted means only the stated behavior passed its review. Main contains the consolidated stack, but complete analytical TDA content and routine whole-loop usability remain unestablished. Operational readability and low interaction cost are functional requirements, not merely final styling.
 
-## In progress — keep the forest in view
+## In progress — empirical research and a narrowly useful workflow
 
-**Routine use and observation:** use the consolidated Study / TDA / Watch baseline to identify the next meaningful friction point. No new product slice is currently in implementation.
+**Implemented locally:** source-preserving historical-bar ingestion and reproducible
+versioned descriptive experiments. Automated verification uses synthetic data; no real
+market conclusions, adopted strategy or full operational readiness are claimed.
 
-**Current operator check:** none pending. No repeat Study, journey, recovery or launch exercise is requested for consolidation. Keep using the existing durable workspace.
+**Current operator check:** none requested. Trial B demonstrated partial continuity,
+but dense/clipped Review presentation, distinct AMDX channels and separated transition
+notes obstructed review. Review-to-Study was not completed. Prior smoke passes stand.
 
-## Next — remaining workflow milestones
+**Repository boundary:** #116 design/discovery and #117 manual Replay reference remain
+separate draft PRs. #117 operator 371–373 PASS; it is not part of main. This local roadmap
+is a development checkpoint, not evidence of either draft being merged.
 
-1. **Adopt the main baseline:** follow the main sync guide while preserving local notes and existing workspace data.
-2. **Routine-use refinement:** prioritize observed navigation, status feedback, chart-facing controls and keyboard friction; choose a bounded next change from practical evidence.
+## Next — shortest useful sequence
+
+1. Select one Methodology-defined question and a licensed historical data sample. Validate
+   source timing, contract/roll semantics, coverage and availability; no vendor chosen yet.
+2. Run auditable measurements with explicit partitions and lookahead controls. Keep
+   hypotheses, retrospective labels and prospective evidence distinct.
+3. Connect useful results to existing Study investigations and make original preparation,
+   current interpretation and decisions readable in Review. Preserve separate AMDX judgments.
+4. Freeze a candidate protocol before prospective forward evaluation. Execution remains
+   a separate safety milestone; no trading permission follows from research output.
+
+Routine engineering and mechanical verification are delegated. Human review remains for
+methodological meaning and genuine experiential use, not repetitive button checks.
 
 ## Deferred — retained without blocking the core
 
-- Advanced competency analytics and empirical recommendations for what to study next.
+- Automated competency scoring and empirical recommendations; basic reproducible research is now active.
 - Full investigation lifecycle / deliberate revision of stable answers.
 - Chart reconstruction, replay drills and deeper external integrations.
 - Broad visual themes, configurable shortcuts and multi-monitor companion refinement.

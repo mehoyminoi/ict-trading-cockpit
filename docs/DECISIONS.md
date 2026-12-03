@@ -1005,3 +1005,24 @@ Developer implementation contract for the authorized daily-continuity work: a su
 ## 2026-10-31 — Explicit retained-workspace launch
 
 The existing durable Study workspace may be opened through shared application startup with an explicit path, retaining its database, media root, per-database settings and fixture provenance. Do not seed a new fixture, force Calendar, migrate the database or start a run merely by launching. The bounded route accepts only the recognized retained Study layout at the current schema; missing/unrecognized inputs fail without replacement. Keep ordinary no-option main's separate default-database behavior. This implements the integration assessment's next boundary, with operator 370 pending; it does not establish a generic new-workspace/import policy or remove environment eligibility checks. See `EXISTING_WORKSPACE_LAUNCH_V0.md`.
+
+## 2026-12-03 — Delegate engineering and establish an offline research boundary
+
+**Status:** Directive 002 accepted; first research implementation local, not published.
+**Decision:** prioritize reproducible empirical research and narrow workflow utility;
+retain existing owners, safety, historical provenance and meaningful manual acceptance.
+Use larger recoverable batches, focused implementation tests and cumulative acceptance
+validation. Automatable mechanics no longer require repeated operator smoke cycles.
+Methodology owns research meaning/adoption; Design/Roadmap owns fundamental product intent;
+engineering resolves routine implementation. No new rule, score or financial policy follows.
+
+The first batch adds strict CSV ingestion and a descriptive forward-close experiment under
+`analysis/research.py`, reusing the existing time owner. Immutable-by-publication JSON
+artifacts are offline inputs/results, not a parallel Study or competency database. Their
+hashes verify consistency, not authenticity or true historical availability. No schema
+migration or runtime behavior change. See `RESEARCH_REPRODUCIBILITY_V0.md`.
+
+**Supersedes:** mandatory operator coordination for routine engineering and repeated
+mechanical verification; not earlier safety/approval restrictions. Full graphical process
+editing, broad analytics and platform completeness are not prerequisites to a bounded,
+well-defined research experiment. PRs #116/#117 remain untouched and unmerged.

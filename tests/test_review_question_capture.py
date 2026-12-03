@@ -86,8 +86,10 @@ def test_no_selection_uses_existing_composer_and_does_not_save_review(cockpit, m
 
 
 def test_actual_v52_reader_barrier_and_rollback(tmp_path):
+    # Published v52 source; the former local-only 590e31c is absent from fresh clones.
     namespace={}
-    exec(subprocess.check_output(['git','show','590e31c:src/ict_cockpit/database/schema.py'],text=True),namespace)
+    exec(subprocess.check_output(['git','show','5a6df7b2c530f654eeb779ab2e90e99ff6f5a791:src/ict_cockpit/database/schema.py'],text=True),namespace)
+    assert namespace['CURRENT_SCHEMA_VERSION'] == 52
     c=sqlite3.connect(tmp_path/'migration.db');namespace['initialize_schema'](c)
     c.execute("INSERT INTO study_question VALUES ('q','p','{}')");c.commit()
     c.set_authorizer(lambda action,a,b,*_: sqlite3.SQLITE_DENY if action==sqlite3.SQLITE_PRAGMA and a=='user_version' and b=='53' else sqlite3.SQLITE_OK)

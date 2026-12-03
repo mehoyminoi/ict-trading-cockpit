@@ -1,3 +1,26 @@
+## Current priority clarification — Directive 002 (2026-12-03)
+
+Preserve the product mission while prioritizing empirical research and a narrowly useful
+Study/TDA/Watch workflow. Routine engineering, UX, testing and tooling decisions are
+delegated; prefer coherent recoverable batches and automated verification. Manual
+acceptance remains for interpretation and experiential utility that automation cannot
+establish. Existing safety, immutable provenance and restricted-publication boundaries
+remain. See [current handoff](PROJECT_STATE.md) and [research boundary](RESEARCH_REPRODUCIBILITY_V0.md).
+
+Research calculations must be reproducible from identified source data and versioned
+experimental definitions, with explicit availability/selection/partition assumptions,
+lookahead safeguards and unknown coverage. A research result is not a plan adoption,
+competency score or execution permission. Established Study/AMDX/predicate owners remain;
+no second application evidence database is authorized by this clarification.
+
+Older sections calling a completed historical milestone the “current frontier” describe
+history; PROJECT_STATE governs current priority. The accepted corrections preserved in
+unmerged PR #116 remain design intent: responsive layouts and revision-defined chart-role
+parity (not fixed 16:9 or W/D/15m/5m), operational progressive synthesis, functional plus
+experiential usability, and separate plan identity/revision/lifecycle/authorization/lineage.
+Candidate Rev A procedures and news preferences are not adopted rules. This priority
+clarification does not merge or replace that separately reviewed documentation checkpoint.
+
 # ICT Trading Cockpit — Product Requirements & Milestone Roadmap
 
 **Status:** Accepted reconciled product requirements and milestone roadmap  

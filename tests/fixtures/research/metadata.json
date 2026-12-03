@@ -1,0 +1,11 @@
+{
+  "instrument": "SYNTHETIC",
+  "contract": "synthetic fixed contract, not MNQ market evidence",
+  "adjustment": "none; invented prices",
+  "source": "repository deterministic fixture",
+  "retrieved_at": "2026-12-03T00:00:00+00:00",
+  "timestamp_semantics": "bar_open",
+  "interval_seconds": 300,
+  "price_unit": "synthetic price points",
+  "coverage_note": "Five invented bars; no real market coverage or trading validity"
+}

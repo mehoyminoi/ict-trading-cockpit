@@ -539,3 +539,18 @@ Read `UX_CONTEXT_RECONCILIATION.md` for source fingerprints, repeated 148-pass h
 ## 2026-11-01 — Durable recovery extension
 
 The second-relocation refusal in the original `STUDY_DURABLE_WORKSPACE.md` checkpoint is superseded by the locally implemented version-2 manifest contract. Prior manifests and all historical roots survive; database records are not rewritten. First relocation/v1 compatibility, isolated verification, no original-media fallback and no-overwrite protection remain. Developer tests passed; operator 369 and publication pending. This is not whole-workflow acceptance or permission to merge the draft stack.
+
+## 2026-12-03 — Directive 002 priority and acceptance reconciliation
+
+- Main consolidation = accepted bounded mechanics, not demonstrated routine TDA/Watch use.
+- Trial B = partial operator process evidence; Review-to-Study/restart not demonstrated.
+- Review Unknown AMDX = separate Observed channel, not established loss of Expected data.
+- DOL/market thesis horizon != entry window != holding/exit rule.
+- Source/selection/holdout labels = attestations, not independent verification.
+- CLI research outputs = retrospective descriptive artifacts, not trading/competency authority.
+- Routine engineering delegated; existing publication/merge restrictions remain.
+- PR #116 contains accepted design clarification, still unmerged. Do not promote its candidate
+  procedures into adopted rules or restore fixed geometry examples from older main wording.
+- Next useful data experiment does not require complete Rev A UI or broad platform abstraction.
+
+See PROJECT_STATE.md for exact refs and RESEARCH_REPRODUCIBILITY_V0.md for boundaries.

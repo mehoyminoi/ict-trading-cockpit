@@ -1,0 +1,12 @@
+{
+  "id": "synthetic-close-change",
+  "revision": "v1",
+  "question": "Can the same input and definition reproduce one-bar close changes?",
+  "selection_rule": "All five synthetic bars selected before calculation; no outcome screening",
+  "engine": "close-change-v1",
+  "horizon_bars": 1,
+  "sample_start": "2026-09-01T10:00:00-04:00",
+  "sample_end": "2026-09-01T10:25:00-04:00",
+  "partition": "exploratory",
+  "availability_basis": "bar_close_only_not_vendor_asof_verified"
+}
