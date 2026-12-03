@@ -1,0 +1,304 @@
+{
+  "schema_id": "ict-r001-experiment-freeze",
+  "version": "1.0.0",
+  "directive": "Aide-de-camp Dispatch 005",
+  "date": "2026-12-03",
+  "status": "FROZEN_BEFORE_MARKET_RESULTS",
+  "applies_to_existing_engine": true,
+  "research_not_trading_authorization": true,
+  "empirical_results": null,
+  "data_contract": {
+    "instrument": "NQ",
+    "contract": "unadjusted single futures contract per bar; no within-episode roll",
+    "tick_size_points": "0.25",
+    "bar_interval_seconds": 300,
+    "timestamp_semantics": "UTC_aware_bar_open",
+    "bar_availability": "at_bar_open_plus_300s_only",
+    "new_york_tz": "America/New_York",
+    "local_day_key": "NY_calendar_date_of_event_time",
+    "futures_day_owner": "18:00_America/New_York_boundary",
+    "required_daily_coverage_local": [
+      "08:45",
+      "11:30"
+    ],
+    "required_slot_policy": "33 contiguous 5-minute bars [08:45,11:30) per NY calendar date; no duplicates, DST ambiguity, gaps or intra-window contract switch",
+    "excluded_day_reasons": [
+      "exchange_closed",
+      "early_close_affecting_window",
+      "coverage_gap",
+      "duplicate_or_bad_OHLC",
+      "contract_roll_within_required_window",
+      "market_calendar_unverified",
+      "timestamp_conflict",
+      "source_quality_exclusion"
+    ],
+    "quality_check_before_labels": true,
+    "never_backfill_missing_slots": true,
+    "outcome_partition_guard": true,
+    "immutable_source_hash_required": true,
+    "qa_exclusion_log_required": true,
+    "holdout_data_quarantine": "holdout inputs may undergo source integrity checks; do not expose event counts, target labels, model scores or result-driven exclusions before unlock"
+  },
+  "event_definition": {
+    "pattern": "three_consecutive_closed_5m_bars_A_B_C",
+    "A_B_allowed_before_window": true,
+    "A_start_offset_minutes_before_event": 15,
+    "B_start_offset_minutes_before_event": 10,
+    "C_start_offset_minutes_before_event": 5,
+    "formation_time": "C_bar_close",
+    "formation_time_local_min": "10:05",
+    "formation_time_local_max_inclusive": "10:55",
+    "window_interval": "[10:00,11:00) for formation completion",
+    "last_C_open_local": "10:50",
+    "excluded_C_open_local": "10:55",
+    "bull_gap_expression": "C.low - A.high",
+    "bear_gap_expression": "A.low - C.high",
+    "min_gap_ticks": 1,
+    "comparison": "greater_than_or_equal",
+    "tick_grid_enforced": true,
+    "event_reference_price": "C.close",
+    "reference_price_is_executable_fill": false,
+    "event_identifier_fields": [
+      "source_sha256",
+      "instrument",
+      "contract",
+      "C_open_utc",
+      "side",
+      "min_gap_ticks"
+    ],
+    "both_directions_in_single_three_bar_pattern": "impossible_for_valid_OHLC",
+    "same_day_events": "inventory_all; selection policy controls exposures",
+    "confirm_price_action_from_closed_bars_only": true
+  },
+  "outcome": {
+    "primary_horizon_minutes": 15,
+    "secondary_horizon_minutes": [
+      30
+    ],
+    "label": "(side_sign)*(close_of_bar_ending_at_event_time_plus_horizon - event_reference_C_close)/tick_size",
+    "side_sign": {
+      "bull": 1,
+      "bear": -1
+    },
+    "reference_mark": "C_close_not_fill",
+    "required_future_bar_policy": "exact contiguous bar sequence and same instrument/contract/futures_day_owner/partition; no fill on holes",
+    "event_label_measure": "signed_ticks",
+    "include_events_with_failed_or_negative_outcomes": true,
+    "no_intrabar_max_selection": true,
+    "costs_and_slippage": "not_assessed_R1_R3",
+    "economic_returns": "prohibited_claim"
+  },
+  "populations": {
+    "event_day_cohort": "all valid NY weekdays/dates with eligible complete coverage; do not condition on event existence",
+    "primary_selection": "earliest FVG of either direction by confirmation time; at most one per NY date",
+    "no_event_day_contribution": "zero for per_day_policy_summary; retained in denominator",
+    "no_event_day_not_in_matched_event_conditional_contrast": true,
+    "missing_horizon_day": "excluded_for_specific_metric_with_reason; not silently zero",
+    "day_denominators": [
+      "eligible_NY_dates",
+      "event_dates",
+      "no_event_dates",
+      "selected_events",
+      "labeled_events",
+      "unmatched_events",
+      "excluded_dates_by_reason"
+    ]
+  },
+  "experiments": {
+    "R1": {
+      "primary_estimand": "mean case minus mean matched-control side-signed displacement in ticks at 15m among matched first-event dates",
+      "null": "matched_excess_ticks_equals_zero",
+      "alternative": "matched_excess_ticks_not_zero",
+      "test_sidedness": "two-sided",
+      "case_selection": "earliest_eligible_event_per_NY_date",
+      "matching": {
+        "risk_set": "a donor local date with complete coverage and no eligible FVG through target clock time; its pseudo-time bar does NOT form FVG",
+        "donors": "strictly_prior_eligible_NY_dates",
+        "lookback_eligible_dates": 60,
+        "max_donors": 3,
+        "exact_fields": [
+          "local_clock_HHMM_of_event",
+          "instrument",
+          "completed_bar_schema"
+        ],
+        "volatility_feature": "median 5m true range of 12 completed bars ending immediately BEFORE A_open (includes prior close for true range); pre-event at pseudo time",
+        "log_volatility_ratio_abs_caliper": 0.5,
+        "no_zero_volatility": "reject zero volatility and account for unmatched",
+        "sorting": [
+          "abs_log_volatility_ratio_ascending",
+          "date_descending",
+          "contract_id_ascending"
+        ],
+        "pseudo_direction": "borrow_event_side_for_statistical_counterfactual_only",
+        "pseudo_direction_tradable": false,
+        "donor_reuse": "allowed but counted and affects inference",
+        "if_no_donors": "unmatched; never zero",
+        "future_info_for_match": "forbidden"
+      },
+      "secondary": [
+        "event_day_policy_ticks_vs_fixed_clock_per_day",
+        "30m_horizon",
+        "volatility_scaled_outcome",
+        "yearwise",
+        "coverage_and_donor_reuse"
+      ],
+      "control_fixed_clock": {
+        "clock": "10:15 America/New_York",
+        "direction": "sign(close_10:15 - close_10:10)",
+        "flat": "no_signal_zero",
+        "reference": "close_10:15",
+        "label_end": "close_10:30",
+        "calendar_exposure": "one fixed-time policy decision per eligible date",
+        "do_not_claim_matched_event_time_exposure": true
+      }
+    },
+    "R3": {
+      "primary_estimand": "mean over ALL eligible NY dates of first_event_signed_15m_ticks_or_zero minus skip_first_take_second_signed_15m_ticks_or_zero",
+      "null": "mean_first_minus_second_equals_zero",
+      "one_event_per_day_max": true,
+      "policy_first": "take first eligible event known online",
+      "policy_second": "pass first eligible event then take second eligible event known online; no second = no signal",
+      "secondary": [
+        "coverage_difference",
+        "30m",
+        "all_event_inventory_descriptive_only",
+        "randomized_online_policy"
+      ],
+      "randomized_online_policy": {
+        "fixed_accept_probability": "0.5",
+        "seeds": "0..127",
+        "decision": "at each event use preseeded stable deterministic draw until acceptance; then stop",
+        "must_not_choose_after_seeing_day_end": true,
+        "report_descriptive_only": true
+      },
+      "unequal_exposure_all_events_comparison": "disallowed_as_primary"
+    },
+    "R4": {
+      "status": "bounded_separate_exploratory_until_overight_data_qa",
+      "forecast_cutoff_local": "09:30",
+      "target": "max(high 10:00..10:55)-min(low 10:00..10:55) in NQ points",
+      "primary_loss": "out_of_sample_MAE_per_eligible_day",
+      "features_known_before_cutoff": [
+        "asia_range_18:00_to_00:00",
+        "london_range_00:00_to_06:00",
+        "overnight_range_18:00_to_09:30",
+        "realized_range_08:30_to_09:30"
+      ],
+      "baseline_1": "rolling_median_last_20_eligible_session_targets",
+      "baseline_2": "expanding_training_linear_model_using_pre_0930_realized_range_only",
+      "candidate": "ridge_linear_fixed_alpha_10_with_training_only_standardization_and_all_prespecified_features",
+      "training": "expanding_chronological",
+      "incomplete_overnight": "separate_missingness_exclusion_and_count",
+      "no_same_day_future_feature": true,
+      "not_tradable_return": true,
+      "inference_family": "not_confirmatory_under_v1.0; separate future preregistration"
+    }
+  },
+  "split_policy": {
+    "development": "2020-01-01_to_2023-12-31_if_source_coverage",
+    "chronological_validation": "2024-01-01_to_2025-12-31_if_source_coverage",
+    "holdout": "choose_and_lock_manifest_before_seeing_results; 2026_not_pristine_if_prior_2026_exposure_influenced_rules; otherwise prospective_future_data",
+    "crossing_split_label": "disallow",
+    "timestamp_rules": "no event feature after event confirmation time; no outcomes after split cutoff",
+    "changes_after_inspecting_results": "new_protocol_version_and_new_holdout",
+    "data_qa": "predeclared, performed without label-driven exclusions",
+    "no_holdout_peak": "no group results, event counts, correlations, diagnostics keyed to outcomes until unlock logged",
+    "unlock_log": [
+      "who",
+      "time",
+      "reason",
+      "protocol_version",
+      "source_hash",
+      "prior_exposure_attestation"
+    ]
+  },
+  "inference": {
+    "primary_family": [
+      "R1.primary",
+      "R3.primary"
+    ],
+    "familywise_alpha": 0.05,
+    "multiplicity": "Holm_two_sided",
+    "primary_ci": "95_percent_paired_NY_date_moving_block_bootstrap",
+    "block_length_eligible_dates": 20,
+    "bootstrap_draws": 10000,
+    "fixed_seed": 20261203,
+    "sensitivity_block_lengths": [
+      5,
+      10,
+      40
+    ],
+    "cluster": "day; account_for_reused_match_donors",
+    "donor_reuse_warning": "if heavy reuse makes CI unreliable, no confirmatory claim; add dependence-aware alternate",
+    "annual_estimates": "required",
+    "matched_coverage": "required",
+    "no_event_frequency": "required",
+    "stop_if_insufficient_effective_blocks": "report descriptive only, no nominal significance",
+    "R4": "exploratory; preregister multiplicity before any confirmatory R4 claim"
+  },
+  "reporting": {
+    "metrics": [
+      "eligible_dates",
+      "excluded_dates_by_reason",
+      "no_event_dates",
+      "first_events",
+      "all_events",
+      "second_events",
+      "matched_cases",
+      "unmatched_cases",
+      "donor_reuse",
+      "first_policy_mean_ticks_per_eligible_day",
+      "second_policy_mean_ticks_per_eligible_day",
+      "fixed_clock_mean_ticks_per_eligible_day",
+      "R1_matched_excess_ticks",
+      "R3_first_minus_second_ticks",
+      "annual_breakdown",
+      "uncertainty",
+      "negative_and_null_findings"
+    ],
+    "prohibited_labels": [
+      "net_profit",
+      "strategy_expectancy",
+      "edge_established",
+      "fills_achieved"
+    ],
+    "required_artifacts": [
+      "immutable_data_manifest",
+      "protocol_json_sha256",
+      "split_manifest",
+      "event_inventory",
+      "eligible_day_table",
+      "match_provenance",
+      "control_table",
+      "label_table",
+      "bootstrap_draws_or_recompute_recipe",
+      "result_summary",
+      "code_commit_sha",
+      "tested_variants_ledger"
+    ]
+  },
+  "promotion": {
+    "advance_to_execution_research_only_if": [
+      "reproduced_from_manifest",
+      "primary_comparison_survives_multiplicity",
+      "reasonable_match_coverage_and_no_severe_donor_bias",
+      "stable_temporal_sensitivity",
+      "nontrivial_effect_relative_to_tick_size",
+      "negative_controls_not_pathological"
+    ],
+    "revise_if": [
+      "implementation_mismatch",
+      "incomplete_source_contract",
+      "unstable_effect",
+      "large unmatched_fraction",
+      "control_leakage",
+      "dependence_estimator_invalid"
+    ],
+    "retire_if": [
+      "no_incremental_information_on_independent_episodes",
+      "effect_fragile_to_small_declared_variations",
+      "robust_negative_or_null_information_result"
+    ],
+    "never_automatic_capital_authorization": true
+  }
+}

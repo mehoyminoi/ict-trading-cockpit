@@ -4,7 +4,7 @@
 
 Development status only — separate from your study progress, trade plan and competency assessments. This is a snapshot shipped with your installed version, not a live GitHub tracker.
 
-**Updated:** 2026-12-03 · local Dispatch 004 research integration; not yet published.
+**Updated:** 2026-12-03 · local Dispatch 006 frozen research integration; not yet published.
 
 ## Accepted — foundations you have exercised
 
@@ -24,11 +24,11 @@ Accepted means only the stated behavior passed its review. Main contains the con
 
 ## In progress — empirical research and a narrowly useful workflow
 
-**Implemented locally:** source-preserving historical-bar ingestion and reproducible
-versioned descriptive experiments, completed-FVG/control inventories and offline Databento
-CSV normalization. Methodology R001 references recovered; calendar and contract QA are explicit.
-Automated verification uses synthetic data; no real
-market conclusions, adopted strategy or full operational readiness are claimed.
+**Implemented locally:** frozen Methodology R001 matching and first/second experiments,
+coverage/exposure safeguards, uncertainty reports and bounded chronological R4 forecasting,
+extending existing source-preserving ingestion and reproducibility. 1,447 automated tests
+pass. Real public sample QA passed structural checks but was rejected for research because
+contract identity is unspecified. No market edge, adopted strategy or full readiness claimed.
 
 **Current operator check:** none requested. Trial B demonstrated partial continuity,
 but dense/clipped Review presentation, distinct AMDX channels and separated transition
@@ -41,9 +41,9 @@ is a development checkpoint, not evidence of either draft being merged.
 ## Next — shortest useful sequence
 
 1. Obtain an authorized contract-specific historical pilot; Databento is the current
-   recommendation, not a purchase. Freeze Methodology R1/R3 cohort, controls and partitions.
+   recommendation, not a purchase. R001 is frozen; preserve its definitions and exposure ledger.
    Validate source timing, contract/roll semantics, calendar coverage and availability.
-2. Run auditable measurements with explicit partitions and lookahead controls. Keep
+2. Resolve shared-donor inference before confirmatory interpretation; run auditable measurements with explicit partitions and lookahead controls. Keep
    hypotheses, retrospective labels and prospective evidence distinct.
 3. Connect useful results to existing Study investigations and make original preparation,
    current interpretation and decisions readable in Review. Preserve separate AMDX judgments.

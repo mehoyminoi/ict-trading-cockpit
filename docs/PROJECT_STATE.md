@@ -1,3 +1,34 @@
+# Active checkpoint — Dispatch 006 (2026-12-03)
+
+Local branch `feature/research-r001-frozen-v1` starts at preserved Dispatch 004
+`ed9344023868be9a81f2c6a3a29a4524f0fc46b7`. GitHub main and #116/#117 source heads
+were rechecked and unchanged; no publication, PR modification or merge. Schema 53,
+Trade Plan Alpha 0.7, operator workspaces and existing acceptance history are unchanged.
+
+Frozen R001@1.0.0 package recovered and checksums/oracle verified. Implemented R1
+prior-date matching, online R3 policies, day/contract coverage, block-bootstrap/Holm
+reporting, exposure guards and bounded R4 in the existing research artifact boundary.
+See [conformance/limits](RESEARCH_R001_FROZEN_V1.md) and
+[data acquisition](RESEARCH_DATA_ACQUISITION_V1.md). Frozen protocol supersedes earlier
+exploratory conventions; no automatic market interpretation or trading effects.
+
+Validation: **115 focused research tests** (34 new frozen tests); full module-isolated
+regression **1,447 PASS across 131 modules**, 105.38s, four workers, no failures/errors/
+skips/timeouts; JUnit and collected counts match. Original independent oracle: four
+methods PASS. Numerical results are synthetic. Real public sample QA: 2,667 bars,
+zero off-tick prices, nine unfilled gaps; unidentified contract correctly rejects research.
+No market event counts/outcomes computed; observed dates protected as QA exposure.
+
+**Remaining boundary:** actual licensed raw-contract pilot plus sourced calendar/expiry/
+roll mapping. Databento/TradeStation production-source export validation remains pending.
+Shared donor dependence withholds R1 confirmatory inference; alternative diagnostic is
+exploratory. Methodology needs to settle joint dependence treatment and any normalized
+secondary formula. No untouched holdout or empirical edge claimed. No manual operator
+retest requested. Recovery uses cumulative complete-history bundle plus binary patch,
+independent restored-tree checks and persistent archive delivery. No remote push needed.
+
+Earlier checkpoints below preserve historical evidence, not current frontier statements.
+
 # Active checkpoint — Dispatch 004 (2026-12-03)
 
 **Branch:** `feature/research-fvg-data-v0`, based on preserved unpublished

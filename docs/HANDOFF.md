@@ -1,3 +1,19 @@
+# Active handoff — Dispatch 006 (2026-12-03)
+
+Read the leading [PROJECT_STATE.md](PROJECT_STATE.md) checkpoint and
+[RESEARCH_R001_FROZEN_V1.md](RESEARCH_R001_FROZEN_V1.md). Current local branch:
+`feature/research-r001-frozen-v1`, preserving ed93440 and d89d8bb history. Frozen R001
+supersedes exploratory conventions; original files and checksum manifest are bundled.
+115 focused / 1,447 full tests pass; public QA is not empirical experiment evidence.
+
+Next authorized engineering frontier: licensed source ingestion/QA and reproducible
+execution under existing protocol, with unresolved inference choices escalated to
+Methodology before confirmatory interpretation. Use [acquisition procedure](RESEARCH_DATA_ACQUISITION_V1.md).
+No user-data, UI/schema/trading changes or repeat manual acceptance. No publication,
+purchase, restricted account access or merge authorized. Preserve #116/#117 and old
+workspaces. Complete-history archive and patch are the recovery mechanism; scratch
+alone is not durable. Do not request remote publication merely for backup convenience.
+
 # Active handoff — Dispatch 004 (2026-12-03)
 
 Read the leading [PROJECT_STATE.md](PROJECT_STATE.md) checkpoint and

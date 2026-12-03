@@ -1,0 +1,21 @@
+{
+  "revision": "dispatch006@1",
+  "classification": "qa_development",
+  "source_url": "https://x01.frd-data.com/frd_sample_futures_NQ.zip",
+  "source_sha256": "6e8a5c41e75aa1f5812cdc2db5da477795193e313bcd82bbd92043f5338913ed",
+  "qa_dates": [
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "limits": "Source QA only; no labels computed. Dates cannot be untouched holdout even for another contract source."
+}

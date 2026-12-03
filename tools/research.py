@@ -34,6 +34,14 @@ def main(argv=None):
             sub.add_argument("--output", type=Path, required=True)
         else:
             sub.add_argument("--result", type=Path, required=True)
+    for name in ("r001", "r001-qa", "r001-r4", "verify-r001", "report-r001"):
+        sub = commands.add_parser(name, help="Frozen R001; source QA is separate from quarantined labels")
+        sub.add_argument("--dataset", type=Path, action="append", required=True)
+        if name not in ("verify-r001", "report-r001"):
+            sub.add_argument("--manifest", type=Path, required=True)
+            sub.add_argument("--output", type=Path, required=True)
+        else:
+            sub.add_argument("--result", type=Path, required=True)
     args = parser.parse_args(argv)
     def read(path):
         def unique_keys(pairs):
@@ -45,7 +53,22 @@ def main(argv=None):
             return result
         return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
     try:
-        if args.command == "ingest-databento":
+        if args.command in ("r001", "r001-qa", "r001-r4", "verify-r001", "report-r001"):
+            from ict_cockpit.analysis import research_r001
+            inputs = [read(p) for p in args.dataset]
+            if args.command in ("verify-r001", "report-r001"):
+                artifact=read(args.result)
+                research_r001.verify_result(inputs, artifact)
+                print(research_r001.report_text(artifact) if args.command=="report-r001" else "PASS: reproduced frozen R001 artifact")
+            else:
+                manifest = read(args.manifest)
+                if args.command == "r001-r4":
+                    artifact = research_r001.make_result(inputs, manifest, analysis="R4")
+                else:
+                    artifact = research_r001.qa(inputs, manifest) if args.command == "r001-qa" else research_r001.make_result(inputs, manifest)
+                atomic_new_json(args.output, artifact)
+                print(json.dumps({"status":"PASS", "output":str(args.output), "mode":args.command}))
+        elif args.command == "ingest-databento":
             from ict_cockpit.analysis.research_databento import ingest
             artifact = ingest(args.csv.read_bytes(), read(args.manifest))
             atomic_new_json(args.output, artifact)

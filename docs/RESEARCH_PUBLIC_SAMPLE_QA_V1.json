@@ -1,0 +1,84 @@
+{
+  "audit": {
+    "coverage": "Unknown outside supplied bars; gaps may be closures or missing data. No exchange calendar validation.",
+    "first_start": "2026-11-15T23:00:00+00:00",
+    "gaps": [
+      {
+        "after": "2026-11-16T22:00:00+00:00",
+        "before": "2026-11-16T23:00:00+00:00",
+        "seconds": 3600
+      },
+      {
+        "after": "2026-11-17T22:00:00+00:00",
+        "before": "2026-11-17T23:00:00+00:00",
+        "seconds": 3600
+      },
+      {
+        "after": "2026-11-18T22:00:00+00:00",
+        "before": "2026-11-18T23:00:00+00:00",
+        "seconds": 3600
+      },
+      {
+        "after": "2026-11-19T22:00:00+00:00",
+        "before": "2026-11-19T23:00:00+00:00",
+        "seconds": 3600
+      },
+      {
+        "after": "2026-11-20T22:00:00+00:00",
+        "before": "2026-11-22T23:00:00+00:00",
+        "seconds": 176400
+      },
+      {
+        "after": "2026-11-23T22:00:00+00:00",
+        "before": "2026-11-23T23:00:00+00:00",
+        "seconds": 3600
+      },
+      {
+        "after": "2026-11-24T22:00:00+00:00",
+        "before": "2026-11-24T23:00:00+00:00",
+        "seconds": 3600
+      },
+      {
+        "after": "2026-11-25T22:00:00+00:00",
+        "before": "2026-11-25T23:00:00+00:00",
+        "seconds": 3600
+      },
+      {
+        "after": "2026-11-26T18:00:00+00:00",
+        "before": "2026-11-26T23:00:00+00:00",
+        "seconds": 18000
+      }
+    ],
+    "last_end": "2026-11-27T18:15:00+00:00",
+    "provenance": "Source and contract metadata are operator-attested, not independently verified.",
+    "rows": 2667
+  },
+  "classification": "QA_DEVELOPMENT_EXPOSURE",
+  "csv_sha256": "090d765f79b382dd9afd87a8d859d194f6fa2b9e5521d15a57d51a108f56ee35",
+  "exposed_dates": [
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27"
+  ],
+  "license_source": "https://firstratedata.com/about/license",
+  "limitations": [
+    "No contract-level identity or adjustment verified; do not relabel as a raw contract.",
+    "No FVG counts, outcomes, edge estimates or execution results computed.",
+    "Raw vendor data excluded from repository/recovery redistribution."
+  ],
+  "quarter_tick_violations": 0,
+  "raw_contract_readiness": "REJECTED",
+  "readme_sha256": "60af3c04978f23913426b5c1201898a67d1049c0606ddf91502cb2f32abb85ec",
+  "reason": "Requires unadjusted individual NQ contract, index_points, bar_open and declared interval",
+  "source_url": "https://x01.frd-data.com/frd_sample_futures_NQ.zip",
+  "zip_sha256": "6e8a5c41e75aa1f5812cdc2db5da477795193e313bcd82bbd92043f5338913ed"
+}
