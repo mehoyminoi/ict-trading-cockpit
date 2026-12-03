@@ -1,3 +1,35 @@
+# Active checkpoint — Dispatch 004 (2026-12-03)
+
+**Branch:** `feature/research-fvg-data-v0`, based on preserved unpublished
+`feature/research-reproducibility-v0` / `d89d8bb536120c4574a4744908cc89bafd8ce09f`.
+GitHub main independently remains `0a10928b3200490848816f1653920446b31db250`.
+#116 and #117 remain draft, open, unmerged and untouched. No remote publication authorized.
+
+Recovered actual Methodology R001 program/handoff/prototype; added offline Databento CSV
+normalization and completed-FVG/control inventory inside the existing research artifact
+boundary. Explicit calendar coverage, raw-contract/tick checks, closed-bar timing and
+outcome-independent first selection. No DB/schema/Trade Plan/UI/execution changes.
+See [R001 integration](RESEARCH_R001_INTEGRATION_V0.md) and
+[data feasibility](RESEARCH_DATA_FEASIBILITY_V0.md) for exact implemented/proposed boundaries.
+
+Validation: **79 focused tests PASS**; full module-isolated suite **1,411 PASS across
+130 modules**, 106.70s, four workers, no failures/errors/skips/timeouts; collected counts
+match JUnit results and all subprocess exits are zero. Python 3.12.16/PySide6 6.12.1/pytest
+9.2.0. All new numerical evidence is synthetic. No new operator test requested or claimed.
+Historical 281–370 and separately published #117 371–373 acceptance remain unchanged.
+
+Recovery: original bundle independently cloned; original patch reproduced its exact tree;
+43 restored research tests passed. Downloaded recovery ZIP matches original SHA-256
+`8dc7902734e070285ffa983e22c03ca086bd995af605dc1528fdfcbb587b6ec0`.
+A cumulative integration archive is delivered with this batch; clone with the explicit branch.
+Scratch alone is not durable. User workspaces and prior feature checkout were not modified.
+
+**Frontier:** licensed source pilot plus Methodology cohort/control/partition freeze.
+Current descriptive inventory is not an R1/R3 incremental-effect test. No market evidence,
+credible executable P&L, provider entitlement or untouched holdout is claimed. Databento
+usage quote/account eligibility remains unknown; published $199 L0 plan is a fallback,
+not a purchase recommendation. Publication needs a separate narrow push authorization.
+
 ## 2026-12-03 — Directive 002 implementation realignment (local)
 
 Verified GitHub main remains `0a10928b3200490848816f1653920446b31db250`.

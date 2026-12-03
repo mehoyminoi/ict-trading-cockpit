@@ -1,3 +1,15 @@
+# Active handoff — Dispatch 004 (2026-12-03)
+
+Read the leading [PROJECT_STATE.md](PROJECT_STATE.md) checkpoint and
+[RESEARCH_R001_INTEGRATION_V0.md](RESEARCH_R001_INTEGRATION_V0.md).
+Local branch `feature/research-fvg-data-v0` preserves d89d8bb as its parent checkpoint.
+R001 references recovered; research inventory and offline provider adapter implemented.
+No real data, statistical effect, adopted rule, new DB, UI expansion or execution permission.
+Next: authorized source pilot and frozen Methodology comparison contract. Keep original
+raw/ingestion/result artifacts; preserve explicit uncertainty, calendar and contract provenance.
+No repetitive operator acceptance needed. #116/#117 remain untouched draft/unmerged.
+Remote preservation still requires authorization; the cumulative bundle/patch is the recovery path.
+
 # Active handoff — Directive 002 (2026-12-03)
 
 Read the leading checkpoint in [PROJECT_STATE.md](PROJECT_STATE.md) first. It reconciles

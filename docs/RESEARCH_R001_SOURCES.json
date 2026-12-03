@@ -1,0 +1,27 @@
+{
+  "retrieved_date": "2026-12-03",
+  "status": "External Methodology R001 references, not adopted trading rules",
+  "sources": [
+    {
+      "name": "RESEARCH_PROGRAM.md",
+      "library_file_id": "libfile_fde3_f-ad6dccc0c79881918b314ac4f2a7bd9f_28e7b8d018bc8191a5ac8f8ec76d4dd3",
+      "version": 1,
+      "sha256": "4ad6b7776414ddd87b97e68c0d472ce8865d796afbcc18979a6722bd806c4408",
+      "bytes": 19739
+    },
+    {
+      "name": "IMPLEMENTATION_HANDOFF.md",
+      "library_file_id": "libfile_fde3_f-577e4806b3c081918851385553f91d4f_28e7b8d018bc8191a5ac8f8ec76d4dd3",
+      "version": 1,
+      "sha256": "cbd80e1031d70e88237c0261d1036e7a14499b986a9ecc4b26e0ad9cc7d50fd5",
+      "bytes": 6619
+    },
+    {
+      "name": "fvg_event_study.py",
+      "library_file_id": "libfile_fde3_f-e8ad416837e48191860df7b9368885ae_28e7b8d018bc8191a5ac8f8ec76d4dd3",
+      "version": 1,
+      "sha256": "9032c150e9c82621745df0d30a8869cc9c4eeeae5a4e44a609dc45b37fcd1fed",
+      "bytes": 5079
+    }
+  ]
+}

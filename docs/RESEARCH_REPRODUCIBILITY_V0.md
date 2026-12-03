@@ -1,3 +1,7 @@
+Current extension: [Dispatch 004 / R001 integration](RESEARCH_R001_INTEGRATION_V0.md)
+adds an explicit completed-FVG inventory and offline Databento adapter using these same
+artifact/validation owners. The original close-change artifact format remains supported.
+
 # Reproducible research boundary v0
 
 Engineering implementation under Aide-de-camp Directive 002 (2026-12-03).

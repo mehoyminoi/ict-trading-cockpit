@@ -1,0 +1,29 @@
+{
+  "id": "synthetic-r001",
+  "revision": "1",
+  "question": "Synthetic mechanics only",
+  "selection_rule": "All plus first flags; no matching",
+  "engine": "fvg-inventory-v1",
+  "partition": "exploratory",
+  "sample_start": "2024-03-11T04:00:00+00:00",
+  "sample_end": "2024-03-11T22:00:00+00:00",
+  "horizon_bars": 3,
+  "window_basis": "third_close_[10:00,11:00)_NY",
+  "reference_basis": "third_close_descriptive_not_fill",
+  "contract_expiry": "2024-03-15",
+  "roll_policy": "single_contract_no_splice",
+  "calendar": {
+    "source": "SYNTHETIC calendar; not exchange facts",
+    "retrieved_at": "2026-12-03T00:00:00Z",
+    "status": "synthetic",
+    "days": [
+      {
+        "date": "2024-03-11",
+        "status": "open",
+        "open": "2024-03-10T22:00:00+00:00",
+        "close": "2024-03-11T21:00:00+00:00",
+        "contract": "NQH24"
+      }
+    ]
+  }
+}
