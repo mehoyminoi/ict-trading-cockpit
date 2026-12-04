@@ -1,0 +1,138 @@
+{
+  "schema_id": "ict-r001-statistical-inference-delta",
+  "version": "1.1.0",
+  "dispatch": "Aide-de-camp Dispatch 007",
+  "date": "2026-12-03",
+  "status": "FROZEN_PRE_MARKET_RESULT",
+  "base_protocol": {
+    "schema_id": "ict-r001-experiment-freeze",
+    "version": "1.0.0",
+    "preserve_original": true,
+    "overrides": [
+      "inference",
+      "R1/R3 inference and coverage gates",
+      "secondary volatility-normalized outcome"
+    ]
+  },
+  "scope": {
+    "experiments": [
+      "R1",
+      "R3"
+    ],
+    "R4": "exploratory_v1_unchanged",
+    "randomized_R3": "omitted",
+    "no_market_results": true,
+    "no_economic_returns": true
+  },
+  "primary_estimands_unchanged": {
+    "R1": "mean of case minus mean of up to three donor pseudo-side 15m signed tick displacement among matched first-event dates",
+    "R3": "mean over all eligible NY dates of first FVG signed 15m ticks or zero minus skip-first take-second signed 15m ticks or zero"
+  },
+  "volatility_normalization_secondary": {
+    "status": "exploratory_only",
+    "window": "12 strictly preceding completed 5m true ranges ending before A_open",
+    "prior_close_required": true,
+    "TR_points": "max(high-low,abs(high-prior_close),abs(low-prior_close))",
+    "V_ticks": "median(TR_12_points)/0.25",
+    "Y_norm": "signed_15m_ticks / V_ticks",
+    "zero_or_missing_V": "missing_with_reason_not_zero",
+    "feature_time": "strictly_before_A_open",
+    "R1_contrast": "Y_case/V_case - mean_j(Y_donor_j/V_donor_j)",
+    "R3_contrast": "I_first*Y_first/V_first - I_second*Y_second/V_second; true no-event I=0",
+    "no_primary_cohort_change": true
+  },
+  "bootstrap": {
+    "method": "paired_ny_date_moving_block",
+    "primary_L": 20,
+    "draws": 10000,
+    "seed": 20261203,
+    "sensitivity_L": [
+      5,
+      10,
+      40
+    ],
+    "separate_seed_streams": true,
+    "sampling": "overlapping length L blocks with replacement, concatenate, truncate to N",
+    "scope": "within partition and contiguous eligible-date runs; never across data-quality gaps; normal closed market days may be omitted",
+    "R3_input": "per-day paired first-minus-second contrast, including valid no-event zeros",
+    "R1_input": "case-date matched contrast on full eligible-date index; no-match dates null not zero; resampled matched-case mean diagnostic only",
+    "null_p": "(1+number(abs(T_star-T_obs)>=abs(T_obs)))/(B+1)",
+    "two_sided": true,
+    "exact_test": false,
+    "basic_CI_95": "[2*T_obs-q975(Tstar),2*T_obs-q025(Tstar)]",
+    "percentile_CI_95": "[q025(Tstar),q975(Tstar)]",
+    "primary_ci_type": "basic_reverse_percentile",
+    "percentile_role": "exploratory_diagnostic",
+    "reject_if_inference_discordance": true,
+    "zero_variance": "withhold_nominal",
+    "tie_policy": "inclusive_extreme",
+    "missingness": "not_silent_zero"
+  },
+  "sufficiency_gate": {
+    "L20_nonoverlap_complete_chunks_min": 20,
+    "informative_nonoverlap_chunks_min": 10,
+    "informative_days_min": 50,
+    "nonzero_bootstrap_variability": true,
+    "interpretation": "conservative_screening_proxy_not_formal_effective_sample_size",
+    "annual_and_L_sensitivity": true,
+    "nonoverlap_chunk_count_formula": "sum(floor(length_of_each_QA_clean_contiguous_run/20))"
+  },
+  "R1_controls": {
+    "match_coverage_min": 0.8,
+    "unique_donor_dates_min": 50,
+    "donor_date_reuse_across_cases_permitted_for_nominal": false,
+    "case_donor_date_overlap_permitted_for_nominal": false,
+    "max_single_donor_membership_fraction": 0.05,
+    "ledger": [
+      "case_ny_date",
+      "donor_ny_date",
+      "donor_pseudo_time",
+      "donor_pseudo_side",
+      "matching_covariates",
+      "donor_usage",
+      "case_overlap"
+    ],
+    "dependence_graph": "nodes NY dates, edges case-to-donor; report components and largest case fraction",
+    "component_bootstrap": "exploratory_only_never_promote",
+    "no_full_first_event_claim_if_coverage_below_threshold": true,
+    "matching_is_observational": true,
+    "donor_ess_formula": "(sum_j donor_usage_j)^2 / sum_j donor_usage_j^2",
+    "no_shared_donors_gate_not_sufficient_for_unqualified_significance": true,
+    "nominal_confirmatory_status": "WITHHELD_UNCALIBRATED_MATCHING_INFERENCE_FOR_ALL_v1.1_RESULTS",
+    "reinstatement_condition": "future_preregistered_calibrated_joint_case_donor_inference_protocol_before_unseen_results"
+  },
+  "R3_controls": {
+    "no_signal_zero_per_eligible_day": true,
+    "missing_label_not_zero": true,
+    "max_one_signal_per_policy_per_day": true,
+    "day_pair_preservation": true,
+    "online_first_or_second": true
+  },
+  "multiple_testing": {
+    "family": [
+      "R1.primary",
+      "R3.primary"
+    ],
+    "method": "Holm",
+    "alpha": 0.05,
+    "family_size_always": 2,
+    "withheld_test": "p_null_reason_coded",
+    "single_eligible_p_adjusted": "min(1,2*p)",
+    "both_eligible": "Holm stepdown",
+    "v1_1_R1": "withheld_unconditionally",
+    "v1_1_R3_adjusted": "min(1, 2 * R3_nominal_p) if R3 inference gate passes"
+  },
+  "output_statuses": [
+    "WITHHELD_UNCALIBRATED_MATCHING_INFERENCE",
+    "DESCRIPTIVE_INCONCLUSIVE",
+    "WITHHELD_DEPENDENCE",
+    "WITHHELD_COVERAGE",
+    "WITHHELD_SUPPORT",
+    "INFERENCE_DISCORDANCE",
+    "EXPLORATORY_ONLY",
+    "ELIGIBLE_FOR_CONFIRMATORY_INTERPRETATION"
+  ],
+  "advance_policy": "No automatic advancement; require valid gates, independent holdout, robustness, economic significance only when separately tested, and comparative controls",
+  "holdout": "Keep v1.0 exposure register and split rules unchanged; any results-driven change requires new version and fresh unexposed confirmation",
+  "compatibility": "Integrate with existing engine; keep base protocol bytes/hash and add versioned delta hash; not independent engine"
+}

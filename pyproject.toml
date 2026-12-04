@@ -21,4 +21,4 @@ testpaths = ["tests"]
 pythonpath = ["src"]
 
 [tool.setuptools.package-data]
-ict_cockpit = ["development_roadmap.md", "research_protocols/r001_v1/*", "research_protocols/known_exposure.json"]
+ict_cockpit = ["development_roadmap.md", "research_protocols/r001_v1/*", "research_protocols/r001_v1_1/*", "research_protocols/known_exposure.json"]

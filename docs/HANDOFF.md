@@ -1,3 +1,23 @@
+# Active handoff — Dispatch 009 (2026-12-03)
+
+Current local branch `feature/research-statistical-v1-1`, based on Dispatch 006
+`12358b3855891904f302a1712749a05e0c1189d3`. Read
+[statistical conformance](RESEARCH_R001_STATISTICAL_V1_1.md) and
+[local pilot QA](RESEARCH_LOCAL_PILOT_QA_V1.md). Immutable v1.0 plus additive frozen v1.1;
+R1 nominal inference always withheld. Do not revive joint R1 inference as a prerequisite.
+Local pilot acquired; user-reported archive/manifest checks pass, but engine QA on licensed
+source is pending workstation execution. One isolated standard-library kit handles it; no
+Cockpit checkout change, raw-data upload or repeated operator acceptance needed.
+
+Preserve prior history and recovery. No remote publication, PR116/117 modification, merge,
+purchase, restricted account use, holdout exposure or trading-rule adoption. Detailed
+validation and recovery receipts accompany this checkpoint. Next: receive no-price local
+QA report, resolve source coverage/calendar/contract mapping, then registered descriptive
+research subject to licensing and exposure boundaries. Annual/sensitivity interpretation
+remains explicitly reviewed, not automatically promoted.
+
+Earlier handoffs below are historical and do not override this checkpoint.
+
 # Active handoff — Dispatch 006 (2026-12-03)
 
 Read the leading [PROJECT_STATE.md](PROJECT_STATE.md) checkpoint and

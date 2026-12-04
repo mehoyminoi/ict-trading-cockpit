@@ -164,10 +164,11 @@ def test_holm_known_oracle_and_unknown_conservative():
 
 def test_block_bootstrap_constant_null_and_determinism():
     a=s.moving_block([0.0]*40,20)
-    assert a['ci95']==[0.0,0.0] and a['p_two_sided']==1 and a['status']=='DESCRIPTIVE_INSUFFICIENT_BLOCKS'
+    assert a['ci95']==[0.0,0.0] and a['p_two_sided']==1 and a['status']=='DESCRIPTIVE_INCONCLUSIVE'
     assert a==s.moving_block([0.0]*40,20)
     b=s.moving_block([1.0]*400,20)
-    assert b['ci95']==[1.0,1.0] and b['status']=='ESTIMATED'
+    assert b['ci95']==[1.0,1.0] and b['status']=='DESCRIPTIVE_INCONCLUSIVE'
+    assert 'WITHHELD_SUPPORT:zero_bootstrap_variability' in b['withheld_reasons']
     assert s.moving_block([None]*10,20)['ci95'] is None
 
 

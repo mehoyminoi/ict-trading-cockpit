@@ -1,0 +1,271 @@
+{
+  "schema": "r001-stat-acceptance-cases",
+  "version": "1.1.0",
+  "cases": [
+    {
+      "id": "P01",
+      "function": "centered_p",
+      "T": 2.0,
+      "boot": [
+        1.0,
+        1.5,
+        2.5,
+        3.0
+      ],
+      "expected": 0.2,
+      "raw_wrong": 0.6
+    },
+    {
+      "id": "P02",
+      "function": "centered_p",
+      "T": 0.0,
+      "boot": [
+        -1,
+        0,
+        1
+      ],
+      "expected": 1.0
+    },
+    {
+      "id": "C01",
+      "function": "basic_CI",
+      "T": 4.0,
+      "boot": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected_basic": [
+        4.075,
+        6.925
+      ],
+      "note": "numpy linear quantile q025=1.075,q975=3.925 -> [4.075,6.925]"
+    },
+    {
+      "id": "V01",
+      "function": "vol_norm",
+      "signed_ticks": 10,
+      "pre_a_tr_ticks": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "expected": 5.0
+    },
+    {
+      "id": "V02",
+      "function": "vol_norm",
+      "signed_ticks": -9,
+      "pre_a_tr_ticks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "expected": -3.0
+    },
+    {
+      "id": "V03",
+      "function": "vol_norm",
+      "signed_ticks": 10,
+      "pre_a_tr_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": null
+    },
+    {
+      "id": "M01",
+      "function": "r1_dep_flags",
+      "cases": [
+        {
+          "case": "2024-01-03",
+          "donors": [
+            "2024-01-01"
+          ]
+        },
+        {
+          "case": "2024-01-04",
+          "donors": [
+            "2024-01-01"
+          ]
+        }
+      ],
+      "expected_reuse": true,
+      "expected_overlap": false
+    },
+    {
+      "id": "M02",
+      "function": "r1_dep_flags",
+      "cases": [
+        {
+          "case": "2024-01-03",
+          "donors": [
+            "2024-01-02"
+          ]
+        },
+        {
+          "case": "2024-01-02",
+          "donors": [
+            "2024-01-01"
+          ]
+        }
+      ],
+      "expected_reuse": false,
+      "expected_overlap": true
+    },
+    {
+      "id": "S01",
+      "function": "support",
+      "N": 399,
+      "informative_chunks": 12,
+      "informative_days": 100,
+      "expected": false
+    },
+    {
+      "id": "S02",
+      "function": "support",
+      "N": 400,
+      "informative_chunks": 12,
+      "informative_days": 100,
+      "expected": true
+    },
+    {
+      "id": "S03",
+      "function": "support",
+      "N": 400,
+      "informative_chunks": 12,
+      "informative_days": 0,
+      "expected": false
+    },
+    {
+      "id": "H01",
+      "function": "holm_one_eligible",
+      "p": 0.012,
+      "expected": 0.024
+    },
+    {
+      "id": "H02",
+      "function": "holm_two",
+      "ps": [
+        0.01,
+        0.04
+      ],
+      "expected": [
+        0.02,
+        0.04
+      ]
+    },
+    {
+      "id": "D01",
+      "function": "r3_day_mean",
+      "values": [
+        2.0,
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "expected": 0.25
+    },
+    {
+      "id": "G01",
+      "function": "component_diag",
+      "cases": [
+        {
+          "case": "c1",
+          "donors": [
+            "d"
+          ]
+        },
+        {
+          "case": "c2",
+          "donors": [
+            "d"
+          ]
+        },
+        {
+          "case": "c3",
+          "donors": [
+            "d"
+          ]
+        },
+        {
+          "case": "c4",
+          "donors": [
+            "d"
+          ]
+        }
+      ],
+      "expected_components": 1,
+      "expected_largest_case_fraction": 1.0
+    },
+    {
+      "id": "G02",
+      "function": "component_diag",
+      "cases": [
+        {
+          "case": "c1",
+          "donors": [
+            "d1"
+          ]
+        },
+        {
+          "case": "c2",
+          "donors": [
+            "d2"
+          ]
+        }
+      ],
+      "expected_components": 2,
+      "expected_largest_case_fraction": 0.5
+    },
+    {
+      "id": "I01",
+      "function": "inference_discordant",
+      "p": 0.04,
+      "ci": [
+        -1.0,
+        2.0
+      ],
+      "expected": true
+    },
+    {
+      "id": "I02",
+      "function": "inference_discordant",
+      "p": 0.2,
+      "ci": [
+        -1.0,
+        2.0
+      ],
+      "expected": false
+    }
+  ]
+}

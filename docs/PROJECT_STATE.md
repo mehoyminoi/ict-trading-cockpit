@@ -1,3 +1,42 @@
+# Active checkpoint — Dispatch 009 (2026-12-03)
+
+Local branch `feature/research-statistical-v1-1`, parent Dispatch 006
+`12358b3855891904f302a1712749a05e0c1189d3`. Frozen additive statistical delta recovered,
+all original/amendment checksums verified. No original protocol rewrite. See
+[conformance](RESEARCH_R001_STATISTICAL_V1_1.md) and [local pilot procedure](RESEARCH_LOCAL_PILOT_QA_V1.md).
+
+R1 nominal inference is unconditionally withheld; R3 uses paired clean-date moving blocks,
+basic CI, centered inclusive p, informative support/coverage gates and fixed-family adjustment.
+Donor-date/event overlap, concentration, graph diagnostics and own-scale normalized secondary
+are explicit. No alternate joint R1 inference effort. No empirical outcomes or edge claim.
+
+Validation: **151 focused PASS**, including 18 external acceptance cases; independent
+amendment oracle **3 methods PASS**, original oracle **4 methods PASS**. Full module-isolated
+regression **1,483 PASS / 133 modules / 120.49s**, four workers, offscreen, zero failures,
+errors, skips or timeouts; JUnit counts match collection. A final additive pre-event coverage
+summary/exposure-rate change was followed by the complete focused research suite; unrelated
+GUI modules were not redundantly repeated. Isolated kit import/CLI verified with Python -S
+(no site packages); production QA adapter exercised using synthetic ZIPs only. Source inventory
+compared to parent remains identical excluding additive fields. Recovery verification receipts
+record the exact committed tree, complete bundle/patch and readback checks separately.
+
+Acquired local Databento archive's CRC, nine member hashes/sizes, request metadata and 6,570
+NQH4 rows are **operator-reported**. Licensed raw source is not available in this environment;
+actual engine source QA remains pending the single local kit command. Keep raw/receipt local;
+return only the no-price report. Missing R4 coverage is separately reported; source QA is not
+exchange-calendar certification, an inferential sample, or untouched holdout. No repeated
+operator GUI acceptance requested. Hosted permission and larger sample calendar/expiry/roll
+registration remain boundaries. Annual/sensitivity judgment retains explicit review where
+Methodology supplied no numerical threshold; no automatic advancement.
+
+No push, PR modification or merge performed; #116/#117 left untouched. Current remote state
+was not re-audited for this additive local slice. Schema 53, Alpha 0.7, authentic workspaces
+and historical operator acceptance remain unchanged. Complete-history recovery is required;
+scratch alone is not durable. Next: local QA report and source readiness, then registered
+licensed descriptive research, not R1 inferential calibration or strategy execution.
+
+Earlier checkpoints below are historical and do not override this checkpoint.
+
 # Active checkpoint — Dispatch 006 (2026-12-03)
 
 Local branch `feature/research-r001-frozen-v1` starts at preserved Dispatch 004

@@ -14,7 +14,7 @@ from ict_cockpit.analysis.market_time import futures_trading_day_for
 
 PROTOCOL_DIR = Path(__file__).resolve().parents[1]/'research_protocols/r001_v1'
 PROTOCOL_HASH = '1afef452b5be1f300e1ddf165fd98e23288de55dd5f0825a6cdb7984f7e8d1be'
-VERSION = 'r001-frozen-v1'
+VERSION = 'r001-frozen-v1.1'
 TICK = Decimal('.25')
 FIVE = timedelta(minutes=5)
 
@@ -169,7 +169,8 @@ def inventory(inputs,manifest):
         stamp=f.local(dt,'10:15');c,prev=bars[stamp-FIVE],bars[stamp-2*FIVE]
         sign=(c.close>prev.close)-(c.close<prev.close)
         fixed={'date':day['date'],'time':stamp.isoformat(),'side':sign,'reference':str(c.close),
-               'labels':{str(h):label(bars,stamp,sign,c.close,h,day)[0] for h in (15,30)}}
+               'labels':{str(h):label(bars,stamp,sign,c.close,h,day)[0] for h in (15,30)},
+               'pre_reference_volatility':str(pre_a_volatility(bars,stamp+3*FIVE))}
         controls.append(fixed);day['fixed']=fixed
         if ev:
             case=ev[0];v=Decimal(case['pre_a_volatility']);pool=[]
@@ -189,7 +190,9 @@ def inventory(inputs,manifest):
             for distance,_,_,donor,t in chosen:
                 bs=indexed[donor['dataset_id']];reference=bs[t-FIVE].close
                 record['donors'].append({'date':donor['date'],'dataset_id':donor['dataset_id'],'contract':donor['contract'],
-                    'clock':case['clock'],'log_distance':distance,'pre_a_volatility':str(pre_a_volatility(bs,t)),
+                    'clock':case['clock'],'pseudo_time':t.isoformat(),'feature_available_at':t.isoformat(),
+                    'label_available_at':{str(h):(t+timedelta(minutes=h)).isoformat() for h in (15,30)},
+                    'log_distance':distance,'pre_a_volatility':str(pre_a_volatility(bs,t)),
                     'reference':str(reference),'borrowed_side':case['side'],
                     'labels':{str(h):label(bs,t,case['side'],reference,h,donor)[0] for h in (15,30)}})
             for h in ('15','30'):
@@ -212,6 +215,8 @@ def policy_summary(days,matches,h='15'):
     return {'eligible_dates':len(valid),'excluded_dates_by_reason':dict(Counter(d['reason'] for d in days if d['reason'])),
        'event_dates':sum(bool(d['first']) for d in valid),'no_event_dates':sum(not d['first'] for d in valid),
        'all_events':sum(len(d['event_ids']) for d in valid),'second_events':sum(bool(d['second']) for d in valid),
+       'first_exposure_rate':sum(bool(d['first']) for d in valid)/len(valid) if valid else None,
+       'second_exposure_rate':sum(bool(d['second']) for d in valid)/len(valid) if valid else None,
        'matched_cases':sum(m['status']=='matched' for m in matches),'unmatched_cases':sum(m['status']=='unmatched' for m in matches),
        'labeled_first_events':sum(d['first'] is not None and d['policies'][h]['first'] is not None for d in valid),
        'first_metric_dates':sum(a is not None for a in first),'second_metric_dates':sum(a is not None for a in second),
@@ -230,6 +235,8 @@ def policy_summary(days,matches,h='15'):
 def evaluate(inputs,manifest):
     from ict_cockpit.analysis.research_statistics import inference
     result=inventory(inputs,manifest)
+    secondary=normalized_secondary(result)
+    result['normalized_secondary']=secondary
     result['partitions']={}
     for partition in ('development','validation','holdout'):
         days=[d for d in result['days'] if d['partition']==partition]
@@ -238,8 +245,8 @@ def evaluate(inputs,manifest):
         result['partitions'][partition]={'primary':policy_summary(days,matches),
           'secondary_30m':policy_summary(days,matches,'30'),
           'annual':{year:policy_summary([d for d in days if d['date'][:4]==year],[m for m in matches if m['case_date'][:4]==year]) for year in sorted({d['date'][:4] for d in days})},
-          'uncertainty':inference(days,matches,partition)}
-    result['tested_variants_ledger']=['R1.primary.15m.matched_first','R3.primary.15m.first_minus_second',
+          'uncertainty':inference(days,matches,partition,[e for e in result['events'] if e['partition']==partition])}
+    result['tested_variants_ledger']=['exploratory.pre_A_volatility_normalized_15m','R1.primary.15m.matched_first','R3.primary.15m.first_minus_second',
         'exploratory.30m','exploratory.fixed_1015','exploratory.both_events_subset','exploratory.annual','exploratory.block_lengths_5_10_40']
     result['limits']=['Signed ticks are descriptive price changes, never executable P&L or fills.',
         'Matching is conditional association with borrowed counterfactual side, not causal/tradable evidence.',
@@ -257,7 +264,7 @@ def fingerprint():
 
 def make_result(inputs,manifest,analysis='R1_R3'):
     if analysis not in ('R1_R3','R4'):raise ValueError('Unknown frozen analysis')
-    from ict_cockpit.analysis import research_r4
+    from ict_cockpit.analysis import research_r4, research_statistics as stats
     result=evaluate(inputs,manifest) if analysis=='R1_R3' else research_r4.evaluate(inputs,manifest)
     root=Path(__file__).resolve().parents[3]
     try:commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True,stderr=subprocess.DEVNULL).strip()
@@ -265,12 +272,16 @@ def make_result(inputs,manifest,analysis='R1_R3'):
     try:dirty=bool(subprocess.check_output(['git','status','--porcelain'],cwd=root,text=True,stderr=subprocess.DEVNULL).strip())
     except (OSError,subprocess.CalledProcessError):dirty=None
     payload={'code_dirty':dirty,'format':VERSION,'analysis':analysis,'recorded_at':datetime.now(timezone.utc).isoformat(),'engine_sources':fingerprint(),
-             'code_commit_sha':commit,'protocol':protocol(),'manifest':manifest,'result':result,'calculation_id':r.digest(result)}
+             'code_commit_sha':commit,'statistical_delta':stats.delta(),
+             'statistical_delta_sha256':stats.DELTA_HASH,'protocol':protocol(),'manifest':manifest,'result':result,'calculation_id':r.digest(result)}
     return {'artifact_id':r.digest(payload),**payload}
 
 
 def verify_result(inputs,artifact):
-    r.exact_fields(artifact,('artifact_id','code_dirty','format','analysis','recorded_at','engine_sources','code_commit_sha','protocol','manifest','result','calculation_id'),'R001 artifact')
+    r.exact_fields(artifact,('artifact_id','statistical_delta','statistical_delta_sha256','code_dirty','format','analysis','recorded_at','engine_sources','code_commit_sha','protocol','manifest','result','calculation_id'),'R001 artifact')
+    from ict_cockpit.analysis import research_statistics as stats
+    if artifact['statistical_delta']!=stats.delta() or artifact['statistical_delta_sha256']!=stats.DELTA_HASH:
+        raise ValueError('Statistical delta differs')
     r.instant(artifact['recorded_at'])
     if artifact['format']!=VERSION or artifact['engine_sources']!=fingerprint() or artifact['protocol']!=protocol():raise ValueError('Engine/protocol differs')
     if artifact['artifact_id']!=r.digest({k:v for k,v in artifact.items() if k!='artifact_id'}):raise ValueError('Artifact changed')
@@ -285,6 +296,7 @@ def report_text(artifact):
     lines=['# Frozen R001 research report',
            'Source basis: '+artifact['manifest']['source_basis'],
            'Protocol: ict-r001-experiment-freeze@1.0.0 / '+PROTOCOL_HASH,
+           'Statistical amendment: '+artifact['statistical_delta']['schema_id']+'@1.1.0 / '+artifact['statistical_delta_sha256'],
            'Calculation: '+artifact['calculation_id'],
            'Signed price displacement is not fills, P&L or an established edge.']
     if artifact['analysis']=='R4':
@@ -300,8 +312,70 @@ def report_text(artifact):
             for k in ('R1_matched_excess_ticks','R3_first_minus_second_ticks'):
                 value=v[k];direction='missing' if value is None else 'positive' if value>0 else 'negative' if value<0 else 'null'
                 lines.append(f'{k}: {value} ({direction}; descriptive ticks).')
-            lines+=['Primary CI/bootstrap: '+json.dumps(u['primary'],sort_keys=True),
+            lines+=['R1 always withheld; diagnostic p is not nominal inference.',
+                    'Governing basic CI / diagnostic percentile CI: '+json.dumps(u['primary'],sort_keys=True),
                     'Holm adjusted: '+json.dumps(u['holm_two_sided_adjusted'],sort_keys=True),
                     'Donor dependence unresolved: '+str(u['R1_dependence_unresolved']),
                     'No automatic strategy promotion or financial authorization.']
     return '\n'.join(lines)+'\n'
+
+
+def normalize_outcome(value, volatility_points):
+    if value is None:
+        return {'value':None,'reason':'missing_label'}
+    if volatility_points is None:
+        return {'value':None,'reason':'missing_pre_reference_volatility'}
+    v=Decimal(volatility_points)
+    if not v.is_finite() or v<=0:
+        return {'value':None,'reason':'zero_or_invalid_pre_reference_volatility'}
+    return {'value':float(Decimal(str(value))/(v/TICK)),'reason':None}
+
+
+def normalized_secondary(result):
+    """Additive dimensionless secondary; never changes primary cohort or matching."""
+    events={e['id']:e for e in result['events']}
+    event_values={k:normalize_outcome(e['labels']['15'],e['pre_a_volatility']) for k,e in events.items()}
+    rows=[];contrasts=[]
+    for d in result['days']:
+        if d['reason']:continue
+        pol={k:event_values[d[k]] if d[k] else {'value':0.0,'reason':'no_signal'} for k in ('first','second')}
+        a,b=pol['first']['value'],pol['second']['value']
+        fixed=d['fixed'];fv=normalize_outcome(fixed['labels']['15'],fixed['pre_reference_volatility'])
+        if not fixed['side']:fv={'value':0.0,'reason':'no_signal'}
+        rows.append({'date':d['date'],'partition':d['partition'],'policies':pol,
+                     'contrast':a-b if a is not None and b is not None else None,'fixed':fv})
+    for m in result['matches']:
+        case=event_values[m['case_id']]
+        donors=[normalize_outcome(d['labels']['15'],d['pre_a_volatility']) for d in m['donors']]
+        vals=[d['value'] for d in donors]
+        value=case['value']-statistics.mean(vals) if case['value'] is not None and vals and None not in vals else None
+        contrasts.append({'case_date':m['case_date'],'partition':m['partition'],'case':case,'donors':donors,
+                          'contrast':value,'reason':None if value is not None else 'unmatched_or_missing_normalization'})
+    summaries={}
+    for p in sorted({d['partition'] for d in rows}):
+        rr=[r for r in rows if r['partition']==p];cc=[c for c in contrasts if c['partition']==p]
+        def mean(xs):
+            xs=[x for x in xs if x is not None]
+            return statistics.mean(xs) if xs else None
+        summaries[p]={'R1_mean':mean([c['contrast'] for c in cc]),'R3_mean':mean([r['contrast'] for r in rr]),
+                      'R1_labeled_n':sum(c['contrast'] is not None for c in cc),
+                      'R3_labeled_n':sum(r['contrast'] is not None for r in rr),
+                      'R3_missing_n':sum(r['contrast'] is None for r in rr),'eligible_n':len(rr)}
+    # Pre-event comparison ledger permits covariate/calendar coverage inspection without future scales.
+    coverage=[{'date':m['case_date'],'matched':m['status']=='matched','clock':events[m['case_id']]['clock'],
+               'side':events[m['case_id']]['side'],'pre_a_volatility':events[m['case_id']]['pre_a_volatility'],
+               'contract':events[m['case_id']]['contract']} for m in result['matches']]
+    coverage_groups={}
+    for group in (True,False):
+        subset=[c for c in coverage if c['matched']==group]
+        vols=[Decimal(c['pre_a_volatility']) for c in subset]
+        coverage_groups['matched' if group else 'unmatched']={
+            'n':len(subset),'median_pre_a_TR_points':str(statistics.median(vols)) if vols else None,
+            'clock_counts':dict(Counter(c['clock'] for c in subset)),
+            'side_counts':dict(Counter(str(c['side']) for c in subset)),
+            'contract_counts':dict(Counter(c['contract'] for c in subset)),
+            'weekday_counts':dict(Counter(str(date.fromisoformat(c['date']).weekday()) for c in subset)),
+            'year_counts':dict(Counter(c['date'][:4] for c in subset))}
+    return {'status':'EXPLORATORY_ONLY','units':'dimensionless','events':event_values,
+            'matched_unmatched_pre_event_comparison':coverage_groups,
+            'days':rows,'matches':contrasts,'partitions':summaries,'coverage_pre_event_ledger':coverage}
