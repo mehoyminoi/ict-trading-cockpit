@@ -1,9 +1,14 @@
 {
-  "revision": "dispatch006@1",
+  "revision": "dispatch009-pilot-metadata@1",
   "classification": "qa_development",
   "source_url": "https://x01.frd-data.com/frd_sample_futures_NQ.zip",
   "source_sha256": "6e8a5c41e75aa1f5812cdc2db5da477795193e313bcd82bbd92043f5338913ed",
   "qa_dates": [
+    "2024-03-04",
+    "2024-03-05",
+    "2024-03-06",
+    "2024-03-07",
+    "2024-03-08",
     "2026-11-15",
     "2026-11-16",
     "2026-11-17",
@@ -17,5 +22,19 @@
     "2026-11-26",
     "2026-11-27"
   ],
-  "limits": "Source QA only; no labels computed. Dates cannot be untouched holdout even for another contract source."
+  "limits": "Source QA only; no labels computed. Dates cannot be untouched holdout even for another contract source.",
+  "additional_sources": [
+    {
+      "archive_sha256": "4c03f86da32c3b5dc9de342bcc6c87b4e2987f4623b3e6ae5d9d2d0b8eb8771e",
+      "dates": [
+        "2024-03-04",
+        "2024-03-05",
+        "2024-03-06",
+        "2024-03-07",
+        "2024-03-08"
+      ],
+      "classification": "qa_development",
+      "basis": "Operator-acquired NQH4 pilot; source/metadata inspected. Not untouched validation or holdout."
+    }
+  ]
 }

@@ -1,3 +1,9 @@
+> **2026-12-06 update:** Uploaded pilot and reference archives have now been independently
+> verified and processed privately under the operator-supplied provider clarification.
+> The local-only/pending statements below describe the original kit checkpoint.
+> Do not repeat the operator procedure. See [current reference QA](RESEARCH_METADATA_QA_V1.md)
+> for the verified five-day calendar, first descriptive run and remaining wider-sample work.
+
 # Local NQ pilot QA — Dispatch 009
 
 One isolated deployment contains the current research engine, additive statistical protocol

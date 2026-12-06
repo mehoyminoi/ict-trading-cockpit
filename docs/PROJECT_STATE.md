@@ -1,3 +1,20 @@
+# Active checkpoint — pilot metadata integration (2026-12-06)
+
+Local `feature/research-metadata-qa-v0`, based on `5c7d781`; read
+[reference QA and pilot evidence](RESEARCH_METADATA_QA_V1.md). Actual uploaded NQH4
+OHLCV/Definition/Status verified; five pilot dates pass existing calendar/coverage QA.
+Source validation is now repeatable through the offline metadata command and local kit.
+Central exposure ledger includes all five QA dates. Original frozen definitions unchanged.
+Verification: 175 focused and 1,507 full tests PASS (134 isolated modules; zero failures/errors/skips).
+First descriptive R001 run reproduced: 14 events, four matched cases/one unmatched;
+R1 withheld and R3 insufficient, no edge/holdout/strategy conclusion. Operator supplied
+private-use licensing clarification; historical local-only receipt text remains immutable.
+
+Next: broader sample contract/day/metadata coverage and cost before acquisition; avoid
+repeat operator deployment, UI tests or joint R1 inference work. No purchase, publication,
+merge, account access or PR116/117 change. Original recovery and source archives preserved.
+Earlier checkpoints below are historical; do not revive resolved pilot blockers.
+
 # Active checkpoint — Dispatch 009 (2026-12-03)
 
 Local branch `feature/research-statistical-v1-1`, parent Dispatch 006

@@ -4,7 +4,7 @@
 
 Development status only — separate from your study progress, trade plan and competency assessments. This is a snapshot shipped with your installed version, not a live GitHub tracker.
 
-**Updated:** 2026-12-03 · local Dispatch 009 additive statistical integration; not yet published.
+**Updated:** 2026-12-06 · local reference QA and descriptive pilot; not yet published.
 
 ## Accepted — foundations you have exercised
 
@@ -40,9 +40,7 @@ is a development checkpoint, not evidence of either draft being merged.
 
 ## Next — shortest useful sequence
 
-1. Run the consolidated local QA kit on the acquired Databento NQH4 pilot; return only its
-   no-price report. Source integrity checks passed on the operator workstation; engine QA
-   remains pending. Preserve licensing boundaries and QA exposure classification.
+1. Pilot source/reference QA and the first descriptive calculation now reproduce: five QA-exposed dates, 14 events. R1 inference remains withheld; R3 sample support is insufficient. Next establish broader contract/day mapping and matching metadata coverage/cost before acquisition. No repeated operator test requested.
 2. Verify calendar/contract/day coverage and register a larger sample; run descriptive
    measurements with frozen definitions. R1 joint inference is deferred, not a prerequisite. Keep
    hypotheses, retrospective labels and prospective evidence distinct.
