@@ -1,3 +1,8 @@
+> Current path: [reproducible acquisition workflow](RESEARCH_ACQUISITION_WORKFLOW_V1.md).
+> Databento pilot and reference QA have completed; avoid repeating the original provider
+> exploration below. Historical prices/options are not current quotes. Account/spending
+> authorization remains explicit; automated workflow has not accessed an account.
+
 # Data acquisition — Dispatch 006 (2026-12-03)
 
 Check existing TradeStation access first for a tiny pilot. Prefer Databento usage-based

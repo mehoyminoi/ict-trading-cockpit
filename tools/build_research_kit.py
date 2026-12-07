@@ -10,10 +10,10 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def build(destination):
-    owners=['research','research_fvg','research_databento','research_r001','research_statistics','research_r4','research_pilot','research_metadata','market_time']
+    owners=['research','research_fvg','research_databento','research_r001','research_statistics','research_r4','research_pilot','research_metadata','research_acquisition','research_databento_http','market_time']
     paths=[Path('src/ict_cockpit/analysis')/(name+'.py') for name in owners]
     paths += [Path('src/ict_cockpit/__init__.py'),Path('src/ict_cockpit/analysis/__init__.py'),
-              Path('tools/research.py'),Path('tools/research_pilot_qa.py'),Path('tools/research_metadata_qa.py'),Path('docs/RESEARCH_LOCAL_PILOT_QA_V1.md'),Path('docs/RESEARCH_METADATA_QA_V1.md')]
+              Path('tools/research.py'),Path('tools/research_pilot_qa.py'),Path('tools/research_metadata_qa.py'),Path('tools/research_acquire.py'),Path('docs/RESEARCH_LOCAL_PILOT_QA_V1.md'),Path('docs/RESEARCH_METADATA_QA_V1.md'),Path('docs/RESEARCH_ACQUISITION_WORKFLOW_V1.md')]
     paths += [p.relative_to(ROOT) for p in (ROOT/'src/ict_cockpit/research_protocols').rglob('*')
               if p.is_file() and '__pycache__' not in p.parts and p.suffix!='.pyc']
     payload={p.as_posix():(ROOT/p).read_bytes() for p in paths}

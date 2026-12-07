@@ -4,7 +4,7 @@
 
 Development status only — separate from your study progress, trade plan and competency assessments. This is a snapshot shipped with your installed version, not a live GitHub tracker.
 
-**Updated:** 2026-12-06 · local reference QA and descriptive pilot; not yet published.
+**Updated:** 2026-12-06 · local acquisition workflow; not yet published.
 
 ## Accepted — foundations you have exercised
 
@@ -29,6 +29,8 @@ coverage/exposure safeguards, uncertainty reports and bounded chronological R4 f
 extending existing source-preserving ingestion and reproducibility. Frozen v1.1 support, dependence and multiplicity safeguards are integrated and automated.
 R1 confirmatory inference stays withheld regardless of favorable diagnostics. Real public sample QA passed structural checks but was rejected for research because
 contract identity is unspecified. No market edge, adopted strategy or full readiness claimed.
+
+**Acquisition:** saved multi-schema requests, reviewed estimates, durable job IDs and verified collection are implemented locally and tested with a fake provider. First authorized account quote remains unverified. No automatic spending or outcome inspection.
 
 **Current operator check:** none requested. Trial B demonstrated partial continuity,
 but dense/clipped Review presentation, distinct AMDX channels and separated transition

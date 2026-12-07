@@ -1,3 +1,17 @@
+# Active checkpoint — acquisition workflow (2026-12-06 America/Denver)
+
+Local `feature/research-acquisition-workflow-v0`, based on `4374b20`; read
+[acquisition workflow](RESEARCH_ACQUISITION_WORKFLOW_V1.md). Saved three-schema plans,
+quote/approval binding, conservative paid-job retry handling, verified resumable collection
+and private source receipts now extend the existing engine/kit. No account, purchase, new
+data or holdout was accessed; provider interface verified against public docs/source only.
+Verification: 210 focused tests and 1,542 full tests PASS across 135 isolated modules;
+zero failures/errors/skips. Synthetic provider/transport tests only; no paid/live validation.
+Next narrow external check: an explicitly authorized workstation quote, then budget review.
+No repeated GUI/operator tests. Broader source coverage/day-map registration still precedes
+outcomes. Original frozen protocols, previous pilot findings and PR116/117 preserved.
+No remote publication or merge. Historical handoffs below retain their original evidence.
+
 # Active checkpoint — pilot metadata integration (2026-12-06)
 
 Local `feature/research-metadata-qa-v0`, based on `5c7d781`; read
