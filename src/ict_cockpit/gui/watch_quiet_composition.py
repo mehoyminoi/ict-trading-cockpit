@@ -111,10 +111,17 @@ class WatchOrientationRail(QFrame):
     def load_context(self, run, projection, safety_text: str) -> None:
         context = dict(run.market_time_context or {}) if run is not None else {}
         session = str(context.get("session", "Closed"))
-        self.position_label.setText(f"Position\nWatch · {session}")
+        environment = (
+            f"{run.environment.value} · {run.purpose.value}"
+            if run is not None else "No active run"
+        )
+        self.position_label.setText(f"{environment}\nWatch · {session}")
         replay = run is not None and run.environment.value == "Replay"
         self.market_time_label.setText(
-            f"{'Manual Replay' if replay else 'Market time'}\n{_market_clock(context)} ET")
+            f"{'Manual Replay' if replay else 'Market time'}\n"
+            f"{str(context.get('captured_at', 'Unknown'))[:10]}\n"
+            f"{_market_clock(context)} ET\n"
+            f"Trading day {context.get('futures_trading_day', 'Unknown')}")
         self.market_time_label.setToolTip(
             str(context.get("captured_at", "Unknown")) +
             (" · America/New_York · operator-selected, not TradingView-synchronized" if replay else ""))
@@ -200,8 +207,18 @@ class WatchAMDXNowWidget(QFrame):
         layout.addWidget(heading)
         layout.addWidget(self.higher_label)
         layout.addWidget(self.target_label)
-        layout.addWidget(self.table)
-        layout.addLayout(actions)
+        self.detail_toggle = QPushButton("Show AMDX controls")
+        self.detail_toggle.setCheckable(True)
+        self.detail_toggle.hide()
+        self.detail_toggle.toggled.connect(self._update_disclosure)
+        self.details = QWidget()
+        detail_layout = QVBoxLayout(self.details)
+        detail_layout.setContentsMargins(0, 0, 0, 0)
+        detail_layout.addWidget(self.table)
+        detail_layout.addLayout(actions)
+        self._compact = False
+        layout.addWidget(self.detail_toggle)
+        layout.addWidget(self.details)
         layout.addWidget(self.status_label)
         layout.addWidget(self.full_stack_button)
         layout.addStretch()
@@ -209,6 +226,17 @@ class WatchAMDXNowWidget(QFrame):
         source.decision_projection_changed.connect(self.refresh_projection)
         source.recorded.connect(lambda _claim: self.refresh_projection(source.decision_projection()))
         self.refresh_projection(self.projection)
+
+    def set_compact(self, compact: bool) -> None:
+        self._compact = compact
+        self.setMaximumWidth(16777215 if compact else 500)
+        self.detail_toggle.setVisible(compact)
+        self._update_disclosure()
+
+    def _update_disclosure(self) -> None:
+        expanded = self.detail_toggle.isChecked()
+        self.details.setVisible(not self._compact or expanded)
+        self.detail_toggle.setText("Hide AMDX controls" if expanded else "Show AMDX controls")
 
     def _select_quarter(self, row: int, column: int) -> None:
         if column >= 4:
@@ -465,6 +493,7 @@ class WatchQuietCompositionWidget(QWidget):
         self.grid.setContentsMargins(0, 0, 0, 0)
         self.grid.setSpacing(7)
         self.profile = ""
+        self._compact = None
         self.set_profile(profile)
 
         self.setStyleSheet(
@@ -488,30 +517,51 @@ class WatchQuietCompositionWidget(QWidget):
     def set_profile(self, profile: str) -> None:
         if profile not in DISPLAY_PROFILES:
             raise ValueError(f"unknown workspace display profile: {profile}")
-        for widget in (
-            self.orientation,
-            self.operating_scroll,
-            self.amdx_now,
-            self.safety,
-        ):
-            self.grid.removeWidget(widget)
         self.profile = profile
-        self.orientation.set_profile(profile)
-        if profile == "tv-below":
+        self._arrange_regions(force=True)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._arrange_regions()
+
+    def _arrange_regions(self, *, force=False) -> None:
+        # Preserve all existing owners and edit state; only their placement changes.
+        compact = self.width() < 900
+        if not force and compact == self._compact:
+            return
+        self._compact = compact
+        for widget in (self.orientation, self.operating_scroll, self.amdx_now, self.safety):
+            self.grid.removeWidget(widget)
+        for index in range(4):
+            self.grid.setRowStretch(index, 0)
+            self.grid.setColumnStretch(index, 0)
+        self.orientation.set_profile(self.profile)
+        self.amdx_now.set_compact(compact)
+        if compact:
+            # Keep the current AMDX interpretation visible below the operating
+            # canvas rather than squeezing both into unreadable side-by-side columns.
+            self.orientation.box.setDirection(QBoxLayout.Direction.TopToBottom)
+            self.orientation.setMaximumWidth(170)
+            self.orientation.setMaximumHeight(16777215)
+            self.grid.addWidget(self.orientation, 0, 0, 2, 1)
+            self.grid.addWidget(self.operating_scroll, 0, 1)
+            self.grid.addWidget(self.amdx_now, 1, 1)
+            self.grid.addWidget(self.safety, 2, 0, 1, 2)
+            self.grid.setColumnStretch(1, 1)
+            self.grid.setRowStretch(0, 1)
+        elif self.profile == "tv-below":
             self.grid.addWidget(self.operating_scroll, 0, 0)
             self.grid.addWidget(self.amdx_now, 0, 1)
             self.grid.addWidget(self.safety, 1, 0, 1, 2)
             self.grid.addWidget(self.orientation, 2, 0, 1, 2)
             self.grid.setColumnStretch(0, 3)
             self.grid.setColumnStretch(1, 2)
-            self.grid.setColumnStretch(2, 0)
             self.grid.setRowStretch(0, 1)
         else:
             self.grid.addWidget(self.orientation, 0, 0, 2, 1)
             self.grid.addWidget(self.operating_scroll, 0, 1)
             self.grid.addWidget(self.amdx_now, 0, 2)
             self.grid.addWidget(self.safety, 1, 1, 1, 2)
-            self.grid.setColumnStretch(0, 0)
             self.grid.setColumnStretch(1, 3)
             self.grid.setColumnStretch(2, 2)
             self.grid.setRowStretch(0, 1)

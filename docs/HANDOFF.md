@@ -1,3 +1,38 @@
+# Watch responsive follow-up — 2026-12-10
+
+Local descendant of `03242b2fe4b8c68dd767b8d7d1ef83a3dd3e2f4b` on
+`feature/watch-carry-forward-readability-v0`; installed/published PR118 candidate
+remains unchanged. No new publication, deployment, main merge or data access.
+
+- Addresses the prior 1000px-window clipping finding: the existing operating and
+  AMDX widgets stack at narrow composition widths. Current AMDX context, target,
+  errors/status and full-lens access remain visible; table/edit controls use an
+  explicit Show/Hide AMDX controls disclosure at narrow widths. Wide layouts retain
+  immediate editing. Expansion choice survives resize within the running session;
+  no new persisted preference or interpretation owner is introduced.
+- Watch orientation now visibly identifies environment/purpose, market civil date,
+  ET time and futures trading-day identity. The civil/trading dates remain distinct
+  across the evening boundary. No clock, timezone storage or run behavior changed.
+- Tests cover actual operating-widget fit at requested 1000/1344/1600 window widths,
+  unchanged unsaved observation and AMDX projection/command count through resize,
+  disclosure without writes, and Live/Execution evening-date labeling independently
+  from Replay/Rehearsal. Offscreen 1000x900 rendering inspected; native KDE appearance
+  and arbitrary smaller windows are not certified. Vertical scrolling is still
+  necessary for the dense operating content. No repeated operator exercise requested.
+- Existing Help roadmap updated to distinguish bounded operator continuity evidence
+  on the aggregate candidate from local-only responsive improvements. Full trading
+  workflow readiness and research effectiveness remain unestablished.
+- Remaining: consistent Review timestamp presentation, chart fit/zoom, broader
+  workflow composition, and normal reopening of the synthetic Review workspace.
+  No new trading rules, schema, source data, AMDX ownership or frozen-protocol edits.
+
+Focused verification: 46 PASS on Python3.10/Qt6.8.3 (238.63s) and
+46 PASS on Python3.12/Qt6.12 (191.62s). Scope: Watch composition/evidence,
+TDA-Watch journey, Replay reference and Replay-Review integration. No failures
+or skips; full-suite regression not rerun. Recovery receipt records commit/tree.
+Earlier findings below remain historical; the 1000px limitation is now addressed only
+within the tested geometry and workflow scope, not claimed solved for every window.
+
 # Post-PR118 practical acceptance and local readability correction — 2026-12-10
 
 This checkpoint supersedes the publication/deployment status in the historical
