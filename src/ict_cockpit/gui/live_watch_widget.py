@@ -1,4 +1,4 @@
-from PySide6.QtCore import Signal
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QListWidget,
+    QListView,
     QPushButton,
     QVBoxLayout,
     QWidget,
@@ -112,7 +113,13 @@ class LiveWatchWidget(QWidget):
         self.qt_stack_watch_label = QLabel("QT stack watch · No repeated raw-quarter alignment")
         self.qt_stack_watch_label.setWordWrap(True)
         self.watch_points_list = QListWidget()
-        self.watch_points_list.setMaximumHeight(145)
+        self.watch_points_list.setWordWrap(True)
+        self.watch_points_list.setTextElideMode(Qt.TextElideMode.ElideNone)
+        self.watch_points_list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.watch_points_list.setResizeMode(QListView.ResizeMode.Adjust)
+        self.watch_points_list.setSpacing(5)
+        self.watch_points_list.setMinimumHeight(145)
+        self.watch_points_list.setMaximumHeight(220)
         tda_layout.addWidget(tda_heading)
         tda_layout.addWidget(self.tda_summary_label)
         tda_layout.addWidget(self.qt_summary_label)
@@ -168,6 +175,8 @@ class LiveWatchWidget(QWidget):
         risk_heading.setStyleSheet("font-weight: 600;")
         self.risk_instrument_label = QLabel("Instrument / account context: inherited when configured")
         self.risk_stop_label = QLabel("Model stop rule: see setup candidate")
+        self.risk_instrument_label.setWordWrap(True)
+        self.risk_stop_label.setWordWrap(True)
         self.risk_status_label = QLabel()
         self.risk_status_label.setWordWrap(True)
         risk_layout.addWidget(risk_heading)
@@ -221,8 +230,8 @@ class LiveWatchWidget(QWidget):
         dashboard.setContentsMargins(0, 0, 0, 0)
         dashboard.setHorizontalSpacing(8)
         dashboard.setVerticalSpacing(8)
-        dashboard.addWidget(self.tda_frame, 0, 0, 2, 1)
-        dashboard.addWidget(self.authorization_frame, 0, 1)
+        dashboard.addWidget(self.tda_frame, 0, 0, 1, 2)
+        dashboard.addWidget(self.authorization_frame, 1, 0)
         dashboard.addWidget(self.risk_frame, 1, 1)
         dashboard.setColumnStretch(0, 3)
         dashboard.setColumnStretch(1, 2)
@@ -440,10 +449,9 @@ class LiveWatchWidget(QWidget):
         if not populated:
             self.watch_points_list.addItem("○ No TDA synthesis observations recorded")
         for station_id, observation in populated:
-            compact = observation.replace("\n", " ")
-            if len(compact) > 180:
-                compact = compact[:177] + "..."
-            self.watch_points_list.addItem(f"○ {station_names.get(station_id, station_id)} · {compact}")
+            self.watch_points_list.addItem(
+                f"○ {station_names.get(station_id, station_id)}\n{observation}"
+            )
 
     def _render_candidates(self, candidates: list[SetupCandidate], tda_session: TDAStationSession | None, trading_run: TradingRun | None) -> None:
         self._clear_layout(self.criteria_layout)

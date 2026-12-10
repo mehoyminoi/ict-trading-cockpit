@@ -179,3 +179,40 @@ def test_named_monitor_profile_moves_one_orientation_rail_and_persists(cockpit):
         assert restored_composition.profile == "tv-below"
     finally:
         dispose(restored)
+
+
+@pytest.mark.parametrize("width", [1344, 1600])
+def test_carry_forward_wraps_complete_observation_after_resize(cockpit, width):
+    window, shell, _connection = cockpit
+    assert shell.runtime.apply_transition("live-return-analysis")
+    runner = shell.runtime.tda_station_runner_widget
+    note = (
+        "Synthetic acceptance scenario—not historical market analysis. "
+        "Direction remains uncertain. Wait for clearer displacement before "
+        "considering an opportunity; stand down if evidence remains insufficient.\n"
+        "This final sentence must remain available beyond the old excerpt limit."
+    )
+    station = runner.session.observations[0]
+    runner.select_station(station.station_id)
+    runner.observation_input.setPlainText(note)
+    assert shell.runtime.apply_transition("finish-tda", override_incomplete=True)
+    shell._update_view()
+    window.resize(width, 900)
+    QApplication.processEvents()
+    listing = shell.runtime.live_watch_widget.watch_points_list
+    listing.doItemsLayout()
+    QApplication.processEvents()
+    viewport = shell.runtime.watch_quiet_composition.operating_scroll.viewport()
+    assert shell.runtime.live_watch_widget.width() <= viewport.width()
+    item = listing.item(0)
+    assert note in item.text()
+    assert listing.visualItemRect(item).height() > listing.fontMetrics().height() * 3
+    assert listing.horizontalScrollBar().maximum() == 0
+    assert not listing.horizontalScrollBar().isVisible()
+    assert station.completed is False
+    # Refresh and resize do not shorten, reinterpret or complete the original note.
+    window.resize(width + 100, 900)
+    shell._update_view()
+    QApplication.processEvents()
+    assert note in listing.item(0).text()
+    assert station.observation == note

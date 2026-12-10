@@ -1,3 +1,66 @@
+# Post-PR118 practical acceptance and local readability correction — 2026-12-10
+
+This checkpoint supersedes the publication/deployment status in the historical
+Dispatch016 section below. Operator reports publication completed for candidate
+`9bbaa8c10935ecbee08f698ecbd66577c629cc57`, aggregate draft PR118, followed by
+explicitly authorized side-by-side installation and acceptance on a workspace copy.
+No main merge, authentic-workspace cutover or retirement is authorized. This turn
+has not independently refreshed remote refs. The published/installed candidate is
+unchanged; the following correction is a separate local descendant branch
+`feature/watch-carry-forward-readability-v0`.
+
+## Operator evidence on the installed candidate
+
+- Familiar Asia/quartet Study investigation, chart and context recovered after a
+  genuine time gap and after closing/reopening. Busy presentation still allowed
+  reconstruction. No follow-up question naturally emerged; none was forced.
+- Resume active run restored a retained Live/Execution run. Replay control was
+  correctly absent, but environment and date were difficult to locate. Assistant
+  initially misdirected navigation toward starting another run; the existing
+  active-run guard prevented this. No existing run was relabeled or concluded.
+- Separate synthetic Replay fixture: original TDA observation and later Watch
+  observation recoverable in Review; incomplete TDA explicitly recorded. The first
+  observation belonged to Instrument/Session Context, not Premarket Thesis, so
+  the empty thesis message was correct. All retained notes exposed that observation.
+- Watch carry-forward required over 30 seconds of searching and was horizontally
+  clipped. Review distinguished market-reference time from recording time, but
+  mixed New York and workstation offsets imposed conversion effort. No incorrect
+  stored timestamp demonstrated. Process takeaway entered; run left unconcluded.
+- Full-size chart needed manual window resizing; fit/zoom remains a usability item.
+- These are bounded continuity findings, not complete TDA/Watch operational
+  acceptance, market efficacy, or acceptance of the subsequent local correction.
+
+## Local correction and remaining limits
+
+Carry-forward now shows station heading on a separate line and full wrapped notes
+instead of 180-character excerpts. It occupies the operating panel width above
+existing authorization/risk controls; risk descriptions wrap as well. Existing
+station selection/priority, incomplete markers and authorization behavior remain
+unchanged. No persistence/schema, AMDX, Replay, research or protocol changes.
+
+Automated full-window tests exercise edit in TDA -> Watch -> resize at requested
+1344/1600 widths, verify full content, row wrapping, no horizontal scroll/clipping
+of the operating widget and unchanged incomplete notes. Offscreen rendering was
+inspected. An exploratory 1000-wide check failed: operating viewport was 162px
+versus existing 360px minimum widget width. This is an outstanding responsive
+Watch composition deficiency; smaller shared-monitor layouts are not certified.
+Initial test-fixture failures edited a dormant TDA session while Watch was active;
+the corrected fixtures use Return to Analysis and the editor/transition save path.
+An initial command used an installation venv without pytest; validation uses the
+existing dedicated test environments instead. No dependencies were installed.
+
+Final focused checks: 20 PASS on Python3.10/Qt6.8.3 (65.07s) and
+20 PASS on Python3.12/Qt6.12 (51.53s), covering Watch composition, evidence
+and the TDA-to-Watch journey. Logs are retained in the recovery receipt. No full regression,
+new operator review or native KDE visual check is claimed for this correction.
+Next: resolve narrow-window composition and environment/date orientation as a
+coherent follow-up; then consistent timestamp presentation. Avoid repeated operator
+smoke campaigns. Chart fit/zoom remains recorded. Review-resume tooling also needs
+attention: the synthetic journey launcher intentionally refuses a run already in
+Review; normal workspace opening is required, not regeneration of the fixture.
+No new publication, installation or PR118 update is authorized by this checkpoint.
+Frozen protocol versions and calendar/outcome-blind research restrictions remain.
+
 # Dispatch016 — separate local Python 3.10 compatibility correction
 
 Parent exact publication candidate remains069e1dc1e0371c71e0aa5e479aef883b3962f374.
