@@ -222,3 +222,18 @@ def test_gap_anywhere_in_multibar_horizon_excludes_label():
     dataset = make_dataset(b''.join(lines[:3] + lines[4:]), META)
     result = evaluate(dataset, dict(DEFINITION, horizon_bars=2))
     assert [r['status'] for r in result['rows']] == ['excluded_gap', 'excluded_gap', 'censored_partition_end', 'censored_partition_end']
+
+
+@pytest.mark.parametrize("fraction,expected", [("1",100000),("01",10000),("001",1000),("0001",100),("00001",10),("000001",1)])
+@pytest.mark.parametrize("offset", ["Z", "+00:00", "-05:00"])
+def test_short_fractional_seconds_keep_exact_value(fraction, expected, offset):
+    value = instant("2024-03-03T23:00:00." + fraction + offset)
+    assert value.microsecond == expected
+    assert value.utcoffset() == timedelta(0)
+    assert value.hour == (4 if offset == "-05:00" else 23)
+
+
+@pytest.mark.parametrize("value", ["2024-03-03T23:00:00.01", "2024-03-03T23:00:00..01Z", "2024-03-03T23:00:00.01+25:00"])
+def test_fraction_normalization_keeps_invalid_inputs_rejected(value):
+    with pytest.raises(ValueError, match="Invalid offset-aware timestamp"):
+        instant(value)

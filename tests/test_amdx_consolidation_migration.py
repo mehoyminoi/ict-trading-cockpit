@@ -91,7 +91,7 @@ print(json.dumps(metadata))
             if action==sqlite3.SQLITE_PRAGMA and a=='user_version' and b=='53' else sqlite3.SQLITE_OK)
         with pytest.raises(sqlite3.DatabaseError):
             initialize_schema(connection)
-        connection.set_authorizer(None)
+        connection.set_authorizer(lambda *_: sqlite3.SQLITE_OK)
         assert connection.execute('PRAGMA user_version').fetchone()[0] == 41
         assert schema_rows(connection) == original_schema
         assert {name: connection.execute('SELECT * FROM '+name).fetchall() for name in names} == before

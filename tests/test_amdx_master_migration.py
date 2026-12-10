@@ -40,7 +40,7 @@ def test_actual_v42_migration_preserves_every_source_row_and_assigns_nothing(tmp
         connection.set_authorizer(lambda action,*_:sqlite3.SQLITE_DENY if action==sqlite3.SQLITE_CREATE_TRIGGER else sqlite3.SQLITE_OK)
         with pytest.raises(sqlite3.DatabaseError):
             initialize_schema(connection)
-        connection.set_authorizer(None)
+        connection.set_authorizer(lambda *_: sqlite3.SQLITE_OK)
         assert connection.execute('PRAGMA user_version').fetchone()[0]==42
         assert not connection.execute("SELECT name FROM sqlite_master WHERE name LIKE '%master_binding%' OR name='idx_amdx_catalog_owner_instrument'").fetchall()
         assert {n:connection.execute(f'SELECT * FROM "{n}"').fetchall() for n in names}==before

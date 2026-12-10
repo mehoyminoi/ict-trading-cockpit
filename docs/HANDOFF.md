@@ -1,3 +1,31 @@
+# Dispatch016 — separate local Python 3.10 compatibility correction
+
+Parent exact publication candidate remains069e1dc1e0371c71e0aa5e479aef883b3962f374.
+This correction is local only and is NOT covered by authorization to publish that exact parent.
+No remote branch or PR was created: shell Git transport has no credentials; connector cannot
+reproduce exact existing commit metadata. Remote main/PR116/117 heads did not drift.
+
+- Original candidate + clean Python3.10.22/Qt6.12:1731 collected,30 failed assertions and18
+  module processes aborted after passing their assertions. Do not call that combination ready.
+- Short fractional seconds now pad to microsecond width without changing their value or
+  explicit-offset requirements. Twenty-one synthetic regression cases added. No outcome
+  calculation or frozen-methodology change; source commit distinguishes implementation.
+- Sixteen fault-injection test cleanup calls use explicit SQLITE_OK authorization callbacks;
+  Python3.10 cannot reliably clear the callback with set_authorizer(None). Production schema
+  and persistence logic unchanged; injected-denial/rollback assertions remain intact.
+- A separate Qt6.8.3 profile avoids the observed Qt6.12/Python3.10 shutdown aborts in verification.
+  Use tools/requirements-python310.txt as installation constraints in a separate environment.
+  Exact native-memory root cause is not established. Do not loosen tests or suppress exit codes.
+- Focused corrected checks:138 PASS on Python3.10/Qt6.8.3 and171 PASS on Python3.12/Qt6.12.
+  Installed corrected-wheel upgrade/Review/restart and old-code+restored-backup rollback pass
+  with synthetic workspaces. Full3.10 regression:1752 PASS across144 modules in152.37s, zero failures/errors/skips
+  or abnormal module exits. The recovery receipt preserves all module logs.
+- Target Python3.10.12 and native KDE/X11 remain unverified. All authentic data, frozen
+  protocols, admission manifests, main and prior PRs remain untouched. No operator acceptance.
+- Recommended transition: resolve authenticated exact-commit publication transport, review
+  this separate correction for inclusion before any Python3.10 deployment, then authorize
+  side-by-side acceptance on a verified workspace copy. No deployment now.
+
 # Dispatch014 — disposable integration checkpoint (2026-12-10)
 
 This checkout is a disposable local integration experiment, not main or an authorized

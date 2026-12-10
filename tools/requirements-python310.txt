@@ -1,0 +1,5 @@
+# Dispatch016 verified Python 3.10 profile. Use with pip -c, not as a new engine.
+PySide6==6.8.3
+PySide6-Addons==6.8.3
+PySide6-Essentials==6.8.3
+shiboken6==6.8.3

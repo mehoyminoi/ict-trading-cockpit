@@ -80,7 +80,7 @@ def test_migration_preserves_old_data_and_rolls_back(tmp_path):
         if fail:
             c.set_authorizer(lambda action,a,b,*_: sqlite3.SQLITE_DENY if action == sqlite3.SQLITE_PRAGMA and a == 'user_version' and b == '53' else sqlite3.SQLITE_OK)
             with pytest.raises(sqlite3.DatabaseError): initialize_schema(c)
-            c.set_authorizer(None)
+            c.set_authorizer(lambda *_: sqlite3.SQLITE_OK)
             assert c.execute('PRAGMA user_version').fetchone()[0] == 51
             assert not c.execute("SELECT name FROM sqlite_master WHERE name='study_task_registry'").fetchall()
         initialize_schema(c)

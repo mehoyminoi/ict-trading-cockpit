@@ -94,7 +94,7 @@ def test_actual_v52_reader_barrier_and_rollback(tmp_path):
     c.execute("INSERT INTO study_question VALUES ('q','p','{}')");c.commit()
     c.set_authorizer(lambda action,a,b,*_: sqlite3.SQLITE_DENY if action==sqlite3.SQLITE_PRAGMA and a=='user_version' and b=='53' else sqlite3.SQLITE_OK)
     with pytest.raises(sqlite3.DatabaseError):initialize_schema(c)
-    c.set_authorizer(None)
+    c.set_authorizer(lambda *_: sqlite3.SQLITE_OK)
     assert c.execute('PRAGMA user_version').fetchone()[0]==52
     initialize_schema(c)
     assert c.execute('SELECT * FROM study_question').fetchall()==[('q','p','{}')]

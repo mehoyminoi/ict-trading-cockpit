@@ -13,6 +13,7 @@ from hashlib import sha256
 import io
 import json
 import os
+import re
 from pathlib import Path
 import tempfile
 
@@ -33,7 +34,12 @@ def digest(value) -> str:
 
 def instant(value: str) -> datetime:
     try:
-        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        # Python 3.10 only accepts 3/6 fractional digits; pad short fractions
+        # without changing their value or weakening the offset requirement.
+        normalized = re.sub(r"(T\d{2}:\d{2}:\d{2}\.)(\d{1,5})(?=[+-]|$)",
+                            lambda match: match[1] + match[2].ljust(6, "0"),
+                            value.replace("Z", "+00:00"))
+        result = datetime.fromisoformat(normalized)
         if result.utcoffset() is None:
             raise ValueError("explicit UTC offset required")
         return result.astimezone(timezone.utc)

@@ -68,7 +68,7 @@ def test_v46_upgrade_retains_capture_and_has_no_inferred_links(tmp_path, injecte
             if action == sqlite3.SQLITE_CREATE_TRIGGER else sqlite3.SQLITE_OK)
         with pytest.raises(sqlite3.DatabaseError):
             initialize_schema(c)
-        c.set_authorizer(None)
+        c.set_authorizer(lambda *_: sqlite3.SQLITE_OK)
         assert c.execute('PRAGMA user_version').fetchone()[0] == 46
         assert not c.execute("SELECT name FROM sqlite_master WHERE name='study_investigation_capture'").fetchall()
         assert StudyFindRepository(c).get_latest_draft().pattern_name == 'Pre-migration draft'

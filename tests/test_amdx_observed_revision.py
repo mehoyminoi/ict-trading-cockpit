@@ -298,7 +298,7 @@ def test_v40_actual_schema_and_repositories_migrate_without_rewriting_original_r
     before={t:connection.execute(f'SELECT * FROM {t}').fetchall() for t in tables}
     connection.set_authorizer(lambda action,*_:sqlite3.SQLITE_DENY if action==sqlite3.SQLITE_CREATE_TRIGGER else sqlite3.SQLITE_OK)
     with pytest.raises(sqlite3.DatabaseError):initialize_schema(connection)
-    connection.set_authorizer(None)
+    connection.set_authorizer(lambda *_: sqlite3.SQLITE_OK)
     assert connection.execute('PRAGMA user_version').fetchone()[0] == 40
     assert not connection.execute("SELECT name FROM sqlite_master WHERE name LIKE 'amdx_observed_%'").fetchall()
     initialize_schema(connection)
