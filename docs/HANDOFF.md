@@ -1,3 +1,44 @@
+# Dispatch014 — disposable integration checkpoint (2026-12-10)
+
+This checkout is a disposable local integration experiment, not main or an authorized
+release. Source checkpoint `b1f862a230f4230d296edfe938eee895482027e7` remains unchanged.
+Main is `0a10928b3200490848816f1653920446b31db250`; draft PR116 head is
+`6cedf5d1b4e812a70ff1bf1dcf31631bd4b1cdb8`, draft PR117 head is
+`a9974f667807f3c3399a595e5923887e1f586d11`. All share that main ancestor.
+Both draft PRs remain unmerged remotely. Only the disposable clone combines them.
+
+- Combined Replay progression with cumulative Review/capture/question and research work.
+  The sole product-code conflict was Review receipt formatting versus reading-position
+  preservation: both are retained. Append-only decision history was preserved; the roadmap
+  retains the current empirical-research frontier rather than reverting to older next tasks.
+- Full module-isolated regression: **1,731 PASS / 144 modules**, no failures/errors/skips,
+  122.48 seconds. Includes PR117's 20 tests and two new integrated journeys. Console `pytest`
+  initially failed importing `tools`; `python -m pytest` from repository root is the verified
+  invocation. Real offscreen Watch, Review and contextual capture rendering was inspected.
+  This is automated/synthetic compatibility evidence, not operator or empirical acceptance.
+- Integrated journeys cover advance -> Review -> capture/question -> normal restart, and
+  atomic failure while a capture/selection is open. Earlier evidence, launch context, actual
+  recording times, qualification withholding and unfinished editing state survive.
+- Manual Replay progression retains the original 18:00 New York trading-day boundary and
+  current-reference persistence. Same-day here means futures trading day, not civil date.
+  Administrative receipts do not establish market observation; no interval is automatically
+  labeled unobserved. Advancing time does not renew criteria or confer authorization.
+- An already-open capture keeps its original display basis; a newly opened capture uses the
+  advanced current reference. Exact run/time/AMDX association is not added to Study Find or
+  capture-question persistence. Questions retain the existing immutable capture snapshot.
+  Working AMDX and observed Review assessments remain separate; Unknown is not data loss.
+- No schema or frozen-protocol changes. Research computation/selection remains unchanged.
+  Calendar evidence remains externally blocked; no outcomes were inspected or dates admitted.
+  PR117 operator checks 371–373 remain historical acceptance of that separate revision.
+- Next: preserve/review this candidate for a separately authorized integration/release.
+  No deployment or repeat manual smoke campaign requested. Experiential readability and
+  complete workflow readiness remain unestablished. Durable exact run-to-Study provenance
+  remains a separate contract decision; it is not silently introduced here.
+
+Earlier checkpoints below are historical. Their claims that PR117 is not integrated apply
+to the authoritative research branch, not this disposable candidate. Recovery receipt records
+this candidate's final commit/tree and independent restore verification.
+
 # Dispatch013 consolidation — local versioned checkpoint
 
 Baseline: contextual-question recovery SHA256

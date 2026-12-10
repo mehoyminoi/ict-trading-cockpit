@@ -4,9 +4,17 @@
 
 Development status only — separate from your study progress, trade plan and competency assessments. This is a snapshot shipped with your installed version, not a live GitHub tracker.
 
-**Updated:** 2026-12-10 · Dispatch 013 Review continuity; local, not published.
+**Updated:** 2026-12-10 · Dispatch 014 disposable integration; local, not published.
+
+**Integration status:** research/Review continuity and draft PR116/117 are combined only
+in a disposable candidate. 1,731 automated checks pass. This is not a deployed or
+operator-accepted combined release. Calendar evidence still blocks empirical admission.
 
 ## Accepted — foundations you have exercised
+
+- **Manual Replay reference:** PR117 operator checks 371–373 passed on its separate revision.
+  The current local combination preserves those results and adds automated integration checks;
+  it does not claim new combined operator acceptance or TradingView synchronization.
 
 - **Consolidated everyday baseline:** PRs #76–115 merged with history and branches preserved. All resulting trees verified; final tree matches the 1,332-test regression gate. Operator checks 281–370 remain accepted.
 

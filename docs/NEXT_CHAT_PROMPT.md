@@ -1,3 +1,10 @@
+# Current local experiment — Dispatch014
+
+See [HANDOFF](HANDOFF.md) for the disposable combination of research checkpoint b1f862a,
+draft PR116 and draft PR117. 1,731 automated tests pass; no operator acceptance, empirical
+claim, publication or authoritative merge. Earlier frontier/authorization statements below
+are historical and do not supersede Dispatch014. Calendar evidence remains unresolved.
+
 ## Current checkpoint — consolidated main baseline
 
 PRs **#76–115 are merged into main** in dependency order with 40 merge commits, under explicit operator authorization. Final code merge: `4242c157c77b1cbc88c9ae3d3a1ffe0b358f69db`; tree: `169ac1902902497181a8d2b6227067a186d197a4`, exactly equal to accepted #115 `6a5605f5137d4b92597b9be75495bd546f0320af`. Every intermediate tree and both parents were verified; a final audit confirmed all PRs closed/merged into main and all 40 source branches retained. No rebase, squash, branch deletion or gate override occurred. See `CONSOLIDATION_PLAN_V0.md` for the frozen heads and actual merge record.

@@ -1,3 +1,10 @@
+# Current local experiment — Dispatch014
+
+See [HANDOFF](HANDOFF.md) for the disposable combination of research checkpoint b1f862a,
+draft PR116 and draft PR117. 1,731 automated tests pass; no operator acceptance, empirical
+claim, publication or authoritative merge. Earlier frontier/authorization statements below
+are historical and do not supersede Dispatch014. Calendar evidence remains unresolved.
+
 # Current frontier — Dispatch013 consolidation, 2026-12-10
 
 See [HANDOFF](HANDOFF.md) for cumulative recovery, verification and boundaries.
