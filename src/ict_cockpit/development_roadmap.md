@@ -10,7 +10,8 @@ Development status only — separate from your study progress, trade plan and co
 PR118 and installed side-by-side on a workspace copy. Familiar Study recovery and a
 synthetic TDA/Watch/Review continuity journey were exercised successfully within that
 scope. Watch readability issues remain; this is not whole-loop operational acceptance.
-Subsequent Watch readability/responsive changes are local and not installed or accepted.
+Subsequent Watch readability/responsive, Review time display and chart fit/zoom
+changes are local and not installed or accepted.
 No main merge or authentic-workspace cutover. Calendar evidence still blocks admission.
 
 ## Accepted — foundations you have exercised
@@ -71,7 +72,8 @@ Watch follow-up wraps complete notes and adapts layout with visible environment/
    from the popup using existing capture snapshots; refresh/chart paste preserves unchanged
    editing state. The combined baseline was published in draft PR118; follow-up Watch changes are local. Exact run/time/AMDX linkage remains
    display-only, not durable evidence association. Assess that source contract before extending
-   it. Bounded continuity feedback is recorded above; broader usability remains unestablished. No repetitive operator test requested.
+   it. Bounded continuity feedback is recorded above; broader usability remains unestablished. Local follow-ups now add Watch orientation/responsive layout, consistent
+   New York Review time display and chart fit/zoom. No repeated operator test requested.
 4. Freeze a candidate protocol before prospective forward evaluation. Execution remains
    a separate safety milestone; no trading permission follows from research output.
 

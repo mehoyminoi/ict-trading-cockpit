@@ -51,7 +51,7 @@ def test_advance_review_capture_question_and_normal_restart(tmp_path, monkeypatc
         texts = [review.live_changes_list.item(i).text() for i in range(review.live_changes_list.count())]
         assert len(texts) == 3
         assert 'administrative' in texts[1] and 'Recorded:' in texts[1]
-        assert '2026-10-09T10:45' in texts[2]
+        assert '2026-10-09 10:45:00 EDT (America/New_York)' in texts[2]
         assert shell.runtime.amdx_context_widget.isHidden()
         shell._toggle_contextual_study_find()
         assert dock.basis.origin == 'Review' and dock.basis.market_time == '10:45'

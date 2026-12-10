@@ -24,8 +24,9 @@ def test_thesis_decision_and_timestamp_visible_without_source_search():
     assert 'no qualifying entry' in review.decision_list.item(0).text()
     assert 'Stand Down / No Trade' in review.decision_list.item(0).text()
     note=review.live_changes_list.item(0).text()
-    assert 'Market reference: 2024-03-04T10:15:00-05:00' in note
-    assert 'Recorded: '+run.evidence[0].created_at in note
+    assert 'Market reference: 2024-03-04 10:15:00 EST (America/New_York)' in note
+    from ict_cockpit.gui.review_time import review_time
+    assert 'Recorded: '+review_time(run.evidence[0].created_at) in note
     assert not review.tda_details_button.isChecked()
     assert review.tda_snapshot_list.isHidden()
     shell.close()
@@ -114,4 +115,19 @@ def test_switch_run_does_not_leak_unfinished_review_text():
     review.load_state(other, session)
     assert review.takeaway_input.text() == ""
     assert not review.tda_details_button.isChecked()
+    shell.close()
+
+
+def test_review_formats_recording_time_without_rewriting_evidence():
+    from copy import deepcopy
+    from dataclasses import asdict
+    shell, run, session = scenario()
+    run.evidence[0].created_at = "2026-12-10T11:30:46-07:00"
+    before = deepcopy(asdict(run))
+    review = shell.runtime.post_market_review_widget
+    review.load_state(run, session)
+    text = review.live_changes_list.item(0).text()
+    assert "Market reference: 2024-03-04 10:15:00 EST" in text
+    assert "Recorded: 2026-12-10 13:30:46 EST" in text
+    assert asdict(run) == before
     shell.close()

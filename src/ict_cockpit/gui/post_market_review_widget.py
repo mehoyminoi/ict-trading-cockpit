@@ -1,3 +1,4 @@
+from ict_cockpit.gui.review_time import review_time
 from PySide6.QtCore import Signal, Qt
 from PySide6.QtWidgets import (
     QButtonGroup,
@@ -406,7 +407,7 @@ class PostMarketReviewWidget(QWidget):
             destination = self._mode_names.get(entry.to_mode_id, entry.to_mode_id) or "Complete"
             rows.append(
                 f"{entry.outcome.value} · {origin} → {destination}\n"
-                f"{entry.reason or 'No reason recorded'}\nRecorded: {entry.created_at}"
+                f"{entry.reason or 'No reason recorded'}\nRecorded: {review_time(entry.created_at)}"
                 + ("\nTDA intentionally filed incomplete" if entry.override_incomplete else "")
             )
         self.decision_heading.setText(f"Recorded process decisions · {len(rows)}")
@@ -534,7 +535,7 @@ class PostMarketReviewWidget(QWidget):
                 else:
                     text = f"{item.kind.value}\n{item.note}"
                 reference=item.market_time_context.get("captured_at") or "Not recorded"
-                text+=f"\nMarket reference: {reference} · Recorded: {item.created_at}"
+                text+=f"\nMarket reference: {review_time(reference)}\nRecorded: {review_time(item.created_at)}"
                 live_rows.append(text)
             self._replace_reading_list(self.live_changes_list,live_rows)
 

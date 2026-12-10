@@ -1,3 +1,33 @@
+# Review time presentation and chart viewing — 2026-12-10
+
+Local descendant of `6b55f4c7651c9b2eff891ae407f76022f3284af7`, on the existing
+`feature/watch-carry-forward-readability-v0` branch. This consolidates the operator
+acceptance follow-ups without changing installed candidate `9bbaa8c` or remote PR118.
+
+- Review market-reference, recording and process-decision times display consistently
+  in America/New_York with date, seconds and EST/EDT. Historical and actual times keep
+  separate labels/lines. Stored offsets/values are untouched. Missing values stay
+  Not recorded; naive or malformed legacy values remain explicit and unconverted.
+  Tests cover spring/fall DST, repeated-hour distinction, civil-date rollover and
+  the reported Mountain 11:30 -> New York 13:30 example, plus unchanged evidence.
+- Retained Study chart viewer defaults to aspect-preserving Fit (no upscaling small
+  images), follows viewport resize, and offers 100%, zoom in/out and fit restoration.
+  It retains the original pixmap/source file, owned modal dialog, independent Close
+  and Escape behavior. Initial window bounds respect the current screen's available
+  geometry. No chart capture, image storage, investigation or database semantics change.
+- Offscreen synthetic chart rendering inspected. Image-byte and database-change
+  checks establish that viewing does not rewrite the original. Native KDE and
+  high-DPI experiential acceptance of this local viewer remains unestablished.
+- Secondary profile Python3.12/Qt6.12: 36 focused tests PASS (19.63s), including Review,
+  connected Study review, chart viewing and Replay-to-Review continuity. Preferred
+  profile Python3.10/Qt6.8.3 full regression: 1,770 PASS across 145 isolated
+  modules (181.75s), zero failures/errors/skips or abnormal module exits. This
+  covers the cumulative local Watch/Review/viewer batch. Logs are retained in recovery.
+- Next: normal resume support/instructions for the synthetic fixture already in
+  Review; consolidate any release only under separate publication/deployment authority.
+  No request for repeated operator tests. Broader analytical workflow readiness and
+  empirical efficacy remain unestablished. Calendar acquisition stays external/HQ-owned.
+
 # Watch responsive follow-up — 2026-12-10
 
 Local descendant of `03242b2fe4b8c68dd767b8d7d1ef83a3dd3e2f4b` on
