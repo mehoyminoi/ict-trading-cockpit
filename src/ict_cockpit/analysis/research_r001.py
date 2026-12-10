@@ -45,7 +45,14 @@ def pre_a_volatility(bars, stamp):
 
 def prepare(inputs, manifest):
     protocol()
-    r.exact_fields(manifest,('id','revision','start_date','end_date','source_basis','roll_policy',
+    admission = manifest.get('admission_v1_2')
+    if 'admission_v1_2' in manifest and admission is None:
+        raise ValueError('Admission cannot be null')
+    if admission is not None:
+        from ict_cockpit.analysis.research_source_readiness import verify_admission
+        verify_admission(admission)
+    core_manifest = {k:v for k,v in manifest.items() if k!='admission_v1_2'}
+    r.exact_fields(core_manifest,('id','revision','start_date','end_date','source_basis','roll_policy',
         'contracts','days','exposure','unlock'), 'R001 sample manifest')
     r.text_fields(manifest,('id','revision','source_basis','roll_policy'))
     if manifest['roll_policy']!='explicit_day_contract_map_no_intraday_roll':
@@ -67,6 +74,21 @@ def prepare(inputs, manifest):
         if c['contract']!=datasets[key]['metadata']['contract']:raise ValueError('Contract identity mismatch')
         r.instant(c['last_trade'])
     source_hash=r.digest({k:v['source_sha256'] for k,v in sorted(datasets.items())})
+    admission_days = {}
+    if admission is not None:
+        if [d['date'] for d in admission['days']] != [d['date'] for d in manifest['days']]:
+            raise ValueError('Admission/sample date mismatch')
+        admission_days={d['date']:d for d in admission['days']}
+        for d in manifest['days']:
+            a=admission_days[d['date']]
+            raw=datasets[d['dataset_id']]['metadata']['contract']
+            canonical=a['contract']
+            if raw not in (canonical,canonical[:-2]+canonical[-1]):
+                raise ValueError('Admission contract/source mismatch')
+            if a.get('dataset_id')!=d['dataset_id']:
+                raise ValueError('Admission dataset binding mismatch')
+            if a.get('dataset_source_sha256')!=datasets[d['dataset_id']]['source_sha256']:
+                raise ValueError('Admission price source mismatch')
     days=[]
     reasons=set(protocol()['data_contract']['excluded_day_reasons'])
     if not isinstance(manifest['exposure'],list):raise ValueError('Exposure ledger required')
@@ -99,6 +121,12 @@ def prepare(inputs, manifest):
             raise ValueError('Unknown quality exclusion')
         row={**item,'contract':datasets[key]['metadata']['contract'],'reason':None,'missing_slots':[]}
         days.append(row)
+        if admission is not None:
+            a=admission_days[item['date']]
+            row['admission_status']=a['primary_status']; row['admission_reason_flags']=a['reason_flags']
+            if a['primary_status']!='ADMITTED':
+                row['reason']=('exchange_closed' if a['primary_status']=='WEEKEND' or (a['primary_status']=='SCHEDULED_INELIGIBLE' and a['gates']['calendar']=='closed') else 'sample_admission_v1_2')
+                continue
         if item['calendar_status']=='unknown':row['reason']='market_calendar_unverified';continue
         if item['calendar_status']=='closed' or day.weekday()>=5:row['reason']='exchange_closed';continue
         if item['quality_exclusion']:row['reason']=item['quality_exclusion'];continue

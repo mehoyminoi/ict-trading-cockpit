@@ -202,3 +202,56 @@ def test_invalid_quotes_rejected(tmp_path,cost):
  w,p,f,q=setup(tmp_path);f.price=cost
  with pytest.raises(ValueError):a.record_quote(w,f)
  assert not f.sent
+
+
+def test_provider_nanosecond_quote_preserves_receipt(tmp_path, monkeypatch):
+    original = a.r.instant
+    # Emulate Python 3.10's narrower fromisoformat fractional support.
+    def legacy(value):
+        import re
+        if re.search(r"\.\d{7,}", value):
+            raise ValueError('Python 3.10 cannot parse this fraction')
+        return original(value)
+    monkeypatch.setattr(a.r, 'instant', legacy)
+    f = Fake()
+    coverage = dict(start='2010-06-06T00:00:00.000000000Z', end='2026-01-01T00:00:00.123456789Z')
+    f.ranges = lambda dataset: {'schema': {s: coverage for s in a.SCHEMAS}}
+    p = a.plan('2019-12-31T23:00:00Z', '2025-12-31T16:30:00Z', 'Synthetic quote')
+    w = tmp_path/'workspace'; a.initialize(w,p)
+    q = a.record_quote(w,f)
+    assert q['total_estimated_usd'] == '0.03'
+    assert all(j['coverage'] == coverage for j in q['jobs'])
+    assert all(j['phase'] == 'NEW' for j in a.read_json((w/'state.json').read_bytes())['jobs'].values())
+
+
+def test_coverage_nanosecond_precision_and_timezone():
+    base = a.coverage_instant_ns('2024-03-04T00:00:00Z')
+    assert a.coverage_instant_ns('2024-03-04T00:00:00.000000001Z') == base+1
+    assert a.coverage_instant_ns('2024-03-03T19:00:00.123456789-05:00') == base+123456789
+    assert a.coverage_instant_ns('1969-12-31T23:59:59.999999999Z') == -1
+
+
+@pytest.mark.parametrize('boundary', ['start', 'end'])
+def test_coverage_one_nanosecond_short_rejected(boundary):
+    f = Fake()
+    p = a.plan('2024-03-03T23:00:00Z','2024-03-08T16:30:00Z','Synthetic')
+    coverage = dict(start='2024-03-01T00:00:00Z', end='2024-03-10T00:00:00Z')
+    coverage[boundary] = ('2024-03-03T23:00:00.000000001Z' if boundary == 'start' else '2024-03-08T16:29:59.999999999Z')
+    f.ranges = lambda dataset: {'schema': {s: coverage for s in a.SCHEMAS}}
+    with pytest.raises(ValueError,match='does not cover'): a.quote_plan(p,f)
+    assert not f.calls
+
+
+@pytest.mark.parametrize('value', [None, '', '2024-03-04T00:00:00', '2024-03-04T00:00:00.1234567890Z', '2024-03-04T00:00:00+00:60', '2024-02-30T00:00:00Z'])
+def test_invalid_provider_coverage_rejected(value):
+    with pytest.raises(ValueError): a.coverage_instant_ns(value)
+
+
+def test_job_details_nanoseconds_exact():
+    j = a.plan('2024-03-03T23:00:00Z','2024-03-08T16:30:00Z','Synthetic')['jobs'][0]
+    detail = {**j, **a.OPTIONS}
+    detail['start'] = j['start'].replace('+00:00', '.000000000Z')
+    detail['end'] = j['end'].replace('+00:00', '.000000000Z')
+    a.matches(detail,j)
+    detail['end'] = j['end'].replace('+00:00', '.000000001Z')
+    with pytest.raises(ValueError,match='interval mismatch'):a.matches(detail,j)

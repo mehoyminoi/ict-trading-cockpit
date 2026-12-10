@@ -1,3 +1,23 @@
+# Current frontier — Dispatch013 consolidation, 2026-12-10
+
+See [HANDOFF](HANDOFF.md) for cumulative recovery, verification and boundaries.
+Review continuity/readability is implemented locally: retained thesis, wrapped evidence,
+recorded decisions, explicit AMDX channel distinction, context disclosure and same-run
+editing continuity. Synthetic GUI verification precedes experiential acceptance; no new
+operator test is requested. No schema, trading-rule or frozen research-protocol changes.
+Calendar evidence still blocks empirical admission. HQ has sent the external inquiries.
+Review-to-Study capture now uses the existing draft/save owner from both Review stages;
+actual draft fields remain distinct from display-only run context. The popup also keeps
+selected questions through the existing immutable capture-question snapshot owner, with
+composer fallback and local retry feedback. No new source kind/schema. Full-window tests cover
+save/return, draft preservation and AMDX disclosure. Durable run-source association remains
+a separate design boundary. Next: source-contract assessment and qualifying calendar
+reconciliation. No automatic evidence linkage or parallel engine.
+Capture refresh/chart paste preserves editing selection and Undo/Redo when text is unchanged.
+Cumulative work is consolidated as a local versioned checkpoint; its recovery receipt records
+the exact SHA. Main and draft PR116/117 remain unchanged; PR117 is not integrated.
+Earlier checkpoints below preserve historical results, not current next-action advice.
+
 # Active checkpoint — acquisition workflow (2026-12-06 America/Denver)
 
 Local `feature/research-acquisition-workflow-v0`, based on `4374b20`; read

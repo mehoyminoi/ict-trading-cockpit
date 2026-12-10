@@ -180,6 +180,11 @@ class TradingDayRuntimeWidget(QWidget):
         layout.addWidget(self.title_label)
         layout.addWidget(self.summary_label)
         layout.addLayout(self.mode_rail)
+        self.review_context_button = QPushButton("Inspect market context and AMDX")
+        self.review_context_button.setCheckable(True)
+        self.review_context_button.toggled.connect(self._show_review_context)
+        self.review_context_button.hide()
+        layout.addWidget(self.review_context_button)
         layout.addWidget(self.market_context_widget)
         layout.addWidget(self.amdx_context_widget)
         # Premarket Thesis QT/model/watch-point decisions are station-critical work.
@@ -194,6 +199,13 @@ class TradingDayRuntimeWidget(QWidget):
             self.title_label.hide()
             self.summary_label.hide()
         self._update_view()
+
+    def _show_review_context(self, expanded):
+        if self.current_mode.id != "post-market":
+            return
+        self.review_context_button.setText("Hide market context and AMDX" if expanded else "Inspect market context and AMDX")
+        self.market_context_widget.setVisible(expanded and self.trading_run is not None)
+        self.amdx_context_widget.setVisible(expanded)
 
     def _new_session(self) -> TradingDaySession:
         mode_ids = [mode.id for mode in self.modes]
@@ -383,6 +395,7 @@ class TradingDayRuntimeWidget(QWidget):
             trading_run,
             self.tda_station_runner_widget.session,
         )
+        self.post_market_review_widget.load_process_decisions(self.session)
         self._refresh_tda_watch_point_editor()
 
         self.refresh_market_context()
@@ -402,6 +415,8 @@ class TradingDayRuntimeWidget(QWidget):
             review_day_label=self.review_day_label,
         )
         self.watch_quiet_composition.load_context(self.trading_run)
+        if self.current_mode.id == "post-market":
+            self._show_review_context(self.review_context_button.isChecked())
 
     def start_new(self) -> None:
         self.tda_station_runner_widget.start_new()
@@ -478,8 +493,15 @@ class TradingDayRuntimeWidget(QWidget):
         current_mode = self.current_mode
         self.mode_stack.setCurrentWidget(self.mode_pages[current_mode.id])
         self.refresh_market_context()
+        review_key=(self.trading_run.id if self.trading_run else None,current_mode.id)
+        if getattr(self,"_review_disclosure_key",None)!=review_key:
+            self.review_context_button.setChecked(False)
+            self._review_disclosure_key=review_key
+        self.review_context_button.setVisible(current_mode.id=="post-market")
         watch_active = current_mode.id == "live-watch"
         self.market_context_widget.setVisible(not watch_active)
+        if current_mode.id=="post-market":self._show_review_context(self.review_context_button.isChecked())
+        elif not watch_active:self.amdx_context_widget.setVisible(True)
         for label in self.mode_labels.values():
             label.setVisible(not watch_active)
         self.mode_stack.setSizePolicy(
@@ -499,6 +521,8 @@ class TradingDayRuntimeWidget(QWidget):
                 self.trading_run,
                 self.tda_station_runner_widget.session,
             )
+
+        self.post_market_review_widget.load_process_decisions(self.session)
 
         if self.session.status is TradingDayStatus.COMPLETE:
             subject = "Trading Run process" if self.embedded_session_run else "Trading day"

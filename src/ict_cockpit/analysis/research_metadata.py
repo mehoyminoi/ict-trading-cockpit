@@ -34,7 +34,7 @@ def read_json(body):
     return json.loads(body, object_pairs_hook=unique)
 
 
-def archive(path, schema, identity):
+def archive(path, schema, identity, *, allow_symbol_reuse=False, audit_status_clocks=False):
     """Bounded ZIP inspection without extraction; no signed URLs in returned receipt."""
     path = Path(path)
     require(path.stat().st_size <= MAX_BYTES, 'Reference archive too large')
@@ -68,37 +68,96 @@ def archive(path, schema, identity):
         body = z.read(selected[0]); reader = csv.DictReader(io.StringIO(body.decode('utf-8-sig')))
         require(reader.fieldnames and len(reader.fieldnames) == len(set(reader.fieldnames)), 'Duplicate/absent CSV columns')
         rows = list(reader); require(bool(rows), 'Empty reference member')
+        require(not audit_status_clocks or schema == 'status', 'Clock audit only supported for status')
+        clock_discrepancies = []
         last_recv = None
+        selected_rows = []; excluded_rows = []
         for row in rows:
             require(None not in row and all(v is not None for v in row.values()), 'Malformed CSV row')
-            require(row['symbol'] == identity['contract'] and row['instrument_id'] == identity['instrument_id'] and
-                    row['publisher_id'] == identity['publisher_id'] and row['rtype'] == ('19' if schema == 'definition' else '18'), 'Reference identity mismatch')
+            require(row['symbol'] == identity['contract'] and row['publisher_id'] == identity['publisher_id'] and row['rtype'] == ('19' if schema == 'definition' else '18'), 'Reference identity mismatch')
             recv, event = r.instant(row['ts_recv']), r.instant(row['ts_event'])
-            require(start <= recv < end and event <= recv, 'Reference timestamp outside request or future event')
+            require(start <= recv < end, 'Reference timestamp outside request')
+            if event > recv:
+                require(audit_status_clocks, 'Reference future event requires clock audit')
+                clock_discrepancies.append(dict(instrument_id=row['instrument_id'],
+                                               ts_event=row['ts_event'], ts_recv=row['ts_recv']))
             require(last_recv is None or recv >= last_recv, 'Unordered receive timestamps')
             last_recv = recv
+            if row['instrument_id'] == identity['instrument_id']:
+                selected_rows.append(row)
+            else:
+                require(allow_symbol_reuse and row['instrument_id'].isdigit(), 'Reference identity mismatch')
+                excluded_rows.append(row)
+        require(bool(selected_rows), 'Requested instrument ID absent')
+        # Opt-in source slicing, never silently merge contracts sharing a raw symbol.
+        if excluded_rows:
+            lo = min(r.instant(x['ts_recv']) for x in selected_rows)
+            hi = max(r.instant(x['ts_recv']) for x in selected_rows)
+            require(all(not lo <= r.instant(x['ts_recv']) <= hi for x in excluded_rows),
+                    'Overlapping reused-symbol identities need explicit investigation')
+        source_row_count = len(rows); rows = selected_rows
         conditions = read_json(z.read('condition.json')); cm = {}
         for c in conditions:
             require(c['date'] not in cm, 'Duplicate condition date'); cm[c['date']] = c['condition']
         return rows, {'archive_sha256':sha256(raw).hexdigest(), 'member':selected[0],
                      'member_sha256':sha256(body).hexdigest(), 'verified_members':len(verified),
-                     'rows':len(rows), 'request_start':start.isoformat(), 'request_end':end.isoformat(),
+                     'rows':len(rows), 'source_rows':source_row_count,
+                     'selected_identity':dict(identity), 'status_clock_audit':audit_status_clocks,
+                     'event_after_receive_records':clock_discrepancies, 'symbol_reuse_opt_in':allow_symbol_reuse,
+                     'excluded_identity_rows':len(excluded_rows),
+                     'excluded_instrument_ids':sorted({x['instrument_id'] for x in excluded_rows}),
+                     'request_start':start.isoformat(), 'request_end':end.isoformat(),
                      'conditions':cm}
 
 
-def session(rows, op, cl):
+def session(rows, op, cl, *, historical_nq_break=False):
     """Validate scheduled endpoints and reject any interior N/unknown, including snapshots."""
     require(op < cl, 'Invalid session endpoints')
     active = [x for x in rows if op <= r.instant(x['ts_event']) <= cl]
+    # Different provider clocks do not establish causal order. Do not certify
+    # a session with an unresolved inversion on either side of its boundary.
+    require(all(r.instant(x['ts_event']) <= r.instant(x['ts_recv']) for x in rows
+                if op <= r.instant(x['ts_event']) <= cl or op <= r.instant(x['ts_recv']) <= cl),
+            'Unresolved event/receive clock ordering in session')
+    breaks = []
+    if historical_nq_break:
+        local = cl.astimezone(r.MARKET_TIMEZONE)
+        require(op.astimezone(r.MARKET_TIMEZONE).hour == 18 and local.hour == 17 and
+                op.minute == cl.minute == op.second == cl.second == 0 and
+                local.date() - op.astimezone(r.MARKET_TIMEZONE).date() == timedelta(days=1),
+                'Historical NQ break policy requires regular session bounds')
+        # CME SER-8788 removes 15:15–15:30 CT effective trade date 2021-06-28.
+        # Scope is deliberately bounded to this purchased historical sample.
+        if '2020-01-01' <= local.date().isoformat() < '2021-06-28' and local.weekday() < 5:
+            breaks = [(local.replace(hour=16, minute=15).astimezone(timezone.utc),
+                       local.replace(hour=16, minute=30).astimezone(timezone.utc))]
     # A snapshot repeats an earlier event: it cannot alone establish a live transition.
     transitions = [x for x in active if not (r.instant(x['ts_recv']).time().isoformat() == '00:00:00' and
                                            r.instant(x['ts_recv']) > r.instant(x['ts_event']))]
     for stamp, action, state in ((op,'7','Y'),(cl,'12','N')):
         require(any(r.instant(x['ts_event']) == stamp and x['action'] == action and x['reason'] == '1' and
                     x['trading_event'] == '0' and x['is_trading'] == state for x in transitions), 'Missing scheduled session endpoint')
-    require(all(x['is_trading'] == 'Y' for x in active if r.instant(x['ts_event']) < cl), 'Nontrading/unknown state inside session')
+    for left,right in breaks:
+        require(any(r.instant(x['ts_event']) == left and x['action'] == '1' and
+                    x['reason'] == '1' and x['is_trading'] == 'N' for x in transitions),
+                'Missing scheduled break start')
+        require(any(r.instant(x['ts_event']) == right and x['action'] == '7' and
+                    x['reason'] == '1' and x['is_trading'] == 'Y' for x in transitions),
+                'Missing scheduled break resumption')
+    for x in active:
+        stamp = r.instant(x['ts_event'])
+        if stamp == cl: continue
+        in_break = any(left <= stamp < right for left,right in breaks)
+        if in_break:
+            require(x['is_trading'] == 'N' and x['reason'] == '1' and x['action'] == '1',
+                    'Unexpected state within scheduled break')
+        else:
+            require(x['is_trading'] == 'Y', 'Nontrading/unknown state inside session')
     require(all(x['is_trading'] == 'N' for x in active if r.instant(x['ts_event']) == cl), 'Contradictory close state')
-    return {'open':op.isoformat(),'close':cl.isoformat(),'status_records':len(active), 'transition_records':len(transitions)}
+    return {'open':op.isoformat(),'close':cl.isoformat(),'status_records':len(active),
+            'transition_records':len(transitions),
+            'scheduled_breaks':[{'start':a.isoformat(),'end':b.isoformat()} for a,b in breaks],
+            'calendar_policy':'nq-2020-2025-ser8788-v1' if historical_nq_break else 'strict-continuous-v1'}
 
 
 def assess(definition_zip, status_zip, ingestion, manifest):
@@ -154,3 +213,41 @@ def assess(definition_zip, status_zip, ingestion, manifest):
                          'No event/outcome calculation; no inferred closures or automated multi-contract selection.',
                          'QA exposure retained; no untouched validation or holdout claim.']}
     return updated, {'receipt_id':r.digest(payload),**payload}
+
+
+def _status_ns(value):
+    match=re.fullmatch(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:\d{2})",value)
+    require(match is not None,'Invalid status timestamp')
+    base,fraction,offset=match.groups()
+    delta=r.instant(base+offset)-datetime(1970,1,1,tzinfo=timezone.utc)
+    return (delta.days*86400+delta.seconds)*10**9+int((fraction or '').ljust(9,'0'))
+
+
+def window_status(rows, start, end):
+    """Vendor-state evidence scoped to a required research window, not all-day safety.
+
+    Retains conservative clock ambiguity inside the window. A prior state must have
+    been received and effective by start. Later reports of an in-window interruption
+    cannot be ignored. This does not infer closed dates or establish feed completeness.
+    """
+    require(start < end, 'Invalid research window')
+    left,right=_status_ns(start.isoformat()),_status_ns(end.isoformat())
+    ordered = sorted(rows, key=lambda x:_status_ns(x['ts_recv']))
+    known = [x for x in ordered if max(_status_ns(x['ts_event']),_status_ns(x['ts_recv'])) <= left]
+    require(bool(known), 'No status known at required window start')
+    last = known[-1]
+    require(last['is_trading']=='Y', 'Required window starts nontrading/unknown')
+    relevant=[]
+    for x in ordered:
+        event,recv=_status_ns(x['ts_event']),_status_ns(x['ts_recv'])
+        if left <= event < right or left <= recv < right:
+            require(event<=recv, 'Clock ambiguity touches required window')
+            require(x['is_trading']=='Y', 'Nontrading/unknown state touches required window')
+            relevant.append(x)
+    # A later source state bounds the observation span; do not certify from one stale row.
+    require(any(_status_ns(x['ts_recv'])>=right and _status_ns(x['ts_event'])>=right for x in ordered),
+            'No later status evidence bounding required window')
+    return {'start':start.isoformat(),'end':end.isoformat(),
+            'initial_state_event':last['ts_event'],'initial_state_received':last['ts_recv'],
+            'in_window_status_records':len(relevant),
+            'basis':'Vendor state at start and reported transitions; not independent feed-completeness proof'}

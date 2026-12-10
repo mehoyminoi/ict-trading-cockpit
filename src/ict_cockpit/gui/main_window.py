@@ -424,6 +424,7 @@ class MainWindow(QMainWindow):
             self.study_find_widget,
             settings=self.workspace_settings,
         )
+        self.contextual_study_find_dock.keep_question_requested.connect(self._keep_contextual_study_question)
         shell.contextual_study_find_requested.connect(
             self._toggle_contextual_study_find
         )
@@ -509,13 +510,15 @@ class MainWindow(QMainWindow):
                       association=self.investigation_repository.get(draft.id))
         return source, selected
 
-    def _open_study_questions(self, *, capture=False):
+    def _open_study_questions(self, *, capture=False, selected_text=None):
         from ict_cockpit.database.study_question_repository import StudyQuestionRepository
         from ict_cockpit.gui.study_question_dialog import StudyQuestionDialog
         source = None
         selected = ""
         if capture:
             source, selected = self._study_capture_snapshot()
+            if selected_text is not None:
+                selected = selected_text
         repository = StudyQuestionRepository(self.study_find_repository.connection)
         if capture and selected.strip():
             from datetime import datetime, timezone
@@ -533,14 +536,15 @@ class MainWindow(QMainWindow):
                 repository.save(item)
             except (ValueError, RuntimeError, sqlite3.Error) as error:
                 self.question_capture_feedback.setText(f"Question not saved: {error}. Selection retained; try again.")
-                return
+                return False
             self.question_capture_feedback.setText("Question kept. Continue here; find it later in Study questions.")
-            return
+            return True
         dialog = StudyQuestionDialog(
             repository,
             plan_id=self.trade_plan.id, plan_revision=self.trade_plan.revision,
             source=source, original_text=selected, parent=self)
         dialog.exec()
+        return dialog.saved
 
     def _open_study_findings(self, *, capture=False):
         from ict_cockpit.database.study_finding_repository import StudyFindingRepository
@@ -1064,19 +1068,48 @@ class MainWindow(QMainWindow):
         plan.competency_evidence_review_widget.select_work_area("practice")
         plan.process_run_launcher_widget.study_question_input.setFocus()
 
+    def _keep_contextual_study_question(self, selected):
+        dock = self.contextual_study_find_dock
+        if not dock.isVisible():
+            return
+        shell = self.trade_plan_widget.trading_day_shell_widget
+        basis, anchor = dock.basis, dock.return_anchor
+        capture_id = self.study_find_widget.current_study_find_id
+        if not selected.strip():
+            # Release the popup before opening the existing modal composer.
+            dock.dismiss()
+        failure = None
+        try:
+            saved = self._open_study_questions(capture=True, selected_text=selected)
+        except (ValueError, RuntimeError, sqlite3.Error) as error:
+            saved = False
+            failure = f"Question not saved: {error}. Capture retained; retry when ready."
+        if not selected.strip():
+            if (self.tabs.currentWidget() is self.trade_plan_widget
+                    and shell.active_trading_run is not None
+                    and shell.active_trading_run.id == basis.run_id
+                    and shell.contextual_study_find_anchor is anchor
+                    and self.study_find_widget.current_study_find_id == capture_id
+                    and shell._contextual_study_find_available):
+                dock.open_for(anchor, basis)
+            message = "Question kept in Study questions. Capture remains here." if saved else "No question saved. Capture retained."
+        else:
+            message = self.question_capture_feedback.text()
+        dock.status_label.setText(failure or message)
+
     def _toggle_contextual_study_find(self, basis) -> None:
         shell = self.trade_plan_widget.trading_day_shell_widget
         if (
             self.tabs.currentWidget() is not self.trade_plan_widget
             or shell.active_trading_run is None
-            or shell.runtime.current_mode.id != "live-watch"
+            or shell.runtime.current_mode.id not in ("live-watch", "post-market")
         ):
             return
         if self.contextual_study_find_dock.isVisible():
             self.contextual_study_find_dock.dismiss()
             return
         self.contextual_study_find_dock.open_for(
-            shell.study_find_button,
+            shell.contextual_study_find_anchor,
             basis,
         )
 

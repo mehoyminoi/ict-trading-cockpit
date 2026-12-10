@@ -4,7 +4,7 @@
 
 Development status only — separate from your study progress, trade plan and competency assessments. This is a snapshot shipped with your installed version, not a live GitHub tracker.
 
-**Updated:** 2026-12-06 · local acquisition workflow; not yet published.
+**Updated:** 2026-12-10 · Dispatch 013 Review continuity; local, not published.
 
 ## Accepted — foundations you have exercised
 
@@ -30,7 +30,7 @@ extending existing source-preserving ingestion and reproducibility. Frozen v1.1 
 R1 confirmatory inference stays withheld regardless of favorable diagnostics. Real public sample QA passed structural checks but was rejected for research because
 contract identity is unspecified. No market edge, adopted strategy or full readiness claimed.
 
-**Acquisition:** saved multi-schema requests, reviewed estimates, durable job IDs and verified collection are implemented locally and tested with a fake provider. First authorized account quote remains unverified. No automatic spending or outcome inspection.
+**Acquisition:** authenticated quote and explicitly authorized three-schema acquisition completed on the operator workstation. Uploaded archives passed manifest verification. Broad-source QA now reports 1,497 structurally suitable R001 input windows with valid OHLC/tick/volume and five-minute aggregation; these are QA-exposed candidates, not a final research sample. Sample admission v1.2 is integrated as an explicit gate; no date is formally admitted until authoritative historical calendar and source-state evidence are registered. Daily vendor-state verification is implemented; historical schedule sourcing remains the main blocker (the documented CME API has only one year of history). Calendar evidence v1.2.1 is integrated: independently reviewed, artifact-bound archival receipts can qualify; no actual archive has yet been accepted. Calendar uncertainty and source-condition flags remain explicit. No new event/outcome analysis or automatic spending.
 
 **Current operator check:** none requested. Trial B demonstrated partial continuity,
 but dense/clipped Review presentation, distinct AMDX channels and separated transition
@@ -40,14 +40,25 @@ notes obstructed review. Review-to-Study was not completed. Prior smoke passes s
 separate draft PRs. #117 operator 371–373 PASS; it is not part of main. This local roadmap
 is a development checkpoint, not evidence of either draft being merged.
 
+**Independent progress:** admission reports now reconcile every date, coverage stratum and
+source/provenance change without running experiments. Installed packages include the frozen
+policies. Review now surfaces retained thesis and process decisions, wraps evidence,
+keeps AMDX channels distinct and preserves in-session reading/editing state during refresh.
+Implemented and automatically tested locally; experiential acceptance remains pending while calendar
+acquisition proceeds. No operator exercise or obligatory review batch is requested.
+
 ## Next — shortest useful sequence
 
-1. Pilot source/reference QA and the first descriptive calculation now reproduce: five QA-exposed dates, 14 events. R1 inference remains withheld; R3 sample support is insufficient. Next establish broader contract/day mapping and matching metadata coverage/cost before acquisition. No repeated operator test requested.
+1. Pilot source/reference QA and the first descriptive calculation now reproduce: five QA-exposed dates, 14 events. R1 inference remains withheld; R3 sample support is insufficient. Broader data is acquired and candidate price QA passes. Next resolve calendar exceptions and register the outcome-independent contract/day mapping before experiments. No repeated operator test requested.
 2. Verify calendar/contract/day coverage and register a larger sample; run descriptive
    measurements with frozen definitions. R1 joint inference is deferred, not a prerequisite. Keep
    hypotheses, retrospective labels and prospective evidence distinct.
-3. Connect useful results to existing Study investigations and make original preparation,
-   current interpretation and decisions readable in Review. Preserve separate AMDX judgments.
+3. Review readability and capture access are implemented locally with synthetic full-window
+   checks. Capture reuses the existing Study draft; selected questions can be retained directly
+   from the popup using existing capture snapshots; refresh/chart paste preserves unchanged
+   editing state. Cumulative changes are locally checkpointed, not published. Exact run/time/AMDX linkage remains
+   display-only, not durable evidence association. Assess that source contract before extending
+   it. Experiential acceptance remains pending; no repetitive operator test requested.
 4. Freeze a candidate protocol before prospective forward evaluation. Execution remains
    a separate safety milestone; no trading permission follows from research output.
 
@@ -60,6 +71,8 @@ methodological meaning and genuine experiential use, not repetitive button check
 - Full investigation lifecycle / deliberate revision of stable answers.
 - Chart reconstruction, replay drills and deeper external integrations.
 - Broad visual themes, configurable shortcuts and multi-monitor companion refinement.
+  Dark-first, quiet boundaries, progressive disclosure, contextual actions, recognizable
+  icons and computation-truthful status guide future touched surfaces; no redesign now.
 - Suite-wide rollout of every local feedback cue; current capture validation and redo coverage remain intentionally bounded.
 
 ## How this stays useful

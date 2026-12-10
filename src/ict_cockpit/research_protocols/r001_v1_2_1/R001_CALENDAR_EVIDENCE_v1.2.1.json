@@ -1,0 +1,58 @@
+{
+  "protocol_id": "ict-r001-calendar-evidence@1.2.1",
+  "revision_type": "additive_preoutcome_source_admissibility_clarification",
+  "effective_scope": "calendar evidence qualification only",
+  "preserves": ["ict-r001-experiment-freeze@1.0.0", "ict-r001-statistical-inference@1.1.0", "ict-r001-sample-admission@1.2.0"],
+  "status": "frozen_prior_to_market_outcomes",
+  "primary_policy": {
+    "calendar_gate": "exchange_calendar_full_window",
+    "semantics_unchanged": true,
+    "evidence_carriers": ["archived_original_CME_product_schedule", "archival_vendor_product_specific_exchange_provenance", "date_bounded_documented_CME_source_reconstruction"],
+    "calendar_source_must_be_independent_of": ["research_price_OHLCV_as_sole_schedule_evidence", "vendor_Status_as_sole_schedule_evidence", "tested_FVG_labels_and_forward_outcomes"],
+    "schedule_window": {"zone": "America/New_York", "start": "08:45", "end_exclusive": "11:30", "resolution": "minute_or_better", "all_33_five_minute_bars_required": true},
+    "archival_vendor_requirements": {
+      "instrument_identity": "explicit CME Globex Nasdaq-100 E-mini NQ product or documented root mapping; not generic CME/US holiday calendar",
+      "coverage": "inclusive 2020-01-01 through 2025-12-31 or explicit bounded subrange, enumerate all calendar dates and source gaps",
+      "effective_intervals": "regular sessions, day/night boundaries, time-limited overrides, holidays, late opens, early closes, suspension/unscheduled schedule changes when known",
+      "time_fields": "IANA zone and UTC conversion, daylight-saving resolution, offset/date-shift semantics, interval inclusivity, one-minute resolution or better",
+      "evidence_chain": "written vendor identification of schedule inputs and CME provenance, source class and collection/reconciliation process; vendor research reconstruction must be labeled as such, not direct CME issuance",
+      "revision_handling": "archive/snapshot date, version, correction policy, documented exceptions and coverage of emergency or subsequently corrected schedule changes; explicit limitations required",
+      "negative_assurance": "scope-specific attestation or documented complete export indicating that listed normal sessions plus all recorded exceptions cover the supplied period; silence in a generic schedule listing is insufficient",
+      "delivery": "machine-readable export, field definitions, provenance receipt, bounded coverage inventory, cryptographic file hashes, access/license permission",
+      "crosschecks": "independent dated CME notice/SER or primary schedule for all known exceptions and preselected audit dates; discrepancies quarantine affected dates",
+      "independence": "calendar inclusion determined before outcome calculations and without consulting FVG/event results"
+    },
+    "vendor_source_decision": {
+      "PASS": "all applicable evidence requirements independently documented and interval schedulability resolved",
+      "FAIL": "source proven wrong for product/interval or credible contradictory authoritative evidence not resolved; classify affected interval source conflict",
+      "UNKNOWN": "provenance, coverage, revision completeness, timestamp or exceptions insufficient; quarantine date"
+    },
+    "date_evaluation": {
+      "ADMITTED": "calendar PASS and all unchanged v1.2 noncalendar independent gates PASS",
+      "UNRESOLVED_CALENDAR": "schedule unknown or unverified; never infer trading from OHLCV/Status; preserve secondary reason flags",
+      "SCHEDULED_INELIGIBLE": "verified product-specific schedule does not cover whole required window",
+      "OUT_OF_COVERAGE": "outside evidenced calendar date range or licensed price dataset as applicable",
+      "EXCLUDED_INTERRUPTED": "calendar PASS but independently verified instrument-specific trading interruption overlaps required interval",
+      "no_event": "assign zero only after full date ADMITTED and FVG scan subsequently produces none"
+    },
+    "temporal_knowledge": {
+      "retrospective_QA": "post-event corrected actual historical schedules may qualify source QA if dated and revision provenance retained",
+      "predictive_inputs": "schedule changes/announcements must be available by decision time or omitted as predictive features"
+    }
+  },
+  "alternative_paths_ranked": [
+    {"rank": 1, "name": "qualifying_archival_product_calendar", "mode": "unchanged_v1.2_primary", "require": "full coverage receipt and independent QA"},
+    {"rank": 2, "name": "bounded_CME_documented_subsample", "mode": "unchanged_v1.2_on_prospectively_selected_date_extent", "require": "register study extent and support limitations preoutcome; do not relabel original 2020-2025 generalization"},
+    {"rank": 3, "name": "triangulated_CME_notices_and_historical_product_schedules", "mode": "unchanged_v1.2_only_on_positive_documented_per_date_evidence", "require": "source-completeness audit; no default normal day without an independently supported schedule"},
+    {"rank": 4, "name": "separate_weaker_policy", "mode": "not_authorized_v1.2.1", "require": "new prior-results version, separate cohort and descriptive-only interpretation pending independent calibration; no formal admission under v1.2"}
+  ],
+  "representativeness": {
+    "ledger": "retain all 2192 date entries 2020-2025 or precisely report revised extent; date counts must reconcile",
+    "report_strata": ["year", "month", "weekday", "roll_adjacency", "calendar_source", "calendar_unknown", "vendor_quality_warning", "status_gap", "shortened_session"],
+    "never": ["drop unknown dates", "count unknown as no-event", "interpret cleaner selected dates as all-day population without evidence", "choose dates after seeing model returns"],
+    "uncertainty": "use unchanged v1.1; inadequate independent blocks/coverage => descriptive or inconclusive; never replace missing calendar evidence with bootstrap adjustment",
+    "holdout": "keep untouched; versioned admission manifest and date selection before labeling"
+  },
+  "changes_to_existing_methods": "none",
+  "current_external_blocker": "qualifying NQ 2020-2025 archive or qualifying bounded CME-derived schedules not yet obtained"
+}

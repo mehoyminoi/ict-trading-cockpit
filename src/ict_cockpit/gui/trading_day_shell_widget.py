@@ -147,6 +147,8 @@ class TradingDayShellWidget(QWidget):
         self.plan_reference_button.clicked.connect(self._toggle_plan_reference)
         self.study_find_button = self.runtime.watch_quiet_composition.study_find_button
         self.study_find_button.clicked.connect(self._toggle_contextual_study_find)
+        self.review_study_find_button = self.runtime.post_market_review_widget.study_find_button
+        self.review_study_find_button.clicked.connect(self._toggle_contextual_study_find)
         self.amdx_decision_dock = AMDXDecisionDock(
             self.runtime.amdx_context_widget,
             trade_plan_revision=self.trade_plan_revision,
@@ -259,6 +261,11 @@ class TradingDayShellWidget(QWidget):
             self._study_find_capture_basis()
         )
 
+    @property
+    def contextual_study_find_anchor(self):
+        return (self.review_study_find_button if self.runtime.current_mode.id == "post-market"
+                else self.study_find_button)
+
     def _study_find_capture_basis(self) -> StudyFindCaptureBasis:
         context = self._current_market_time_context()
         raw_date = str(context.get("futures_trading_day", ""))
@@ -279,6 +286,7 @@ class TradingDayShellWidget(QWidget):
             market_time=market_time or "Unknown time",
             amdx_target=projection.target_label,
             amdx_profile=projection.profile,
+            origin="Review" if self.runtime.current_mode.id == "post-market" else "Watch",
         )
 
     @property
@@ -802,28 +810,38 @@ class TradingDayShellWidget(QWidget):
             and self.runtime.amdx_context_widget.repository is not None
             and self.runtime.amdx_context_widget.binding is not None
         )
-        contextual_study_find_available = bool(
-            active and self.runtime.current_mode.id == "live-watch"
-        )
+        watch_capture_available = bool(active and self.runtime.current_mode.id == "live-watch")
+        review_capture_available = bool(active and self.runtime.current_mode.id == "post-market")
+        contextual_study_find_available = watch_capture_available or review_capture_available
         self.plan_reference_frame.setVisible(
-            reference_available or contextual_study_find_available
+            reference_available or watch_capture_available
         )
         self.plan_reference_button.setVisible(reference_available)
         self.plan_reference_button.setEnabled(reference_available)
-        self.study_find_button.setVisible(contextual_study_find_available)
-        self.study_find_button.setEnabled(contextual_study_find_available)
+        self.study_find_button.setVisible(watch_capture_available)
+        self.study_find_button.setEnabled(watch_capture_available)
+        self.review_study_find_button.setVisible(review_capture_available)
+        self.review_study_find_button.setEnabled(review_capture_available)
         self._plan_reference_available = reference_available
         self._contextual_study_find_available = contextual_study_find_available
         self.study_find_shortcut.setEnabled(contextual_study_find_available)
         self._sync_plan_reference_shortcut_focus()
         if not reference_available and self.amdx_decision_dock.isVisible():
             self.amdx_decision_dock.dismiss()
-        if not contextual_study_find_available:
+        capture_context_key = (
+            self.active_trading_run.id if self.active_trading_run else None,
+            self.runtime.current_mode.id,
+        )
+        if (not contextual_study_find_available
+                or getattr(self, "_capture_context_key", None) != capture_context_key):
             self.contextual_study_find_dismiss_requested.emit()
+        self._capture_context_key = capture_context_key
         self.runtime.amdx_context_widget.setVisible(
             active
             and self.runtime.current_mode.id != "live-watch"
             and self.runtime.amdx_context_widget.repository is not None
+            and (self.runtime.current_mode.id != "post-market"
+                 or self.runtime.review_context_button.isChecked())
         )
         self.runtime_scroll.setVisible(active)
         self.runtime.transition_frame.setVisible(active)

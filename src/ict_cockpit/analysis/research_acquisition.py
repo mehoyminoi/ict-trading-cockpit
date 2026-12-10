@@ -96,12 +96,28 @@ def locked(directory):
         finally:fcntl.flock(lock,fcntl.LOCK_UN)
 
 
+def coverage_instant_ns(value):
+    """Exact provider coverage boundary, including nanoseconds on Python 3.10.
+
+    Keep the original provider strings in receipts; do not truncate a boundary
+    or change the research engine's bar/evidence timestamp semantics.
+    """
+    match = re.fullmatch(r"(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,9}))?(Z|[+-]\d{2}:\d{2})", value) if isinstance(value, str) else None
+    require(match is not None, 'Invalid provider coverage timestamp')
+    seconds, fraction, offset = match.groups()
+    if offset != 'Z':
+        require(int(offset[1:3]) < 24 and int(offset[4:6]) < 60, 'Invalid provider coverage offset')
+    whole = r.instant(seconds + offset)
+    delta = whole - datetime(1970, 1, 1, tzinfo=timezone.utc)
+    return (delta.days * 86400 + delta.seconds) * 10**9 + int((fraction or '').ljust(9, '0'))
+
+
 def quote_plan(p,provider,clock=None):
     validate_plan(p);clock=now() if clock is None else clock
     ranges=provider.ranges('GLBX.MDP3');rows=[]
     for j in p['jobs']:
         coverage=ranges['schema'][j['schema']]
-        require(r.instant(coverage['start'])<=r.instant(j['start']) and r.instant(coverage['end'])>=r.instant(j['end']),
+        require(coverage_instant_ns(coverage['start'])<=coverage_instant_ns(j['start']) and coverage_instant_ns(coverage['end'])>=coverage_instant_ns(j['end']),
                 'Provider schema range does not cover '+j['schema'])
         rows.append(dict(schema=j['schema'],estimated_usd=str(money(provider.cost(j))),coverage=coverage))
     return seal(dict(plan_id=p['plan_id'],created_at=clock.isoformat(),expires_at=(clock+timedelta(hours=24)).isoformat(),
@@ -152,7 +168,7 @@ def matches(details,j):
     symbols=details.get('symbols')
     if isinstance(symbols,str):symbols=symbols.split(',')
     require(symbols==j['symbols'],'Provider job symbol mismatch')
-    require(all(r.instant(details[k])==r.instant(j[k]) for k in ('start','end')),'Provider job interval mismatch')
+    require(all(coverage_instant_ns(details[k])==coverage_instant_ns(j[k]) for k in ('start','end')),'Provider job interval mismatch')
     require(details.get('limit') is None and details.get('compression') in (None,'none') and
             details.get('split_duration') in (None,'none') and details.get('split_size') is None,'Provider job formatting/limit mismatch')
     require(all(details.get(k) is True for k in ('pretty_px','pretty_ts','map_symbols','split_symbols')),'Provider export options mismatch')
@@ -196,7 +212,7 @@ def reconcile(directory,provider,schema,ident):
     with locked(directory) as (d,p,s):
         require(schema in SCHEMAS and s['jobs'][schema]['phase']=='ATTEMPTING','No uncertain attempt for schema')
         j=next(j for j in p['jobs'] if j['schema']==schema);details=provider.details(job_id(ident));matches(details,j)
-        require(r.instant(details['ts_received'])>=r.instant(s['jobs'][schema]['attempted_at'])-timedelta(minutes=5),'Job predates attempt')
+        require(coverage_instant_ns(details['ts_received'])>=coverage_instant_ns(s['jobs'][schema]['attempted_at'])-300*10**9,'Job predates attempt')
         require(ident not in [x.get('job_id') for k,x in s['jobs'].items() if k!=schema],'Job already assigned')
         s['jobs'][schema].update(phase='SUBMITTED',job_id=ident,reconciled_at=now().isoformat());save(d/'state.json',s);return s
 

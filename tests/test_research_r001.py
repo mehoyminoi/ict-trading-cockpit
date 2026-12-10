@@ -127,7 +127,12 @@ def test_no_future_donor_and_no_earlier_fvg_in_risk_set():
 
 
 def test_holdout_quarantine_and_exact_unlock():
-    inputs,m=sample();m['days'][-1]['partition']='holdout'
+    # Keep synthetic unlock acceptance independent of newly exposed 2020–2025 QA dates.
+    inputs,m=sample(start='2027-09-01')
+    bundle=r.make_dataset(bytes.fromhex(inputs[0]['source_hex']),{**inputs[0]['metadata'],'contract':'NQZ27'})
+    inputs=[bundle];key=bundle['dataset_id']
+    m['contracts']={key:dict(contract='NQZ27',last_trade='2027-12-17T14:30:00Z',source='SYNTHETIC')}
+    for day in m['days']:day.update(dataset_id=key,partition='holdout')
     qa=x.qa(inputs,m);assert 'events' not in qa and qa['label_access']=='NOT_RUN'
     with pytest.raises((ValueError,TypeError)):x.inventory(inputs,m)
     m['unlock']=dict(who='test',time='2026-12-03T00:00:00Z',reason='synthetic acceptance',protocol_version='1.0.0',

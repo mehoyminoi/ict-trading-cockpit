@@ -1,0 +1,17 @@
+{
+ "fixture_version": "dispatch011-v1",
+ "cases": [
+  {"id":"archival_vendor_complete","calendar_source":"archival_vendor","NQ_product_verified":true,"CME_provenance":true,"complete_exception_coverage":true,"timezone_resolved":true,"required_window_scheduled":true,"other_v12_gates_pass":true,"expect":"ADMITTED"},
+  {"id":"vendor_generic_holiday","calendar_source":"archival_vendor","NQ_product_verified":false,"CME_provenance":true,"complete_exception_coverage":true,"timezone_resolved":true,"required_window_scheduled":true,"other_v12_gates_pass":true,"expect":"UNRESOLVED_CALENDAR"},
+  {"id":"vendor_missing_revision_coverage","calendar_source":"archival_vendor","NQ_product_verified":true,"CME_provenance":true,"complete_exception_coverage":false,"timezone_resolved":true,"required_window_scheduled":true,"other_v12_gates_pass":true,"expect":"UNRESOLVED_CALENDAR"},
+  {"id":"source_schedule_closed","calendar_source":"archival_vendor","NQ_product_verified":true,"CME_provenance":true,"complete_exception_coverage":true,"timezone_resolved":true,"required_window_scheduled":false,"other_v12_gates_pass":false,"expect":"SCHEDULED_INELIGIBLE"},
+  {"id":"vendor_provenance_missing","calendar_source":"archival_vendor","NQ_product_verified":true,"CME_provenance":false,"complete_exception_coverage":true,"timezone_resolved":true,"required_window_scheduled":true,"other_v12_gates_pass":true,"expect":"UNRESOLVED_CALENDAR"},
+  {"id":"dst_ambiguous","calendar_source":"archival_vendor","NQ_product_verified":true,"CME_provenance":true,"complete_exception_coverage":true,"timezone_resolved":false,"required_window_scheduled":true,"other_v12_gates_pass":true,"expect":"UNRESOLVED_CALENDAR"},
+  {"id":"valid_calendar_but_halt","calendar_source":"archival_vendor","NQ_product_verified":true,"CME_provenance":true,"complete_exception_coverage":true,"timezone_resolved":true,"required_window_scheduled":true,"other_v12_gates_pass":false,"verified_halt":true,"expect":"EXCLUDED_INTERRUPTED"},
+  {"id":"valid_calendar_but_vendor_unknown","calendar_source":"archival_vendor","NQ_product_verified":true,"CME_provenance":true,"complete_exception_coverage":true,"timezone_resolved":true,"required_window_scheduled":true,"other_v12_gates_pass":false,"vendor_unknown":true,"expect":"UNRESOLVED_VENDOR"},
+  {"id":"only_bars_and_status","calendar_source":"none","NQ_product_verified":false,"CME_provenance":false,"complete_exception_coverage":false,"timezone_resolved":true,"required_window_scheduled":true,"other_v12_gates_pass":true,"expect":"UNRESOLVED_CALENDAR"},
+  {"id":"verified_shortened_after_window","calendar_source":"archival_vendor","NQ_product_verified":true,"CME_provenance":true,"complete_exception_coverage":true,"timezone_resolved":true,"required_window_scheduled":true,"shortened_after_window":true,"other_v12_gates_pass":true,"expect":"ADMITTED"},
+  {"id":"missing_required_window_minute","calendar_source":"archival_vendor","NQ_product_verified":true,"CME_provenance":true,"complete_exception_coverage":true,"timezone_resolved":true,"required_window_scheduled":true,"other_v12_gates_pass":false,"bar_missing":true,"expect":"EXCLUDED_BAR_QA"},
+  {"id":"calendar_outside_range","calendar_source":"archival_vendor","NQ_product_verified":true,"CME_provenance":true,"complete_exception_coverage":true,"timezone_resolved":true,"required_window_scheduled":null,"out_of_coverage":true,"other_v12_gates_pass":false,"expect":"OUT_OF_COVERAGE"}
+ ]
+}

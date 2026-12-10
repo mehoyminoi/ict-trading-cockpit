@@ -30,12 +30,14 @@ class StudyFindCaptureBasis:
     market_time: str
     amdx_target: str
     amdx_profile: str
+    origin: str = "Watch"
 
 
 class ContextualStudyFindDock(QFrame):
     """Small synchronized projection; the full StudyFindWidget remains owner."""
 
     dismissed = Signal()
+    keep_question_requested = Signal(str)
 
     def __init__(self, source, *, settings: QSettings | None = None):
         super().__init__(None, Qt.WindowType.Popup | Qt.WindowType.FramelessWindowHint)
@@ -46,6 +48,7 @@ class ContextualStudyFindDock(QFrame):
         self._dismissing = False
         self._syncing = False
         self._pushing = False
+        self._question_editor = None
         self.setObjectName("contextualStudyFindDock")
         self.setFrameShape(QFrame.Shape.StyledPanel)
         self.setMinimumWidth(420)
@@ -89,6 +92,12 @@ class ContextualStudyFindDock(QFrame):
         action_row = QHBoxLayout()
         self.save_button = QPushButton("Save && return to Watch")
         self.save_button.clicked.connect(self.save_and_return)
+        self.keep_question_button = QPushButton("Keep question for later")
+        self.keep_question_button.setToolTip(
+            "Select Observation or Notes wording to save directly; no selection opens the composer."
+        )
+        self.keep_question_button.clicked.connect(self._keep_question)
+        action_row.addWidget(self.keep_question_button)
         action_row.addStretch()
         action_row.addWidget(self.save_button)
 
@@ -115,12 +124,24 @@ class ContextualStudyFindDock(QFrame):
         self.pattern_input.textChanged.connect(self._push_to_source)
         self.observation_input.textChanged.connect(self._push_to_source)
         self.notes_input.textChanged.connect(self._push_to_source)
+        for editor in (self.observation_input, self.notes_input):
+            editor.selectionChanged.connect(lambda editor=editor: self._remember_question_editor(editor))
         self.source.draft_changed.connect(self._source_draft_changed)
         self.source.submission_failed.connect(self._submission_failed)
 
         app = QApplication.instance()
         if app is not None:
             app.installEventFilter(self)
+
+    def _remember_question_editor(self, editor):
+        if editor.textCursor().hasSelection():
+            self._question_editor = editor
+
+    def _keep_question(self):
+        self._push_to_source()
+        editor = self._question_editor
+        selected = editor.textCursor().selectedText().replace("\u2029", "\n") if editor else ""
+        self.keep_question_requested.emit(selected)
 
     @property
     def display_profile(self) -> str:
@@ -143,19 +164,16 @@ class ContextualStudyFindDock(QFrame):
             session=basis.session,
         )
         self._sync_from_source()
-        self.persisted_basis_label.setText(
-            f"Saved Study Find fields · {basis.observation_date.isoformat()} · "
-            f"{basis.instrument} · {basis.session}"
-        )
+        self.save_button.setText(f"Save && return to {basis.origin}")
         self.context_only_label.setText(
-            f"Current Watch context only · {basis.run_label} · {basis.market_time} ET · "
+            f"Current {basis.origin} context only · {basis.run_label} · {basis.market_time} ET · "
             f"{basis.amdx_target} · quartet {basis.amdx_profile}\n"
             "Exact run, time and AMDX basis are not stored by the current Study Find schema."
         )
         if had_content and not seeded:
             self.draft_label.setText(
                 f"Resumed existing draft · {self.source.current_study_find_id[:8]} · "
-                "current Watch defaults were not substituted"
+                f"current {basis.origin} defaults were not substituted"
             )
         else:
             self.draft_label.setText(
@@ -191,11 +209,16 @@ class ContextualStudyFindDock(QFrame):
     def _sync_from_source(self) -> None:
         self._syncing = True
         try:
-            self.pattern_input.setText(self.source.pattern_input.text())
-            self.observation_input.setPlainText(
-                self.source.observation_input.toPlainText()
+            self.persisted_basis_label.setText(
+                f"Study Find fields · {self.source.date_input.date().toString('yyyy-MM-dd')} · "
+                f"{self.source.instrument_input.text()} · {self.source.session_input.text()}"
             )
-            self.notes_input.setPlainText(self.source.notes_input.toPlainText())
+            if self.pattern_input.text() != self.source.pattern_input.text():
+                self.pattern_input.setText(self.source.pattern_input.text())
+            for editor, source in ((self.observation_input, self.source.observation_input),
+                                   (self.notes_input, self.source.notes_input)):
+                if editor.toPlainText() != source.toPlainText():
+                    editor.setPlainText(source.toPlainText())
             count = len(self.source.image_paths)
             self.attachment_label.setText(
                 "No chart images attached"
@@ -211,13 +234,14 @@ class ContextualStudyFindDock(QFrame):
         self._pushing = True
         try:
             with QSignalBlocker(self.source.pattern_input):
-                self.source.pattern_input.setText(self.pattern_input.text())
+                if self.source.pattern_input.text() != self.pattern_input.text():
+                    self.source.pattern_input.setText(self.pattern_input.text())
             with QSignalBlocker(self.source.observation_input):
-                self.source.observation_input.setPlainText(
-                    self.observation_input.toPlainText()
-                )
+                if self.source.observation_input.toPlainText() != self.observation_input.toPlainText():
+                    self.source.observation_input.setPlainText(self.observation_input.toPlainText())
             with QSignalBlocker(self.source.notes_input):
-                self.source.notes_input.setPlainText(self.notes_input.toPlainText())
+                if self.source.notes_input.toPlainText() != self.notes_input.toPlainText():
+                    self.source.notes_input.setPlainText(self.notes_input.toPlainText())
             self.source.emit_draft_changed()
         finally:
             self._pushing = False
