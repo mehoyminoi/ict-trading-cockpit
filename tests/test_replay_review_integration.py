@@ -71,7 +71,7 @@ def test_advance_review_capture_question_and_normal_restart(tmp_path, monkeypatc
         saved = deepcopy(shell.active_trading_run)
     finally:
         close(connection, window)
-    # Normal startup supports Review; the TDA/Watch-only demo intentionally refuses it.
+    # Independently verify the normal workspace startup path also restores Review.
     connection = open_application_database(directory / 'demo.db')
     window = MainWindow(TDARepository(connection), StudyFindRepository(connection))
     for timer in window.findChildren(QTimer):

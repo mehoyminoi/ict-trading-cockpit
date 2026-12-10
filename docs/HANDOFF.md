@@ -1,3 +1,31 @@
+# Synthetic Review restart readiness — 2026-12-10
+
+Local descendant of `e76e4edd88f88227a85a231f8ed80cda5a5afe4d`; same follow-up branch.
+The existing synthetic journey launcher now permits its retained active
+`post-market` mode, alongside TDA/Watch. It preserves the manifest and same run ID;
+there is no new engine, fixture format, schema or application persistence change.
+
+Automated isolated restart verifies the same process/TDA IDs, entire saved run,
+initial/later observations, manually advanced reference, qualification withholding,
+takeaway, run-table rows and manifest bytes. Concluded runs still fail without
+changing saved run rows or generating replacements; unrelated directories remain
+refused. Review's internal reading-page selection is not newly persisted.
+
+This is tooling-only; prior cumulative product full regression remains 1,770 PASS
+at e76e4ed. Fresh checks: 4 launcher tests PASS on Python3.10/Qt6.8.3 (15.20s);
+6 launcher/integration tests PASS on Python3.12/Qt6.12 (22.73s). An isolated
+check using the installed 9bbaa8c wheel also resumed Review with identical run
+and evidence. Recovery receipt preserves this evidence. The older
+workstation launcher is unchanged. Reuse its exact workspace path when applying a
+later approved helper update; do not create another fixture to recover the old one.
+
+Remaining transition is controlled publication/delivery of the cumulative local
+batch under separate authorization. The last known PR118/installed baseline is 9bbaa8c; no remote state was
+refreshed or altered in this turn. No authentic data
+access, cutover, main merge, research execution or protocol change. No additional
+operator smoke exercise requested. Broader practical usability still needs natural
+use after eventual consolidated delivery, not a claim based on synthetic checks.
+
 # Review time presentation and chart viewing — 2026-12-10
 
 Local descendant of `6b55f4c7651c9b2eff891ae407f76022f3284af7`, on the existing

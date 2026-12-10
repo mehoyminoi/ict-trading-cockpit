@@ -11,7 +11,7 @@ PR118 and installed side-by-side on a workspace copy. Familiar Study recovery an
 synthetic TDA/Watch/Review continuity journey were exercised successfully within that
 scope. Watch readability issues remain; this is not whole-loop operational acceptance.
 Subsequent Watch readability/responsive, Review time display and chart fit/zoom
-changes are local and not installed or accepted.
+changes and synthetic Review restart support are local and not installed or accepted.
 No main merge or authentic-workspace cutover. Calendar evidence still blocks admission.
 
 ## Accepted — foundations you have exercised
