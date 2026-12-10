@@ -1026,3 +1026,10 @@ migration or runtime behavior change. See `RESEARCH_REPRODUCIBILITY_V0.md`.
 mechanical verification; not earlier safety/approval restrictions. Full graphical process
 editing, broad analytics and platform completeness are not prerequisites to a bounded,
 well-defined research experiment. PRs #116/#117 remain untouched and unmerged.
+
+
+## 2026-11-02 — Bounded manual Replay reference for Trial B
+
+**Status:** Design & Roadmap authorized implementation; operator acceptance pending. One operator-selected current reference may advance within the original run's 18:00 New York futures day. Original launch snapshots, ownership, prior evidence and AMDX claims remain unchanged. A distinct administrative receipt retains old/new market instants and actual recording time, without asserting intervening observation. Current time and shared context commit together through the existing transaction owner; no schema migration.
+
+Advanced Replay runs retain prior assessments but withhold application authorization until a separately designed requalification capability exists. This hold does not affect unadvanced runs or other environments and cannot be cleared merely by checking criteria. Live/Forward clocks, trading rules and actual permissions remain unchanged. See [REPLAY_REFERENCE_V0.md](REPLAY_REFERENCE_V0.md). After isolated acceptance, proceed to manual-first Trial B, not automated strategy validation. PR #116 is independent.

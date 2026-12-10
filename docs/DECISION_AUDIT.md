@@ -554,3 +554,8 @@ The second-relocation refusal in the original `STUDY_DURABLE_WORKSPACE.md` check
 - Next useful data experiment does not require complete Rev A UI or broad platform abstraction.
 
 See PROJECT_STATE.md for exact refs and RESEARCH_REPRODUCIBILITY_V0.md for boundaries.
+
+
+## 2026-11-02 — Replay reference progression refinement
+
+Historical/deterministic Replay time remains the rule. The formerly fixed current reference now has an explicitly authorized manual forward command; immutable original launch time is not repurposed. Clock movement alone cannot promote retained criteria to Authorized. Administrative reference receipts are distinct from observed market evidence, even though the compatible evidence envelope is reused with a versioned discriminator. No automatic synchronization, interval-observation inference, requalification, cross-day continuation or trading-rule adoption follows. Implemented on `feature/replay-reference-v0`; operator 371–373 pending. See [REPLAY_REFERENCE_V0.md](REPLAY_REFERENCE_V0.md). Earlier main integration acceptance does not establish complete Trial B or TDA/Watch usability.
