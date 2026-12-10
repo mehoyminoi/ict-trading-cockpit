@@ -58,7 +58,7 @@ c.close()
     if injected:
         c.set_authorizer(lambda action,*_:sqlite3.SQLITE_DENY if action==sqlite3.SQLITE_CREATE_TRIGGER else sqlite3.SQLITE_OK)
         with pytest.raises(sqlite3.DatabaseError): initialize_schema(c)
-        c.set_authorizer(None)
+        c.set_authorizer(lambda *_: sqlite3.SQLITE_OK)
         assert c.execute('PRAGMA user_version').fetchone()[0]==44
         assert not c.execute("SELECT name FROM sqlite_master WHERE name LIKE '%run_observed%'").fetchall()
         assert {name:c.execute('SELECT * FROM '+name).fetchall() for name in names}==before

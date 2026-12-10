@@ -1,0 +1,184 @@
+{
+  "protocol_id": "ict-r001-sample-admission@1.2.0",
+  "revision_type": "additive_preoutcome",
+  "preserved": [
+    "ict-r001-experiment-freeze@1.0.0",
+    "ict-r001-statistical-inference@1.1.0"
+  ],
+  "market": "NQ",
+  "tz": "America/New_York",
+  "window": {
+    "start": "08:45",
+    "end_exclusive": "11:30",
+    "bar_minutes": 5,
+    "required_bar_count": 33,
+    "bars_half_open": true
+  },
+  "admission": {
+    "policy": "all_independent_gates_pass",
+    "gates": [
+      "exchange_calendar_full_window",
+      "selected_contract_lineage",
+      "price_qa_33_bars",
+      "continuous_instrument_trading_status",
+      "required_utc_dataset_condition_resolved",
+      "inherited_status_definition_verified"
+    ],
+    "no_event_days": "zero_signal_only_if_ADMITTED",
+    "unknown_days": "not_admitted_retained_in_ledger",
+    "excluded_days": "never_zero_signal",
+    "qa_before_outcomes": true,
+    "multiple_faults": "record_all_reason_flags",
+    "primary_status_precedence": [
+      "OUT_OF_COVERAGE",
+      "WEEKEND",
+      "SCHEDULED_INELIGIBLE",
+      "UNRESOLVED_CALENDAR",
+      "UNRESOLVED_CONTRACT",
+      "EXCLUDED_BAR_QA",
+      "EXCLUDED_INTERRUPTED",
+      "UNRESOLVED_STATUS",
+      "EXCLUDED_SOURCE",
+      "UNRESOLVED_VENDOR",
+      "UNRESOLVED_INHERITED_STATE",
+      "ADMITTED"
+    ]
+  },
+  "calendar": {
+    "source": "historical CME Globex equity index product schedule",
+    "dates": "all_NY_calendar_dates_in_licensed_range",
+    "classes": [
+      "WEEKEND",
+      "SCHEDULED_CLOSED",
+      "SCHEDULED_FULL",
+      "SHORTENED_OR_SPECIAL",
+      "CALENDAR_UNKNOWN",
+      "OUT_OF_COVERAGE"
+    ],
+    "window_requirement": "open_and_tradable_for_full_08:45_to_11:30",
+    "shortened_after_window": "may_admit_if_other_gates_pass",
+    "holiday_name_is_not_schedule": true,
+    "report_subgroups": true,
+    "ledger_accounting": "Include all NY calendar dates from specified study extent; outside licensed intervals classified OUT_OF_COVERAGE, not omitted."
+  },
+  "status": {
+    "source": "instrument_specific_vendor_Status",
+    "time_order": "UTC_ts_event_with_ts_recv_audit",
+    "initial_state": "verified_midnight_snapshot_or_continuous_transition_chain",
+    "interval": "half_open",
+    "nontrading_codes": [
+      "is_trading=N",
+      "authoritatively_nontrading_action"
+    ],
+    "unknown_codes": [
+      "is_trading=~",
+      "unresolved_conflicting_or_missing_state"
+    ],
+    "verified_nontrading_overlap": "EXCLUDED_INTERRUPTED",
+    "unknown_state": "UNRESOLVED_STATUS",
+    "full_window_rule": true,
+    "minimum_interruption_seconds": 0,
+    "complete_bars_override": false,
+    "apply_equally_to": [
+      "FVG_formation",
+      "outcome_horizons",
+      "matched_controls",
+      "no_event_days"
+    ],
+    "preserve": [
+      "ts_event",
+      "ts_recv",
+      "instrument_id",
+      "publisher_id",
+      "action",
+      "reason",
+      "trading_event",
+      "is_trading",
+      "is_quoting",
+      "state_interval",
+      "raw_source_hash"
+    ]
+  },
+  "vendor": {
+    "required_utc_condition": {
+      "available": "pass_if_all_other_gates_pass",
+      "degraded": "UNRESOLVED_VENDOR_until_instrument_specific_clearance",
+      "pending": "UNRESOLVED_VENDOR",
+      "missing": "EXCLUDED_SOURCE",
+      "unknown": "UNRESOLVED_VENDOR"
+    },
+    "prior_utc_warning_only": "conditionally_pass_if_inherited_state_and_definition_verified",
+    "prior_warning_unresolved_inheritance": "UNRESOLVED_INHERITED_STATE",
+    "warning_without_scoped_condition": "UNRESOLVED_VENDOR_if_required_date_not_verified",
+    "clearance_alternatives": [
+      "vendor_authoritative_contract_interval_unaffected_statement",
+      "independent_exchange_grade_trade_quote_reconciliation_with_zero_unresolved_discrepancies"
+    ],
+    "same_vendor_bar_status_only_clearance": false,
+    "always_preserve_warnings": true
+  },
+  "contract": {
+    "root": "NQ",
+    "quarters": {
+      "03": "H",
+      "06": "M",
+      "09": "U",
+      "12": "Z"
+    },
+    "date_rule": "roll_monday_before_calendar_third_friday_of_quarter_month",
+    "apply_on": "NY_analysis_date_at_08:45",
+    "expiration_holiday_adjustment": "expiry may shift; customary roll remains CME-published calendar date; confirm historical CME roll schedule",
+    "symbol_format": "NQ{H|M|U|Z}{year_last_two_digits}",
+    "raw_contract_per_analysis_date": 1,
+    "adjustment": "none",
+    "intrawindow_splice": false,
+    "future_volume_selection": false,
+    "definition_required": true,
+    "past_lags_same_selected_contract_or_missing": true,
+    "roll_calendar_file": "ROLL_CALENDAR_2020_2025.json"
+  },
+  "audit": {
+    "immutable_manifest_before_labels": true,
+    "materializations": [
+      "calendar_ledger",
+      "roll_manifest",
+      "Status_state_intervals",
+      "vendor_quality_audit",
+      "admission_manifest"
+    ],
+    "key_fields": [
+      "NY_date",
+      "selected_raw_symbol",
+      "instrument_id",
+      "calendar_class",
+      "bar_coverage",
+      "Status_initial_state_evidence",
+      "Status_intervals",
+      "vendor_conditions_by_UTC_date",
+      "warnings_with_scope",
+      "primary_status",
+      "reason_flags",
+      "clearance_evidence",
+      "source_hashes",
+      "policy_version"
+    ],
+    "conservation_required": true,
+    "bootstrap_break_on_nonadmitted_dates": true,
+    "holdout_no_exposure_changes": true
+  },
+  "scope_exclusions": [
+    "no_new_FVG_definitions",
+    "no_new_trade_model",
+    "no_outcome_inspection",
+    "no_reinterpretation_v1.1",
+    "no_broker_execution",
+    "no_vendor_warning_blanket_waiver"
+  ],
+  "evidence_dependencies": [
+    "historical_CME_NQ_exchange_calendar",
+    "verified_vendor_Status_initial_snapshot_or_chain",
+    "instrument_Definition_lineage",
+    "required_UTC_dataset_conditions",
+    "independent_clearance_for_degraded_required_dates"
+  ]
+}

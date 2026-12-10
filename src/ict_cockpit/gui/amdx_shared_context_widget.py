@@ -63,6 +63,10 @@ class AMDXSharedContextWidget(AMDXContextWidget):
 
     def load_context(self, run, market_context, mode_id, **kwargs):
         previous = self.run.id if self.run else None
+        if (self._gesture_target and self.run and run
+                and self.run.market_time_context.get("captured_at") != market_context.get("captured_at")
+                and run.replay_qualification_withheld):
+            self._gesture_cancelled = True
         if previous != (run.id if run else None):
             self._shared_needs_reload = False
         retained_failure = self.status_label.text()
@@ -301,6 +305,8 @@ class AMDXSharedContextWidget(AMDXContextWidget):
                     + " · " + " | ".join(f"{LEVEL_NAMES[r.context.cycle.layer]} "
                         + (r.inference.candidates[0].value if len(r.inference.candidates)==1 else r.inference.state)
                         for r in projection.cycles[-2:]))
+                self.captured_label.setText(self.captured_label.text()+
+                    "\nObserved Review assessments are separate from working interpretations. Unknown here does not erase working AMDX; use Captured launch stack for launch context, or Review full AMDX stack for maintained Observed judgments.")
                 self.captured_label.show()
         elif self.run and not self.binding and not self._shared_needs_reload:
             self.higher_label.setToolTip("Legacy run-owned context; instrument unassigned. It is not merged into the maintained calendar.")

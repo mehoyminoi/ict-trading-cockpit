@@ -6,6 +6,55 @@
 
 Read with [Quiet Watch and support return](WATCH_QUIET_SUPPORT_INTERACTION_SPEC.md), its [operator review](WATCH_QUIET_SUPPORT_OPERATOR_REVIEW.md), the [complete Watch composition](WATCH_COMPLETE_COMPOSITION_INTERACTION_SPEC.md), the accepted [native decision-dock slice](WATCH_NATIVE_DECISION_DOCK_SLICE.md) and [cross-suite interaction standards](UX_INTERACTION_STANDARDS.md).
 
+## Dispatch013 continuation — contextual question capture (2026-12-10)
+
+**Keep question for later** now uses the existing capture-question command from the
+Watch/Review popup. Selected Observation or Notes wording saves directly; no selection
+opens the existing composer and returns to the same capture when its context is still
+active. It neither submits the Study Find nor assigns an investigation. Immediate repeated
+clicks and write retries reuse the existing idempotent pending-question behavior.
+Failures appear in the popup; cancellation retains the capture and creates no question.
+Unchanged refreshes and chart paste preserve selection/cursor/Undo state; intentional source
+text replacement still updates the projection. No crash-persistent editor Undo is promised.
+
+### Source-contract assessment
+
+| Existing owner | Persisted meaning | Boundary retained |
+| --- | --- | --- |
+| StudyFind / StudyFindDraft | Date, instrument, session, authored observation/notes and chart references | No exact run/time/AMDX association |
+| StudyQuestionRepository v1 | Immutable capture snapshot, including unfinished capture identity and original selection | Does not require inventing a saved capture or trading-run source |
+| StudyQuestionRepository v2 | Investigation-review snapshot with task/review identity and selected prompt | Not an envelope for a trading-run review |
+| StudyInvestigationRepository | Explicit immutable capture-to-investigation association | No automatic association based on current navigation |
+| StudyReviewRepository | Scoped saved capture, finding or criterion-result support snapshots | Trading run is not an accepted support kind |
+
+The popup uses v1 unchanged. Any existing saved capture association is retained through
+the existing snapshot command; no new one is inferred. Source display-only context is not
+inserted into the question as a fabricated durable run association. Exact trading-run
+provenance would require a separately reviewed source contract and compatibility plan;
+no implementation of that extension is included here. This supersedes the prior statement
+that the contextual capture has no direct question-inbox action, but not its provenance limits.
+
+## Dispatch013 continuation — active Review capture (2026-12-10)
+
+The existing chart-facing capture is now also available from active Post-Market Review,
+through **Capture Study Find…** or the existing Ctrl+Shift+F shortcut. Save returns to the
+Review anchor without concluding the run, rewriting prior evidence or creating an inferred
+investigation link. Both Market and Process Review share this action.
+
+StudyFindWidget/repository remain the single draft/save owners. Empty captures may receive
+supported date/instrument/session defaults; existing drafts retain their own values. The
+header displays actual draft fields, separately from transient current Watch/Review context.
+Exact run/time/AMDX associations are still not persisted by Study Find. No automatic transfer
+of thesis, decisions or selected observations is implied. This is capture access, not complete
+run-to-Study provenance or a direct question-inbox bridge.
+
+Changing run/mode dismisses the transient surface and flushes the draft, preventing a Watch
+basis from remaining displayed after entering Review. Review's AMDX disclosure is now honored
+by the outer shell as well as the runtime. Existing Watch acceptance below remains historical;
+Watch-only availability statements are superseded only by this documented extension.
+Automated full-window fixture coverage precedes any experiential acceptance. No operator
+exercise, schema change or new repository is introduced.
+
 ## Accepted interaction to prove
 
 1. open Study Find from the active Watch anchor in one action;

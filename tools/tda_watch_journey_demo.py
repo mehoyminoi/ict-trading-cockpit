@@ -1,4 +1,4 @@
-"""TDA-to-Watch journey using the real runtime in a separate synthetic Replay workspace."""
+"""TDA-to-Watch-to-Review journey using the real runtime in a separate synthetic Replay workspace."""
 
 import argparse
 from datetime import datetime
@@ -66,8 +66,8 @@ def open_demo(directory):
             raise ValueError(
                 "This trial run was concluded. Use a new empty directory to repeat the trial"
             )
-        if shell.runtime.current_mode.id not in ("tda", "live-watch"):
-            raise ValueError("This trial has moved beyond TDA/Watch. Reuse it for inspection through the normal app, or choose a new empty trial directory.")
+        if shell.runtime.current_mode.id not in ("tda", "live-watch", "post-market"):
+            raise ValueError("This retained trial is outside TDA/Watch/Review. Use the normal workspace launcher for inspection; no replacement run was requested.")
         # Do not fill stations, complete work, override incomplete TDA or move modes.
         # The operator follows the same runtime transition as ordinary use.
 
@@ -76,10 +76,10 @@ def open_demo(directory):
         if not existing:
             window.resize(1600, 900)
         window.setWindowTitle(
-            "TDA → Watch journey · synthetic MNQ Replay · separate database"
+            "TDA → Watch → Review journey · synthetic MNQ Replay · separate database"
         )
         notice = QLabel(
-            "Synthetic MNQ Replay · 2026-10-09 09:15 NY · real TDA → Watch path · no broker · not the separate Guided TDA tab"
+            "Synthetic MNQ Replay · launch reference 2026-10-09 09:15 NY · real TDA → Watch → Review path · no broker · not the separate Guided TDA tab"
         )
         notice.setWordWrap(True)
         window.statusBar().addPermanentWidget(notice, 1)

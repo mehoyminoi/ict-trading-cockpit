@@ -1,0 +1,43 @@
+{
+  "description": "Synthetic invariants, not market data or strategy performance. Prices on 0.25-point NQ grid. UTC bar-open/NY clocks supplied explicitly.",
+  "pattern_cases": [
+    {"id":"bull_equal_one_tick","A":{"h":100.50,"l":99.50},"C":{"h":102.00,"l":100.75},"expect":{"side":"bull","gap_ticks":1}},
+    {"id":"bear_equal_one_tick","A":{"h":100.50,"l":99.50},"C":{"h":99.25,"l":98.50},"expect":{"side":"bear","gap_ticks":1}},
+    {"id":"touch_not_gap","A":{"h":100.50,"l":99.50},"C":{"h":101.00,"l":100.50},"expect":null},
+    {"id":"below_one_tick_in_float_input_reject_grid","A":{"h":100.50,"l":99.50},"C":{"h":101.00,"l":100.60},"expect_error":"off_tick_grid"},
+    {"id":"overlap_not_gap","A":{"h":100.50,"l":99.50},"C":{"h":100.25,"l":99.75},"expect":null}
+  ],
+  "formation_cases": [
+    {"id":"A_B_before_window_allowed","C_open_ny":"2025-09-23T10:00:00-04:00","C_close_ny":"2025-09-23T10:05:00-04:00","eligible":true},
+    {"id":"C_closes_0959_no","C_open_ny":"2025-09-23T09:55:00-04:00","C_close_ny":"2025-09-23T10:00:00-04:00","eligible":false},
+    {"id":"last_eligible_C","C_open_ny":"2025-09-23T10:50:00-04:00","C_close_ny":"2025-09-23T10:55:00-04:00","eligible":true},
+    {"id":"C_closes_1100_no","C_open_ny":"2025-09-23T10:55:00-04:00","C_close_ny":"2025-09-23T11:00:00-04:00","eligible":false},
+    {"id":"winter_DST_offset","C_open_ny":"2025-01-07T10:00:00-05:00","C_close_ny":"2025-01-07T10:05:00-05:00","eligible":true}
+  ],
+  "outcome_cases": [
+    {"id":"bull_positive","side":"bull","C_close":100.00,"future_15m_close":101.00,"signed_ticks":4},
+    {"id":"bear_positive","side":"bear","C_close":100.00,"future_15m_close":99.50,"signed_ticks":2},
+    {"id":"bull_negative","side":"bull","C_close":100.00,"future_15m_close":99.75,"signed_ticks":-1}
+  ],
+  "policy_cases": [
+    {"id":"no_signal_day","event_times":[],"first":null,"second":null,"calendar_day_signed_ticks":0},
+    {"id":"one_event","event_times":["10:05"],"first":"10:05","second":null},
+    {"id":"first_and_second","event_times":["10:05","10:25","10:55"],"first":"10:05","second":"10:25"},
+    {"id":"last_window_ineligible","event_times":["11:00"],"first":null,"second":null}
+  ],
+  "required_non_numeric_acceptance_cases": [
+    "All missing 08:45-11:30 grid slots exclude date before labels, never count missing as no-event",
+    "A/B/C spanning a missing candle or contract change reject candidate",
+    "15/30-minute future labels never cross a chronological split, contract boundary or futures-day owner",
+    "Matching uses exact clock, prior days only, no earlier FVG at donor timestamp, only lagged pre-A volatility, and declared distance caliper",
+    "No donor match produces unmatched state, not zero-valued control",
+    "R3 first and second policies do not select using future events and both include no-event dates as zero",
+    "Fixed-time direction determined by completed bars at 10:15, not an FVG case side and not the future close",
+    "An event at 10:55 can use a 11:10 15-minute outcome without turning it into a new entry after 11:00",
+    "Use only historical prior-day labels for rolling R4 baselines; R4 features cutoff at 09:30",
+    "Holdout lock rejects any non-QA model-score, event-count or label report before audited unlock",
+    "Overlapping events and donor reuse are linked to NY date; do not treat as independent observation counts",
+    "Negative, null, missing, flat and excluded results remain distinguishable",
+    "Existing engine source manifests and partitions are reused, no second production engine is created"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "format": "ict-reviewed-calendar-v1",
+  "revision": "cme-ser-9499r-nq-window-v1",
+  "sources": {
+    "SER-9499R": {
+      "authority": "CME",
+      "url": "https://www.cmegroup.com/content/dam/cmegroup/notices/ser/2025/01/ser-9499r.pdf",
+      "document_revision": "SER-9499R, January 7, 2025",
+      "supersedes": "SER-9499, December 30, 2024",
+      "review_basis": "Reviewed authoritative PDF text, page 1 EQUITY INDEX section; CME/CBOT US equity-index Globex products include NQ. Nontrading interval converted from America/Chicago to explicit -06:00. Raw PDF download returned HTTP503; source facts reviewed through web PDF extraction, not a locally archived PDF hash.",
+      "source_excerpt": "closing after overnight trading at 8:30 a.m. Central Time.",
+      "limitations": "Only the stated January 9 interval is registered. No inference of normal sessions on other dates."
+    }
+  },
+  "entries": [
+    {
+      "date": "2025-01-09",
+      "product": "NQ",
+      "venue": "CME_GLOBEX",
+      "source_id": "SER-9499R",
+      "kind": "nontrading_interval",
+      "start": "2025-01-09T08:30:00-06:00",
+      "end": "2025-01-09T17:00:00-06:00"
+    }
+  ]
+}

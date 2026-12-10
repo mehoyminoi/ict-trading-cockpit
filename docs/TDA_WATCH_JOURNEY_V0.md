@@ -1,3 +1,18 @@
+# Local acceptance maintenance — 2026-12-10
+
+The current local launcher also resumes an **active Post-Market Review** in the same
+fixture. This removes the former TDA/Watch-only stop. It does not reset the selected
+historical reference, conclude/recreate a run, or fabricate a review outcome. A
+concluded run remains refused; inspect it through normal workspace opening rather
+than creating a replacement in the same directory. Unrelated nonempty directories
+remain refused. Original operator checks 366–368 below are historical and unchanged.
+
+Reuse the exact original `--data-dir` to resume; do not rerun workspace creation.
+The updated launcher is local-only until separately delivered. The earlier copied
+acceptance launcher on the workstation is not changed by this repository edit.
+Review reopens the existing Review mode; its inner Market/Process reading page is
+not promised to persist. Saved takeaway and observations do persist.
+
 # TDA → Watch integration journey
 
 ## Operator acceptance — 2026-10-31

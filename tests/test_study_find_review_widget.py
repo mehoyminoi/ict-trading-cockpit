@@ -146,6 +146,7 @@ def test_full_size_image_is_owned_modal_and_closes_independently(tmp_path):
     owner.open()
     app.processEvents()
     before = connection.total_changes
+    original_image_bytes = path.read_bytes()
     for close_with_escape in (True, False):
         widget.open_selected_image()
         app.processEvents()
@@ -153,6 +154,25 @@ def test_full_size_image_is_owned_modal_and_closes_independently(tmp_path):
         assert viewer.parentWidget() is owner
         assert app.activeModalWidget() is viewer
         assert viewer.findChild(QScrollArea).widget().pixmap().size() == image.size()
+        assert viewer.fit_button.isChecked()
+        assert viewer.chart.width() <= viewer.scroll.viewport().width()
+        assert viewer.chart.height() <= viewer.scroll.viewport().height()
+        viewer.resize(600, 450)
+        app.processEvents()
+        assert viewer.chart.width() <= viewer.scroll.viewport().width()
+        assert viewer.chart.height() <= viewer.scroll.viewport().height()
+        viewer.actual_button.click()
+        app.processEvents()
+        assert viewer.chart.size() == image.size()
+        assert not viewer.fit_button.isChecked()
+        assert viewer.scroll.horizontalScrollBar().maximum() > 0
+        viewer.zoom_out_button.click()
+        assert viewer.chart.width() < image.width()
+        viewer.zoom_in_button.click()
+        assert viewer.chart.size() == image.size()
+        viewer.fit_button.click()
+        app.processEvents()
+        assert viewer.chart.width() <= viewer.scroll.viewport().width()
         if close_with_escape:
             QTest.keyClick(viewer, Qt.Key.Key_Escape)
         else:
@@ -163,6 +183,7 @@ def test_full_size_image_is_owned_modal_and_closes_independently(tmp_path):
         assert app.activeModalWidget() is owner
         assert widget.observation_view.toPlainText() == find.observation
     assert connection.total_changes == before
+    assert path.read_bytes() == original_image_bytes
     owner.reject()
     widget.close()
     connection.close()

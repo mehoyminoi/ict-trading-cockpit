@@ -52,7 +52,7 @@ def test_migration_rolls_back_then_upgrades_without_backfill(tmp_path):
     c.set_authorizer(lambda action,a,b,*_: sqlite3.SQLITE_DENY
         if action==sqlite3.SQLITE_PRAGMA and a=='user_version' and b=='53' else sqlite3.SQLITE_OK)
     with pytest.raises(sqlite3.DatabaseError):initialize_schema(c)
-    c.set_authorizer(None)
+    c.set_authorizer(lambda *_: sqlite3.SQLITE_OK)
     assert c.execute('PRAGMA user_version').fetchone()[0]==48
     assert not c.execute("SELECT name FROM sqlite_master WHERE name='study_question'").fetchone()
     initialize_schema(c)

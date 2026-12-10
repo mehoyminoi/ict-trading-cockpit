@@ -1,0 +1,49 @@
+{
+  "id": "synthetic-freeze",
+  "revision": "1",
+  "start_date": "2025-09-01",
+  "end_date": "2025-09-03",
+  "source_basis": "SYNTHETIC",
+  "roll_policy": "explicit_day_contract_map_no_intraday_roll",
+  "contracts": {
+    "4e0b3e7bf92c75164398b87a60313a0ede5acffb6664c141bc89af14766bbf24": {
+      "contract": "NQZ25",
+      "last_trade": "2025-12-19T14:30:00Z",
+      "source": "SYNTHETIC"
+    }
+  },
+  "days": [
+    {
+      "date": "2025-09-01",
+      "dataset_id": "4e0b3e7bf92c75164398b87a60313a0ede5acffb6664c141bc89af14766bbf24",
+      "calendar_status": "verified_open",
+      "calendar_source": "SYNTHETIC",
+      "open": "2025-08-31T22:00:00+00:00",
+      "close": "2025-09-01T21:00:00+00:00",
+      "partition": "validation",
+      "quality_exclusion": null
+    },
+    {
+      "date": "2025-09-02",
+      "dataset_id": "4e0b3e7bf92c75164398b87a60313a0ede5acffb6664c141bc89af14766bbf24",
+      "calendar_status": "verified_open",
+      "calendar_source": "SYNTHETIC",
+      "open": "2025-09-01T22:00:00+00:00",
+      "close": "2025-09-02T21:00:00+00:00",
+      "partition": "validation",
+      "quality_exclusion": null
+    },
+    {
+      "date": "2025-09-03",
+      "dataset_id": "4e0b3e7bf92c75164398b87a60313a0ede5acffb6664c141bc89af14766bbf24",
+      "calendar_status": "verified_open",
+      "calendar_source": "SYNTHETIC",
+      "open": "2025-09-02T22:00:00+00:00",
+      "close": "2025-09-03T21:00:00+00:00",
+      "partition": "validation",
+      "quality_exclusion": null
+    }
+  ],
+  "exposure": [],
+  "unlock": null
+}

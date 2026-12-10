@@ -179,3 +179,107 @@ def test_named_monitor_profile_moves_one_orientation_rail_and_persists(cockpit):
         assert restored_composition.profile == "tv-below"
     finally:
         dispose(restored)
+
+
+@pytest.mark.parametrize("width", [1000, 1344, 1600])
+def test_carry_forward_wraps_complete_observation_after_resize(cockpit, width):
+    window, shell, _connection = cockpit
+    assert shell.runtime.apply_transition("live-return-analysis")
+    runner = shell.runtime.tda_station_runner_widget
+    note = (
+        "Synthetic acceptance scenario—not historical market analysis. "
+        "Direction remains uncertain. Wait for clearer displacement before "
+        "considering an opportunity; stand down if evidence remains insufficient.\n"
+        "This final sentence must remain available beyond the old excerpt limit."
+    )
+    station = runner.session.observations[0]
+    runner.select_station(station.station_id)
+    runner.observation_input.setPlainText(note)
+    assert shell.runtime.apply_transition("finish-tda", override_incomplete=True)
+    shell._update_view()
+    window.resize(width, 900)
+    QApplication.processEvents()
+    listing = shell.runtime.live_watch_widget.watch_points_list
+    listing.doItemsLayout()
+    QApplication.processEvents()
+    viewport = shell.runtime.watch_quiet_composition.operating_scroll.viewport()
+    assert shell.runtime.live_watch_widget.width() <= viewport.width()
+    item = listing.item(0)
+    assert note in item.text()
+    assert listing.visualItemRect(item).height() > listing.fontMetrics().height() * 3
+    assert listing.horizontalScrollBar().maximum() == 0
+    assert not listing.horizontalScrollBar().isVisible()
+    assert station.completed is False
+    # Refresh and resize do not shorten, reinterpret or complete the original note.
+    window.resize(width + 100, 900)
+    shell._update_view()
+    QApplication.processEvents()
+    assert note in listing.item(0).text()
+    assert station.observation == note
+
+
+def test_narrow_layout_preserves_unsaved_work_and_amdx_without_commands(cockpit):
+    window, shell, connection = cockpit
+    composition = shell.runtime.watch_quiet_composition
+    watch = shell.runtime.live_watch_widget
+    before = command_count(connection)
+    run_id = shell.active_trading_run.id
+    watch.observation_input.setText("Unsubmitted operator observation")
+    projection = composition.amdx_now.projection
+    for width in (1000, 1600, 1000, 1344):
+        window.resize(width, 900)
+        QApplication.processEvents()
+        assert watch.observation_input.text() == "Unsubmitted operator observation"
+        assert composition.amdx_now.isVisible()
+        assert composition.safety.isVisible()
+        assert composition.amdx_now.projection == projection
+        assert shell.active_trading_run.id == run_id
+        assert command_count(connection) == before
+        assert watch.width() <= composition.operating_scroll.viewport().width()
+    assert "Replay · Rehearsal" in composition.orientation.position_label.text()
+    assert "2026-10-09" in composition.orientation.market_time_label.text()
+    assert "Trading day 2026-10-09" in composition.orientation.market_time_label.text()
+
+
+def test_narrow_amdx_disclosure_retains_selection_and_does_not_write(cockpit):
+    window, shell, connection = cockpit
+    composition = shell.runtime.watch_quiet_composition
+    before = command_count(connection)
+    window.resize(1000, 900)
+    QApplication.processEvents()
+    compact = composition.amdx_now
+    projection = compact.projection
+    assert compact.detail_toggle.isVisible()
+    assert compact.details.isHidden()
+    assert compact.target_label.isVisible()
+    assert compact.status_label.isVisible()
+    compact.detail_toggle.click()
+    assert compact.details.isVisible()
+    compact.detail_toggle.click()
+    assert compact.details.isHidden()
+    window.resize(1600, 900)
+    QApplication.processEvents()
+    assert compact.details.isVisible()
+    assert compact.detail_toggle.isHidden()
+    assert compact.projection == projection
+    assert command_count(connection) == before
+
+
+def test_orientation_labels_live_clock_and_evening_trading_day(cockpit):
+    from copy import deepcopy
+    _window, shell, _connection = cockpit
+    run = deepcopy(shell.active_trading_run)
+    run.environment = RunEnvironment.LIVE
+    run.purpose = default_purpose_for_environment(run.environment)
+    run.market_time_context = dict(run.market_time_context)
+    run.market_time_context.update(captured_at="2026-10-08T19:15:00-04:00",
+                                   futures_trading_day="2026-10-09")
+    composition = shell.runtime.watch_quiet_composition
+    composition.load_context(run)
+    rail = composition.orientation
+    assert "Live · Execution" in rail.position_label.text()
+    assert "2026-10-08" in rail.market_time_label.text()
+    assert "19:15 ET" in rail.market_time_label.text()
+    assert "Trading day 2026-10-09" in rail.market_time_label.text()
+    assert "Manual Replay" not in rail.market_time_label.text()
+    assert shell.active_trading_run.environment is RunEnvironment.REPLAY

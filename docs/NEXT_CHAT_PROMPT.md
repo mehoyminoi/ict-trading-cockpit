@@ -1,3 +1,10 @@
+# Current local experiment — Dispatch014
+
+See [HANDOFF](HANDOFF.md) for the disposable combination of research checkpoint b1f862a,
+draft PR116 and draft PR117. 1,731 automated tests pass; no operator acceptance, empirical
+claim, publication or authoritative merge. Earlier frontier/authorization statements below
+are historical and do not supersede Dispatch014. Calendar evidence remains unresolved.
+
 ## Current checkpoint — consolidated main baseline
 
 PRs **#76–115 are merged into main** in dependency order with 40 merge commits, under explicit operator authorization. Final code merge: `4242c157c77b1cbc88c9ae3d3a1ffe0b358f69db`; tree: `169ac1902902497181a8d2b6227067a186d197a4`, exactly equal to accepted #115 `6a5605f5137d4b92597b9be75495bd546f0320af`. Every intermediate tree and both parents were verified; a final audit confirmed all PRs closed/merged into main and all 40 source branches retained. No rebase, squash, branch deletion or gate override occurred. See `CONSOLIDATION_PLAN_V0.md` for the frozen heads and actual merge record.
@@ -8,7 +15,7 @@ This final main handoff changes documentation and the bundled Markdown roadmap o
 
 Everyday launch: `python tools/open_cockpit.py --workspace "$HOME/ict-study-workspaces/study-v0"`. Follow `COCKPIT_MAIN_SYNC_GUIDE.md` to preserve local notes and switch to main. Keep the existing workspace; do not recreate, relocate or import it. Default module launch and older trial launchers are not substitutes for this command. Retained trial provenance and existing trading authorization boundaries remain.
 
-**Architectural frontier / next task:** the accepted personal Study/TDA/Watch baseline is consolidated. Continue ordinary use and prioritize observed workflow friction, data continuity, navigation, status feedback and chart-facing efficiency. No new feature is selected or implemented by this handoff; propose a bounded next slice from evidence. Advanced analytics, full investigation lifecycle, chart reconstruction, broad themes and companion-window refinements remain deferred. Help → Development roadmap reflects the completed integration. No consolidation blocker remains; routine-use evidence will guide the next change.
+**Architectural frontier / next task:** detailed Rev A analytical discovery and progressive synthesis: how HTF observations contribute to W5/W6 weekly outlook and conditional scenarios. Rev A remains an evidence-informed candidate process, not an adopted Trade Plan. See [discovery checkpoint](DECISIONS.md#2026-11-01--trading-process-discovery-checkpoint-v1) for W0–W7, evidence classifications and unresolved mechanisms. The earlier unavailable amendments are reconstructed from recorded approvals on verified main `0a10928`, not recovered from a patch. Current scope is documentation-only editing; no commit/publication, merge, product/schema change or trading-rule adoption is authorized. Historical acceptance remains valid within scope; complete TDA/Watch/integrated-loop functional and experiential readiness is not established. No repeat smoke exercise is requested.
 
 Earlier checkpoints below are historical and do not override this merged-main state.
 

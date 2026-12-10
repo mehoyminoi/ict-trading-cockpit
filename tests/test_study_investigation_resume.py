@@ -69,8 +69,10 @@ def test_legacy_unbound_capture_requires_explicit_destination(cockpit, monkeypat
 
 
 def test_migration_preserves_old_data_and_rolls_back(tmp_path):
-    source = subprocess.check_output(['git', 'show', 'e9dd0db:src/ict_cockpit/database/schema.py'], text=True)
+    # Published v51 source; the former local-only e9dd0db is absent from fresh clones.
+    source = subprocess.check_output(['git', 'show', '93ce461ef43bf35469fdd6d30dabc778743273fa:src/ict_cockpit/database/schema.py'], text=True)
     old = {};exec(source, old)
+    assert old['CURRENT_SCHEMA_VERSION'] == 51
     for fail in (True, False):
         c = sqlite3.connect(tmp_path / f'{fail}.db')
         old['initialize_schema'](c)
@@ -78,7 +80,7 @@ def test_migration_preserves_old_data_and_rolls_back(tmp_path):
         if fail:
             c.set_authorizer(lambda action,a,b,*_: sqlite3.SQLITE_DENY if action == sqlite3.SQLITE_PRAGMA and a == 'user_version' and b == '53' else sqlite3.SQLITE_OK)
             with pytest.raises(sqlite3.DatabaseError): initialize_schema(c)
-            c.set_authorizer(None)
+            c.set_authorizer(lambda *_: sqlite3.SQLITE_OK)
             assert c.execute('PRAGMA user_version').fetchone()[0] == 51
             assert not c.execute("SELECT name FROM sqlite_master WHERE name='study_task_registry'").fetchall()
         initialize_schema(c)

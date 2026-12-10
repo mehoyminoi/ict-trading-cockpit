@@ -115,3 +115,62 @@ def test_tda_restart_does_not_complete_work_and_unrelated_directory_refused(tmp_
     with pytest.raises(ValueError, match='empty trial directory'):
         open_demo(unrelated)
     assert (unrelated / 'valuable.txt').read_text() == 'keep'
+
+
+def test_review_restart_preserves_same_run_evidence_and_takeaway(tmp_path, monkeypatch):
+    from copy import deepcopy
+    from datetime import timedelta
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "outside"))
+    path = tmp_path / "review-journey"
+    connection, window = open_demo(path)
+    try:
+        shell = window.trade_plan_widget.trading_day_shell_widget
+        runner = shell.runtime.tda_station_runner_widget
+        runner.observation_input.setPlainText("Synthetic preparation remains uncertain")
+        assert shell.runtime.apply_transition("finish-tda", override_incomplete=True)
+        shell._capture_live_observation("Synthetic initial observation")
+        from tools.tda_watch_journey_demo import REFERENCE
+        shell.set_replay_reference(REFERENCE + timedelta(minutes=30))
+        shell._capture_live_observation("Synthetic later observation; no qualification")
+        shell.runtime.go_next_mode()
+        shell._update_view()
+        assert shell.runtime.current_mode.id == "post-market"
+        review = shell.runtime.post_market_review_widget
+        review.show_process_review()
+        review.takeaway_input.setText("Synthetic retained process takeaway")
+        review.takeaway_input.editingFinished.emit()
+        saved = deepcopy(shell.active_trading_run)
+        process_id = shell.runtime.session.id
+        station_id = runner.session.id
+        manifest = (path / "tda-watch-journey-fixture.json").read_bytes()
+        before = connection.execute("SELECT * FROM trading_session_run").fetchall()
+    finally:
+        dispose(connection, window)
+    connection, window = open_demo(path)
+    try:
+        shell = window.trade_plan_widget.trading_day_shell_widget
+        assert shell.runtime.current_mode.id == "post-market"
+        assert shell.active_trading_run == saved
+        assert shell.runtime.session.id == process_id
+        assert shell.runtime.tda_station_runner_widget.session.id == station_id
+        assert shell.runtime.post_market_review_widget.takeaway_input.text() == "Synthetic retained process takeaway"
+        assert connection.execute("SELECT * FROM trading_session_run").fetchall() == before
+        assert (path / "tda-watch-journey-fixture.json").read_bytes() == manifest
+        assert "Review" in window.windowTitle()
+    finally:
+        dispose(connection, window)
+
+
+def test_concluded_trial_is_not_replaced(tmp_path, monkeypatch):
+    import sqlite3
+    monkeypatch.setenv("XDG_DATA_HOME", str(tmp_path / "outside"))
+    path = tmp_path / "concluded"
+    connection, window = open_demo(path)
+    shell = window.trade_plan_widget.trading_day_shell_widget
+    shell._conclude_active_trading_run("Synthetic acceptance complete")
+    before = connection.execute("SELECT * FROM trading_session_run").fetchall()
+    dispose(connection, window)
+    with pytest.raises(ValueError, match="concluded"):
+        open_demo(path)
+    with sqlite3.connect(f"file:{path / 'demo.db'}?mode=ro", uri=True) as check:
+        assert check.execute("SELECT * FROM trading_session_run").fetchall() == before

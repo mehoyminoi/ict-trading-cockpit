@@ -1,4 +1,254 @@
+# Current local experiment — Dispatch014
+
+See [HANDOFF](HANDOFF.md) for the disposable combination of research checkpoint b1f862a,
+draft PR116 and draft PR117. 1,731 automated tests pass; no operator acceptance, empirical
+claim, publication or authoritative merge. Earlier frontier/authorization statements below
+are historical and do not supersede Dispatch014. Calendar evidence remains unresolved.
+
+# Current frontier — Dispatch013 consolidation, 2026-12-10
+
+See [HANDOFF](HANDOFF.md) for cumulative recovery, verification and boundaries.
+Review continuity/readability is implemented locally: retained thesis, wrapped evidence,
+recorded decisions, explicit AMDX channel distinction, context disclosure and same-run
+editing continuity. Synthetic GUI verification precedes experiential acceptance; no new
+operator test is requested. No schema, trading-rule or frozen research-protocol changes.
+Calendar evidence still blocks empirical admission. HQ has sent the external inquiries.
+Review-to-Study capture now uses the existing draft/save owner from both Review stages;
+actual draft fields remain distinct from display-only run context. The popup also keeps
+selected questions through the existing immutable capture-question snapshot owner, with
+composer fallback and local retry feedback. No new source kind/schema. Full-window tests cover
+save/return, draft preservation and AMDX disclosure. Durable run-source association remains
+a separate design boundary. Next: source-contract assessment and qualifying calendar
+reconciliation. No automatic evidence linkage or parallel engine.
+Capture refresh/chart paste preserves editing selection and Undo/Redo when text is unchanged.
+Cumulative work is consolidated as a local versioned checkpoint; its recovery receipt records
+the exact SHA. Main and draft PR116/117 remain unchanged; PR117 is not integrated.
+Earlier checkpoints below preserve historical results, not current next-action advice.
+
+# Active checkpoint — acquisition workflow (2026-12-06 America/Denver)
+
+Local `feature/research-acquisition-workflow-v0`, based on `4374b20`; read
+[acquisition workflow](RESEARCH_ACQUISITION_WORKFLOW_V1.md). Saved three-schema plans,
+quote/approval binding, conservative paid-job retry handling, verified resumable collection
+and private source receipts now extend the existing engine/kit. No account, purchase, new
+data or holdout was accessed; provider interface verified against public docs/source only.
+Verification: 210 focused tests and 1,542 full tests PASS across 135 isolated modules;
+zero failures/errors/skips. Synthetic provider/transport tests only; no paid/live validation.
+Next narrow external check: an explicitly authorized workstation quote, then budget review.
+No repeated GUI/operator tests. Broader source coverage/day-map registration still precedes
+outcomes. Original frozen protocols, previous pilot findings and PR116/117 preserved.
+No remote publication or merge. Historical handoffs below retain their original evidence.
+
+# Active checkpoint — pilot metadata integration (2026-12-06)
+
+Local `feature/research-metadata-qa-v0`, based on `5c7d781`; read
+[reference QA and pilot evidence](RESEARCH_METADATA_QA_V1.md). Actual uploaded NQH4
+OHLCV/Definition/Status verified; five pilot dates pass existing calendar/coverage QA.
+Source validation is now repeatable through the offline metadata command and local kit.
+Central exposure ledger includes all five QA dates. Original frozen definitions unchanged.
+Verification: 175 focused and 1,507 full tests PASS (134 isolated modules; zero failures/errors/skips).
+First descriptive R001 run reproduced: 14 events, four matched cases/one unmatched;
+R1 withheld and R3 insufficient, no edge/holdout/strategy conclusion. Operator supplied
+private-use licensing clarification; historical local-only receipt text remains immutable.
+
+Next: broader sample contract/day/metadata coverage and cost before acquisition; avoid
+repeat operator deployment, UI tests or joint R1 inference work. No purchase, publication,
+merge, account access or PR116/117 change. Original recovery and source archives preserved.
+Earlier checkpoints below are historical; do not revive resolved pilot blockers.
+
+# Active checkpoint — Dispatch 009 (2026-12-03)
+
+Local branch `feature/research-statistical-v1-1`, parent Dispatch 006
+`12358b3855891904f302a1712749a05e0c1189d3`. Frozen additive statistical delta recovered,
+all original/amendment checksums verified. No original protocol rewrite. See
+[conformance](RESEARCH_R001_STATISTICAL_V1_1.md) and [local pilot procedure](RESEARCH_LOCAL_PILOT_QA_V1.md).
+
+R1 nominal inference is unconditionally withheld; R3 uses paired clean-date moving blocks,
+basic CI, centered inclusive p, informative support/coverage gates and fixed-family adjustment.
+Donor-date/event overlap, concentration, graph diagnostics and own-scale normalized secondary
+are explicit. No alternate joint R1 inference effort. No empirical outcomes or edge claim.
+
+Validation: **151 focused PASS**, including 18 external acceptance cases; independent
+amendment oracle **3 methods PASS**, original oracle **4 methods PASS**. Full module-isolated
+regression **1,483 PASS / 133 modules / 120.49s**, four workers, offscreen, zero failures,
+errors, skips or timeouts; JUnit counts match collection. A final additive pre-event coverage
+summary/exposure-rate change was followed by the complete focused research suite; unrelated
+GUI modules were not redundantly repeated. Isolated kit import/CLI verified with Python -S
+(no site packages); production QA adapter exercised using synthetic ZIPs only. Source inventory
+compared to parent remains identical excluding additive fields. Recovery verification receipts
+record the exact committed tree, complete bundle/patch and readback checks separately.
+
+Acquired local Databento archive's CRC, nine member hashes/sizes, request metadata and 6,570
+NQH4 rows are **operator-reported**. Licensed raw source is not available in this environment;
+actual engine source QA remains pending the single local kit command. Keep raw/receipt local;
+return only the no-price report. Missing R4 coverage is separately reported; source QA is not
+exchange-calendar certification, an inferential sample, or untouched holdout. No repeated
+operator GUI acceptance requested. Hosted permission and larger sample calendar/expiry/roll
+registration remain boundaries. Annual/sensitivity judgment retains explicit review where
+Methodology supplied no numerical threshold; no automatic advancement.
+
+No push, PR modification or merge performed; #116/#117 left untouched. Current remote state
+was not re-audited for this additive local slice. Schema 53, Alpha 0.7, authentic workspaces
+and historical operator acceptance remain unchanged. Complete-history recovery is required;
+scratch alone is not durable. Next: local QA report and source readiness, then registered
+licensed descriptive research, not R1 inferential calibration or strategy execution.
+
+Earlier checkpoints below are historical and do not override this checkpoint.
+
+# Active checkpoint — Dispatch 006 (2026-12-03)
+
+Local branch `feature/research-r001-frozen-v1` starts at preserved Dispatch 004
+`ed9344023868be9a81f2c6a3a29a4524f0fc46b7`. GitHub main and #116/#117 source heads
+were rechecked and unchanged; no publication, PR modification or merge. Schema 53,
+Trade Plan Alpha 0.7, operator workspaces and existing acceptance history are unchanged.
+
+Frozen R001@1.0.0 package recovered and checksums/oracle verified. Implemented R1
+prior-date matching, online R3 policies, day/contract coverage, block-bootstrap/Holm
+reporting, exposure guards and bounded R4 in the existing research artifact boundary.
+See [conformance/limits](RESEARCH_R001_FROZEN_V1.md) and
+[data acquisition](RESEARCH_DATA_ACQUISITION_V1.md). Frozen protocol supersedes earlier
+exploratory conventions; no automatic market interpretation or trading effects.
+
+Validation: **115 focused research tests** (34 new frozen tests); full module-isolated
+regression **1,447 PASS across 131 modules**, 105.38s, four workers, no failures/errors/
+skips/timeouts; JUnit and collected counts match. Original independent oracle: four
+methods PASS. Numerical results are synthetic. Real public sample QA: 2,667 bars,
+zero off-tick prices, nine unfilled gaps; unidentified contract correctly rejects research.
+No market event counts/outcomes computed; observed dates protected as QA exposure.
+
+**Remaining boundary:** actual licensed raw-contract pilot plus sourced calendar/expiry/
+roll mapping. Databento/TradeStation production-source export validation remains pending.
+Shared donor dependence withholds R1 confirmatory inference; alternative diagnostic is
+exploratory. Methodology needs to settle joint dependence treatment and any normalized
+secondary formula. No untouched holdout or empirical edge claimed. No manual operator
+retest requested. Recovery uses cumulative complete-history bundle plus binary patch,
+independent restored-tree checks and persistent archive delivery. No remote push needed.
+
+Earlier checkpoints below preserve historical evidence, not current frontier statements.
+
+# Active checkpoint — Dispatch 004 (2026-12-03)
+
+**Branch:** `feature/research-fvg-data-v0`, based on preserved unpublished
+`feature/research-reproducibility-v0` / `d89d8bb536120c4574a4744908cc89bafd8ce09f`.
+GitHub main independently remains `0a10928b3200490848816f1653920446b31db250`.
+#116 and #117 remain draft, open, unmerged and untouched. No remote publication authorized.
+
+Recovered actual Methodology R001 program/handoff/prototype; added offline Databento CSV
+normalization and completed-FVG/control inventory inside the existing research artifact
+boundary. Explicit calendar coverage, raw-contract/tick checks, closed-bar timing and
+outcome-independent first selection. No DB/schema/Trade Plan/UI/execution changes.
+See [R001 integration](RESEARCH_R001_INTEGRATION_V0.md) and
+[data feasibility](RESEARCH_DATA_FEASIBILITY_V0.md) for exact implemented/proposed boundaries.
+
+Validation: **81 focused tests PASS**; full module-isolated suite **1,413 PASS across
+130 modules**, 109.12s, four workers, no failures/errors/skips/timeouts; collected counts
+match JUnit results and all subprocess exits are zero. Python 3.12.16/PySide6 6.12.1/pytest
+9.2.0. All new numerical evidence is synthetic. No new operator test requested or claimed.
+Historical 281–370 and separately published #117 371–373 acceptance remain unchanged.
+
+Recovery: original bundle independently cloned; original patch reproduced its exact tree;
+43 restored research tests passed. Downloaded recovery ZIP matches original SHA-256
+`8dc7902734e070285ffa983e22c03ca086bd995af605dc1528fdfcbb587b6ec0`.
+A cumulative integration archive is delivered with this batch; clone with the explicit branch.
+Scratch alone is not durable. User workspaces and prior feature checkout were not modified.
+
+**Frontier:** licensed source pilot plus Methodology cohort/control/partition freeze.
+Current descriptive inventory is not an R1/R3 incremental-effect test. No market evidence,
+credible executable P&L, provider entitlement or untouched holdout is claimed. Databento
+usage quote/account eligibility remains unknown; published $199 L0 plan is a fallback,
+not a purchase recommendation. Publication needs a separate narrow push authorization.
+
+## 2026-12-03 — Directive 002 implementation realignment (local)
+
+Verified GitHub main remains `0a10928b3200490848816f1653920446b31db250`.
+Only open PRs are #116 (`6cedf5d1b4e812a70ff1bf1dcf31631bd4b1cdb8`, design/discovery)
+and #117 (`a9974f667807f3c3399a595e5923887e1f586d11`, manual Replay reference), both draft,
+unmerged and based on main. No retarget, merge, publication or modification to either.
+#117's guide/head records operator 371–373 PASS; its PR body still says NOT TESTED.
+That metadata discrepancy is recorded, not silently changed. Main's historical gate is
+1,332 automated PASS and operator 281–370 PASS; those are not fresh executions.
+
+The new local branch `feature/research-reproducibility-v0` is based directly on verified
+main, not either draft. Fresh checkout; prior feature work and user workspaces untouched.
+Schema 53 / Alpha 0.7 unchanged. No adopted process, financial rule or execution permission
+changes. See [research boundary](RESEARCH_REPRODUCIBILITY_V0.md) for implemented ownership,
+input/experiment contracts, recovery commands and remaining methodology decisions.
+
+**Current frontier:** empirical research utility and a narrowly useful operating/learning
+workflow. Existing Study capture/resumption, versioned interpretations, AMDX, predicates,
+Replay and review history are retained. Bounded technical/operator acceptance does not
+establish full TDA/Watch readiness. PR #116 preserves accepted design clarifications and
+candidate W0–W7 responsibilities; it remains independently unmerged. Responsive workspace
+geometry and configurable revision-defined decks govern; fixed timeframes/aspect ratios
+are examples, not permanent requirements. Progressive synthesis must preserve operator
+interpretation and uncertainty, not invent market inference.
+
+**Trial B evidence (operator reports in this conversation, not local DB inspection):**
+manual clock advancement worked; preparation was recoverable but clipped/dense; a free-text
+window did not expire as a timed condition; Review's Observed channel was mistaken for
+lost Expected AMDX; transition reasons were not surfaced in the Watch observation panel.
+The last two source paths were inspected at #117's head. Guidance contributed: the outcome
+was directed into a transition-reason field and Expected/Observed was initially unexplained.
+Trial B stopped at Review, unconcluded; Review-to-Study and exact restart remain unverified.
+No strategy validity or whole-loop PASS follows. DOL horizon is independent of an entry
+window; the NYAM entry window does not imply an exit/target deadline. Lower-timeframe
+switching remains a candidate-procedure research question, not an adopted condition.
+
+**Implemented locally:** strict source-preserving OHLCV ingestion, audit and reproducible
+descriptive forward-close experiments, explicit retrospective outcomes, closed-bar access,
+partition boundaries, no-overwrite artifacts and CLI verification. No real market dataset
+was supplied or fetched; all new numerical verification uses visibly synthetic data.
+No automatic experiment result is promoted into existing evidence/competency/authorization.
+
+**Fresh validation:** 1,375 tests PASS across 129 isolated module processes in 109.15s,
+four workers, offscreen; collected/JUnit counts agree, all exits zero, no failures/errors/
+skips/timeouts. Python 3.12.16 / PySide6 6.12.1 / pytest 9.2.0. This is a complete module-
+isolated run, not a single-process Qt run. New research module: 43 PASS, including real
+CLI subprocess ingest/run/recompute and independent numerical/contamination checks.
+The initial cumulative run had 1,371 passes and two failures (unavailable local-only schema
+commits `590e31c`/`e9dd0db`). Tests now pin published v52 `5a6df7b2c530f654eeb779ab2e90e99ff6f5a791`
+and v51 `93ce461ef43bf35469fdd6d30dabc778743273fa`, assert their versions and retain all
+migration/rollback/reader-barrier assertions. No original local-object recovery is claimed.
+
+Native Help roadmap was rendered in the real Qt dialog and inspected at 760x650; content
+loading verified. No other UI behavior changed or is newly accepted. Python 3.10 grammar,
+changed Markdown fences/conflict markers, 11 relative links and diff whitespace pass.
+Existing application Python/schema/Trade Plan and smoke-result files remain unchanged.
+No new operator acceptance is requested for this CLI/tooling batch. No real market-data,
+large-file performance, provider correctness or full operating-workflow acceptance claimed.
+
+**Recovery / publication:** local commit on the named feature branch; use `git log -1`
+for its exact SHA. Source baseline is pinned above. New files live in this Git repository,
+not user workspaces. Install with `python -m pip install -e '.[dev]'`; focused command is
+`python -m pytest tests/test_research.py -q`. Full acceptance used one pytest subprocess per
+`tests/test_*.py` module, comparing their JUnit case totals with `pytest --collect-only -q`;
+retain full Git history because migration tests load published historical sources.
+For a clean reconstruction, start from main's pinned SHA and apply this batch's commit or
+provided Git bundle. Research dataset/result verification commands are in the linked guide.
+No branch push, PR creation/update, merge, rebase or user-data operation was performed.
+Publication remains a separate explicit checkpoint under the preserved repository boundary.
+
+**Next authorized work:** source-specific ingestion proof and a bounded research question
+when Methodology supplies/identifies its definition and source basis; engineering may
+prepare routine work autonomously. Coordinate content/UX with Design/Roadmap through this
+canonical checkpoint, not a parallel master specification. Useful manual acceptance is
+reserved for actual interpretive/experiential questions; do not repeat automated CLI or
+historical smoke steps. New external spending, financial meaning, irreversible changes,
+and publication/merging of restricted work still require explicit authority.
+
 ## Current checkpoint — consolidated main baseline
+
+## Current checkpoint — bounded manual Replay reference
+
+`feature/replay-reference-v0` is based on main `0a10928b3200490848816f1653920446b31db250`. Implements the Design & Roadmap-authorized Trial B prerequisite only: one manual forward reference command within the original 18:00 New York futures day, an atomic administrative receipt/shared-context capture, preserved launch/evidence ownership and a persistent Replay-only qualification hold. No SQL/schema migration (53), Trade Plan Alpha 0.7 change or adopted strategy. Draft documentation PR #116 remains independent and unmerged; its content is not silently incorporated.
+
+Validation: **187 distinct focused automated cases PASS**, zero failures/errors/skips in final JUnit records: 163 adjacent regressions across 15 isolated module processes, 20 new Replay cases, and four smoke-document cases. Final new module: 20 PASS in 43.31s. A final affected subset (new tests, smoke document, quiet composition, journey) passed 33 in 114.87s; overlap is not counted twice. Python 3.12.14 / PySide6 6.12.0 / pytest 9.1.1 offscreen. Native Watch inspected at 1120×800 and the reference editor inspected separately. Existing dense Watch content still scrolls/clips at narrow widths; no final layout approval is claimed. New-module Python 3.10 grammar and diff checks passed. Earlier two new-test assertion failures were corrected (Qt deferred-deletion inspection and uppercase display expectation); no remaining failures. Full suite was not rerun; the historical 1,332-pass main gate retains its original scope.
+
+Operator **371–373 PASS**, reported 2026-11-03 against published implementation `ef7914d8819380ee94c0cdab4300b7276a2d8009`, draft PR #117. This accepts the bounded guide behavior, not strategy validity or complete workflow readiness. No additional TradingView coordination details were supplied. This acceptance update changes documentation/roadmap only; the 187-case developer result is retained, not rerun. Prior smoke text/results are byte-for-byte preserved. Help → Development roadmap now identifies this prerequisite and the remaining manual-first Trial B rehearsal, without claiming TDA/Watch are fit for intended use.
+
+PR #117 remains draft, targeting main and unmerged; merge is not authorized. The older `feature/study-review-question-capture-v0` checkout is preserved. No material deviation from the approved specification; no additional design decision is required. Known limits: no interactive requalification, safe downgrade, market-data synchronization, automatic observation or complete Watch-to-Study provenance. Next checkpoint is exploratory manual-first NYAM Silver Bullet Trial B—not strategy validation. No repeat prerequisite smoke exercise is requested. Preserve the original broader product mission and outstanding Rev A discovery.
+
+Earlier checkpoint descriptions below are historical and do not override this frontier.
 
 PRs **#76–115 are merged into main** in dependency order with 40 merge commits, under explicit operator authorization. Final code merge: `4242c157c77b1cbc88c9ae3d3a1ffe0b358f69db`; tree: `169ac1902902497181a8d2b6227067a186d197a4`, exactly equal to accepted #115 `6a5605f5137d4b92597b9be75495bd546f0320af`. Every intermediate tree and both parents were verified; a final audit confirmed all PRs closed/merged into main and all 40 source branches retained. No rebase, squash, branch deletion or gate override occurred. See `CONSOLIDATION_PLAN_V0.md` for the frozen heads and actual merge record.
 
@@ -8,7 +258,7 @@ This final main handoff changes documentation and the bundled Markdown roadmap o
 
 Everyday launch: `python tools/open_cockpit.py --workspace "$HOME/ict-study-workspaces/study-v0"`. Follow `COCKPIT_MAIN_SYNC_GUIDE.md` to preserve local notes and switch to main. Keep the existing workspace; do not recreate, relocate or import it. Default module launch and older trial launchers are not substitutes for this command. Retained trial provenance and existing trading authorization boundaries remain.
 
-**Architectural frontier / next task:** the accepted personal Study/TDA/Watch baseline is consolidated. Continue ordinary use and prioritize observed workflow friction, data continuity, navigation, status feedback and chart-facing efficiency. No new feature is selected or implemented by this handoff; propose a bounded next slice from evidence. Advanced analytics, full investigation lifecycle, chart reconstruction, broad themes and companion-window refinements remain deferred. Help → Development roadmap reflects the completed integration. No consolidation blocker remains; routine-use evidence will guide the next change.
+**Architectural frontier / next task:** detailed Rev A analytical discovery and progressive synthesis: how HTF observations contribute to W5/W6 weekly outlook and conditional scenarios. Rev A remains an evidence-informed candidate process, not an adopted Trade Plan. See [discovery checkpoint](DECISIONS.md#2026-11-01--trading-process-discovery-checkpoint-v1) for W0–W7, evidence classifications and unresolved mechanisms. The earlier unavailable amendments are reconstructed from recorded approvals on verified main `0a10928`, not recovered from a patch. Current scope is documentation-only editing; no commit/publication, merge, product/schema change or trading-rule adoption is authorized. Historical acceptance remains valid within scope; complete TDA/Watch/integrated-loop functional and experiential readiness is not established. No repeat smoke exercise is requested.
 
 Earlier checkpoints below are historical and do not override this merged-main state.
 

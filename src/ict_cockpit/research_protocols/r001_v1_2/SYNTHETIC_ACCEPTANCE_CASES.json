@@ -1,0 +1,365 @@
+[
+  {
+    "id": "C01_clean",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "ADMITTED"
+  },
+  {
+    "id": "C02_no_fvg_but_clean",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false,
+      "note": "No event outcome is represented in admission"
+    },
+    "expected_primary_status": "ADMITTED"
+  },
+  {
+    "id": "C03_intrabar_pause_complete_bars",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": true,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "EXCLUDED_INTERRUPTED"
+  },
+  {
+    "id": "C04_pause_at_11_30_no_overlap",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false,
+      "note": "Half-open interval, interruption begins at 11:30"
+    },
+    "expected_primary_status": "ADMITTED"
+  },
+  {
+    "id": "C05_pause_ending_08_45",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false,
+      "note": "Earlier interruption ends at window start"
+    },
+    "expected_primary_status": "ADMITTED"
+  },
+  {
+    "id": "C06_missing_minute",
+    "input": {
+      "calendar": "full",
+      "bars_complete": false,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "EXCLUDED_BAR_QA"
+  },
+  {
+    "id": "C07_required_utc_degraded",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "degraded",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "UNRESOLVED_VENDOR"
+  },
+  {
+    "id": "C08_required_degraded_cleared",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "degraded_cleared",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "ADMITTED"
+  },
+  {
+    "id": "C09_required_utc_missing",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "missing",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "EXCLUDED_SOURCE"
+  },
+  {
+    "id": "C10_required_condition_unknown",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "unknown",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "UNRESOLVED_VENDOR"
+  },
+  {
+    "id": "C11_prior_warning_valid_snapshot",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": true,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "ADMITTED"
+  },
+  {
+    "id": "C12_prior_warning_inherited_unknown",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": true,
+      "inherited_verified": false,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "UNRESOLVED_INHERITED_STATE"
+  },
+  {
+    "id": "C13_status_unknown",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "unknown",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "UNRESOLVED_STATUS"
+  },
+  {
+    "id": "C14_status_N_with_33_bars",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "N",
+      "interruption_overlap": true,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "EXCLUDED_INTERRUPTED"
+  },
+  {
+    "id": "C15_holiday_special_full_window",
+    "input": {
+      "calendar": "special_full_window",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "ADMITTED"
+  },
+  {
+    "id": "C16_early_close_before_11_30",
+    "input": {
+      "calendar": "short_window",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "SCHEDULED_INELIGIBLE"
+  },
+  {
+    "id": "C17_weekend",
+    "input": {
+      "calendar": "weekend",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "WEEKEND"
+  },
+  {
+    "id": "C18_unknown_calendar",
+    "input": {
+      "calendar": "unknown",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "UNRESOLVED_CALENDAR"
+  },
+  {
+    "id": "C19_missing_definition",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": false,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "UNRESOLVED_CONTRACT"
+  },
+  {
+    "id": "C20_vendor_confirmed_NQ_corruption",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": true
+    },
+    "expected_primary_status": "EXCLUDED_SOURCE"
+  },
+  {
+    "id": "C21_degraded_and_interrupted",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": true,
+      "vendor": "degraded",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "EXCLUDED_INTERRUPTED"
+  },
+  {
+    "id": "C22_pending_metadata",
+    "input": {
+      "calendar": "full",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "pending",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "UNRESOLVED_VENDOR"
+  },
+  {
+    "id": "C23_out_of_coverage",
+    "input": {
+      "calendar": "out_of_coverage",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "OUT_OF_COVERAGE"
+  },
+  {
+    "id": "C24_scheduled_closed",
+    "input": {
+      "calendar": "closed",
+      "bars_complete": true,
+      "contract_defined": true,
+      "status": "Y",
+      "interruption_overlap": false,
+      "vendor": "available",
+      "prior_warning": false,
+      "inherited_verified": true,
+      "source_corrupt": false
+    },
+    "expected_primary_status": "SCHEDULED_INELIGIBLE"
+  }
+]

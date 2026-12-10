@@ -1,4 +1,925 @@
+# Synthetic Review restart readiness — 2026-12-10
+
+Local descendant of `e76e4edd88f88227a85a231f8ed80cda5a5afe4d`; same follow-up branch.
+The existing synthetic journey launcher now permits its retained active
+`post-market` mode, alongside TDA/Watch. It preserves the manifest and same run ID;
+there is no new engine, fixture format, schema or application persistence change.
+
+Automated isolated restart verifies the same process/TDA IDs, entire saved run,
+initial/later observations, manually advanced reference, qualification withholding,
+takeaway, run-table rows and manifest bytes. Concluded runs still fail without
+changing saved run rows or generating replacements; unrelated directories remain
+refused. Review's internal reading-page selection is not newly persisted.
+
+This is tooling-only; prior cumulative product full regression remains 1,770 PASS
+at e76e4ed. Fresh checks: 4 launcher tests PASS on Python3.10/Qt6.8.3 (15.20s);
+6 launcher/integration tests PASS on Python3.12/Qt6.12 (22.73s). An isolated
+check using the installed 9bbaa8c wheel also resumed Review with identical run
+and evidence. Recovery receipt preserves this evidence. The older
+workstation launcher is unchanged. Reuse its exact workspace path when applying a
+later approved helper update; do not create another fixture to recover the old one.
+
+Remaining transition is controlled publication/delivery of the cumulative local
+batch under separate authorization. The last known PR118/installed baseline is 9bbaa8c; no remote state was
+refreshed or altered in this turn. No authentic data
+access, cutover, main merge, research execution or protocol change. No additional
+operator smoke exercise requested. Broader practical usability still needs natural
+use after eventual consolidated delivery, not a claim based on synthetic checks.
+
+# Review time presentation and chart viewing — 2026-12-10
+
+Local descendant of `6b55f4c7651c9b2eff891ae407f76022f3284af7`, on the existing
+`feature/watch-carry-forward-readability-v0` branch. This consolidates the operator
+acceptance follow-ups without changing installed candidate `9bbaa8c` or remote PR118.
+
+- Review market-reference, recording and process-decision times display consistently
+  in America/New_York with date, seconds and EST/EDT. Historical and actual times keep
+  separate labels/lines. Stored offsets/values are untouched. Missing values stay
+  Not recorded; naive or malformed legacy values remain explicit and unconverted.
+  Tests cover spring/fall DST, repeated-hour distinction, civil-date rollover and
+  the reported Mountain 11:30 -> New York 13:30 example, plus unchanged evidence.
+- Retained Study chart viewer defaults to aspect-preserving Fit (no upscaling small
+  images), follows viewport resize, and offers 100%, zoom in/out and fit restoration.
+  It retains the original pixmap/source file, owned modal dialog, independent Close
+  and Escape behavior. Initial window bounds respect the current screen's available
+  geometry. No chart capture, image storage, investigation or database semantics change.
+- Offscreen synthetic chart rendering inspected. Image-byte and database-change
+  checks establish that viewing does not rewrite the original. Native KDE and
+  high-DPI experiential acceptance of this local viewer remains unestablished.
+- Secondary profile Python3.12/Qt6.12: 36 focused tests PASS (19.63s), including Review,
+  connected Study review, chart viewing and Replay-to-Review continuity. Preferred
+  profile Python3.10/Qt6.8.3 full regression: 1,770 PASS across 145 isolated
+  modules (181.75s), zero failures/errors/skips or abnormal module exits. This
+  covers the cumulative local Watch/Review/viewer batch. Logs are retained in recovery.
+- Next: normal resume support/instructions for the synthetic fixture already in
+  Review; consolidate any release only under separate publication/deployment authority.
+  No request for repeated operator tests. Broader analytical workflow readiness and
+  empirical efficacy remain unestablished. Calendar acquisition stays external/HQ-owned.
+
+# Watch responsive follow-up — 2026-12-10
+
+Local descendant of `03242b2fe4b8c68dd767b8d7d1ef83a3dd3e2f4b` on
+`feature/watch-carry-forward-readability-v0`; installed/published PR118 candidate
+remains unchanged. No new publication, deployment, main merge or data access.
+
+- Addresses the prior 1000px-window clipping finding: the existing operating and
+  AMDX widgets stack at narrow composition widths. Current AMDX context, target,
+  errors/status and full-lens access remain visible; table/edit controls use an
+  explicit Show/Hide AMDX controls disclosure at narrow widths. Wide layouts retain
+  immediate editing. Expansion choice survives resize within the running session;
+  no new persisted preference or interpretation owner is introduced.
+- Watch orientation now visibly identifies environment/purpose, market civil date,
+  ET time and futures trading-day identity. The civil/trading dates remain distinct
+  across the evening boundary. No clock, timezone storage or run behavior changed.
+- Tests cover actual operating-widget fit at requested 1000/1344/1600 window widths,
+  unchanged unsaved observation and AMDX projection/command count through resize,
+  disclosure without writes, and Live/Execution evening-date labeling independently
+  from Replay/Rehearsal. Offscreen 1000x900 rendering inspected; native KDE appearance
+  and arbitrary smaller windows are not certified. Vertical scrolling is still
+  necessary for the dense operating content. No repeated operator exercise requested.
+- Existing Help roadmap updated to distinguish bounded operator continuity evidence
+  on the aggregate candidate from local-only responsive improvements. Full trading
+  workflow readiness and research effectiveness remain unestablished.
+- Remaining: consistent Review timestamp presentation, chart fit/zoom, broader
+  workflow composition, and normal reopening of the synthetic Review workspace.
+  No new trading rules, schema, source data, AMDX ownership or frozen-protocol edits.
+
+Focused verification: 46 PASS on Python3.10/Qt6.8.3 (238.63s) and
+46 PASS on Python3.12/Qt6.12 (191.62s). Scope: Watch composition/evidence,
+TDA-Watch journey, Replay reference and Replay-Review integration. No failures
+or skips; full-suite regression not rerun. Recovery receipt records commit/tree.
+Earlier findings below remain historical; the 1000px limitation is now addressed only
+within the tested geometry and workflow scope, not claimed solved for every window.
+
+# Post-PR118 practical acceptance and local readability correction — 2026-12-10
+
+This checkpoint supersedes the publication/deployment status in the historical
+Dispatch016 section below. Operator reports publication completed for candidate
+`9bbaa8c10935ecbee08f698ecbd66577c629cc57`, aggregate draft PR118, followed by
+explicitly authorized side-by-side installation and acceptance on a workspace copy.
+No main merge, authentic-workspace cutover or retirement is authorized. This turn
+has not independently refreshed remote refs. The published/installed candidate is
+unchanged; the following correction is a separate local descendant branch
+`feature/watch-carry-forward-readability-v0`.
+
+## Operator evidence on the installed candidate
+
+- Familiar Asia/quartet Study investigation, chart and context recovered after a
+  genuine time gap and after closing/reopening. Busy presentation still allowed
+  reconstruction. No follow-up question naturally emerged; none was forced.
+- Resume active run restored a retained Live/Execution run. Replay control was
+  correctly absent, but environment and date were difficult to locate. Assistant
+  initially misdirected navigation toward starting another run; the existing
+  active-run guard prevented this. No existing run was relabeled or concluded.
+- Separate synthetic Replay fixture: original TDA observation and later Watch
+  observation recoverable in Review; incomplete TDA explicitly recorded. The first
+  observation belonged to Instrument/Session Context, not Premarket Thesis, so
+  the empty thesis message was correct. All retained notes exposed that observation.
+- Watch carry-forward required over 30 seconds of searching and was horizontally
+  clipped. Review distinguished market-reference time from recording time, but
+  mixed New York and workstation offsets imposed conversion effort. No incorrect
+  stored timestamp demonstrated. Process takeaway entered; run left unconcluded.
+- Full-size chart needed manual window resizing; fit/zoom remains a usability item.
+- These are bounded continuity findings, not complete TDA/Watch operational
+  acceptance, market efficacy, or acceptance of the subsequent local correction.
+
+## Local correction and remaining limits
+
+Carry-forward now shows station heading on a separate line and full wrapped notes
+instead of 180-character excerpts. It occupies the operating panel width above
+existing authorization/risk controls; risk descriptions wrap as well. Existing
+station selection/priority, incomplete markers and authorization behavior remain
+unchanged. No persistence/schema, AMDX, Replay, research or protocol changes.
+
+Automated full-window tests exercise edit in TDA -> Watch -> resize at requested
+1344/1600 widths, verify full content, row wrapping, no horizontal scroll/clipping
+of the operating widget and unchanged incomplete notes. Offscreen rendering was
+inspected. An exploratory 1000-wide check failed: operating viewport was 162px
+versus existing 360px minimum widget width. This is an outstanding responsive
+Watch composition deficiency; smaller shared-monitor layouts are not certified.
+Initial test-fixture failures edited a dormant TDA session while Watch was active;
+the corrected fixtures use Return to Analysis and the editor/transition save path.
+An initial command used an installation venv without pytest; validation uses the
+existing dedicated test environments instead. No dependencies were installed.
+
+Final focused checks: 20 PASS on Python3.10/Qt6.8.3 (65.07s) and
+20 PASS on Python3.12/Qt6.12 (51.53s), covering Watch composition, evidence
+and the TDA-to-Watch journey. Logs are retained in the recovery receipt. No full regression,
+new operator review or native KDE visual check is claimed for this correction.
+Next: resolve narrow-window composition and environment/date orientation as a
+coherent follow-up; then consistent timestamp presentation. Avoid repeated operator
+smoke campaigns. Chart fit/zoom remains recorded. Review-resume tooling also needs
+attention: the synthetic journey launcher intentionally refuses a run already in
+Review; normal workspace opening is required, not regeneration of the fixture.
+No new publication, installation or PR118 update is authorized by this checkpoint.
+Frozen protocol versions and calendar/outcome-blind research restrictions remain.
+
+# Dispatch016 — separate local Python 3.10 compatibility correction
+
+Parent exact publication candidate remains069e1dc1e0371c71e0aa5e479aef883b3962f374.
+This correction is local only and is NOT covered by authorization to publish that exact parent.
+No remote branch or PR was created: shell Git transport has no credentials; connector cannot
+reproduce exact existing commit metadata. Remote main/PR116/117 heads did not drift.
+
+- Original candidate + clean Python3.10.22/Qt6.12:1731 collected,30 failed assertions and18
+  module processes aborted after passing their assertions. Do not call that combination ready.
+- Short fractional seconds now pad to microsecond width without changing their value or
+  explicit-offset requirements. Twenty-one synthetic regression cases added. No outcome
+  calculation or frozen-methodology change; source commit distinguishes implementation.
+- Sixteen fault-injection test cleanup calls use explicit SQLITE_OK authorization callbacks;
+  Python3.10 cannot reliably clear the callback with set_authorizer(None). Production schema
+  and persistence logic unchanged; injected-denial/rollback assertions remain intact.
+- A separate Qt6.8.3 profile avoids the observed Qt6.12/Python3.10 shutdown aborts in verification.
+  Use tools/requirements-python310.txt as installation constraints in a separate environment.
+  Exact native-memory root cause is not established. Do not loosen tests or suppress exit codes.
+- Focused corrected checks:138 PASS on Python3.10/Qt6.8.3 and171 PASS on Python3.12/Qt6.12.
+  Installed corrected-wheel upgrade/Review/restart and old-code+restored-backup rollback pass
+  with synthetic workspaces. Full3.10 regression:1752 PASS across144 modules in152.37s, zero failures/errors/skips
+  or abnormal module exits. The recovery receipt preserves all module logs.
+- Target Python3.10.12 and native KDE/X11 remain unverified. All authentic data, frozen
+  protocols, admission manifests, main and prior PRs remain untouched. No operator acceptance.
+- Recommended transition: resolve authenticated exact-commit publication transport, review
+  this separate correction for inclusion before any Python3.10 deployment, then authorize
+  side-by-side acceptance on a verified workspace copy. No deployment now.
+
+# Dispatch014 — disposable integration checkpoint (2026-12-10)
+
+This checkout is a disposable local integration experiment, not main or an authorized
+release. Source checkpoint `b1f862a230f4230d296edfe938eee895482027e7` remains unchanged.
+Main is `0a10928b3200490848816f1653920446b31db250`; draft PR116 head is
+`6cedf5d1b4e812a70ff1bf1dcf31631bd4b1cdb8`, draft PR117 head is
+`a9974f667807f3c3399a595e5923887e1f586d11`. All share that main ancestor.
+Both draft PRs remain unmerged remotely. Only the disposable clone combines them.
+
+- Combined Replay progression with cumulative Review/capture/question and research work.
+  The sole product-code conflict was Review receipt formatting versus reading-position
+  preservation: both are retained. Append-only decision history was preserved; the roadmap
+  retains the current empirical-research frontier rather than reverting to older next tasks.
+- Full module-isolated regression: **1,731 PASS / 144 modules**, no failures/errors/skips,
+  122.48 seconds. Includes PR117's 20 tests and two new integrated journeys. Console `pytest`
+  initially failed importing `tools`; `python -m pytest` from repository root is the verified
+  invocation. Real offscreen Watch, Review and contextual capture rendering was inspected.
+  This is automated/synthetic compatibility evidence, not operator or empirical acceptance.
+- Integrated journeys cover advance -> Review -> capture/question -> normal restart, and
+  atomic failure while a capture/selection is open. Earlier evidence, launch context, actual
+  recording times, qualification withholding and unfinished editing state survive.
+- Manual Replay progression retains the original 18:00 New York trading-day boundary and
+  current-reference persistence. Same-day here means futures trading day, not civil date.
+  Administrative receipts do not establish market observation; no interval is automatically
+  labeled unobserved. Advancing time does not renew criteria or confer authorization.
+- An already-open capture keeps its original display basis; a newly opened capture uses the
+  advanced current reference. Exact run/time/AMDX association is not added to Study Find or
+  capture-question persistence. Questions retain the existing immutable capture snapshot.
+  Working AMDX and observed Review assessments remain separate; Unknown is not data loss.
+- No schema or frozen-protocol changes. Research computation/selection remains unchanged.
+  Calendar evidence remains externally blocked; no outcomes were inspected or dates admitted.
+  PR117 operator checks 371–373 remain historical acceptance of that separate revision.
+- Next: preserve/review this candidate for a separately authorized integration/release.
+  No deployment or repeat manual smoke campaign requested. Experiential readability and
+  complete workflow readiness remain unestablished. Durable exact run-to-Study provenance
+  remains a separate contract decision; it is not silently introduced here.
+
+Earlier checkpoints below are historical. Their claims that PR117 is not integrated apply
+to the authoritative research branch, not this disposable candidate. Recovery receipt records
+this candidate's final commit/tree and independent restore verification.
+
+# Dispatch013 consolidation — local versioned checkpoint
+
+Baseline: contextual-question recovery SHA256
+`e68ae1afb354230b807445d46795e3ed114d6bf6bf82c84771f8c3858b943e17`.
+
+- Fixed unchanged-text synchronization in the existing capture projection: passive draft
+  refresh and chart paste no longer clear selection, cursor position or Undo history.
+  Full-editor synchronization also avoids replacing identical text. Genuine source edits
+  still replace the projected value; no second draft owner is introduced.
+- Added two full-window tests proving chart paste -> selected question -> Undo/Redo and
+  unchanged bidirectional refresh -> intentional source replacement. Eight contextual-question
+  tests pass together. Full regression: 1,709 PASS across 142 isolated modules in 112.80s;
+  zero failures/errors/skips. Independent recovery results are in the checkpoint receipt.
+- Consolidate all cumulative authorized local research/Review changes into one ordinary local
+  commit on feature/research-acquisition-workflow-v0, parent
+  79fdc92133c291240ee01f5a53c51ca660623656. The recovery receipt identifies the exact new SHA.
+  No remote publication, branch retargeting, PR116/117 integration, rebase or merge.
+- Preserve prior checkpoint notes below as historical evidence. Their uncommitted status is
+  superseded by this local checkpoint; their test totals remain specific to those revisions.
+- Source contracts and schema remain unchanged. Frozen protocols and prior admission artifact
+  remain intact. No raw outcome computation, new sample admission or authentic-workspace use.
+- This completes the current bounded Review/capture/question consolidation. Further exact
+  run-to-Study provenance needs a reviewed compatibility/source contract; practical workflow
+  acceptance requires a chosen deployment. Neither boundary is silently crossed.
+- Calendar source evidence remains pending HQ's existing inquiries; no duplicate outreach.
+  No immediate operator action is required. Next meaningful integration/release should use
+  this local checkpoint and resolve the separate PR117 boundary explicitly.
+
+# DELTA RELAY — Dispatch013 continuation / Contextual question capture
+
+Baseline: Review-to-Study recovery SHA256
+`86d55f0eaca78dd9c9c73f334b74ae39c06d6528f151943a1a3809ec75787008`.
+
+- Source-contract assessment found no accepted trading-run source in Study review support
+  or question v2. Capture-question v1 already supports an immutable unfinished-capture
+  snapshot. Reused that contract rather than adding a version, table or synthetic identity.
+- Added Keep question for later to the existing contextual Watch/Review capture. Selected
+  Observation/Notes saves directly; no selection opens the existing composer. Return only
+  reopens the same still-active capture; cancel preserves text. No Study Find submission,
+  automatic investigation link, competency credit or exact run/time/AMDX persistence.
+- Popup selection explicitly overrides any stale selection in the hidden full editor.
+  Reuses existing idempotent retries; local success/error feedback remains beside the action.
+  Source-read failures refuse capture without fabricating missing context.
+- Six isolated full-window tests cover immutable source snapshot, repeated-click deduplication,
+  latest popup selection, write failure/retry identity, composer return, cancellation and
+  source-read failure. Full regression: 1,707 PASS across 142 isolated modules, 110.66s,
+  zero failures/errors/skips. Restored-checkout evidence accompanies the recovery.
+- Existing contextual-capture specification includes a concise owner/meaning/boundary matrix;
+  roadmap/project state updated without changing historical acceptance.
+- No frozen protocol, research engine, admission, authentic workspace or remote changes.
+  PR117 integration and qualifying calendar evidence remain external boundaries. Natural-use
+  usability remains unaccepted; no new operator test or deployment requested.
+- Next: consolidate this local Review/capture/question sequence for a future integrated
+  deployment; separately assess durable run-source provenance before changing contracts.
+  Do not invent another parallel owner or extend schema under the current prohibition.
+
+# DELTA RELAY — Dispatch013 continuation / Review-to-Study capture
+
+Baseline: Dispatch013 Review recovery, SHA256
+`5fb24e2df88c0b1ef34073fe3664dcd2639e47fb860eba1e3f50b762455c5f07`.
+Authority unchanged; local work only. The earlier checkpoint below remains historical.
+
+- Audit found the existing contextual Study Find entry was Watch-only. Added a contextual
+  action to both Review stages using the same draft, save command, repository and popup.
+  Ctrl+Shift+F follows the active Watch/Review anchor. No inferred evidence/investigation link,
+  schema change, synthetic question identity or duplicated persistence owner.
+- Exact run/time/AMDX context remains display-only and is labeled accordingly. Actual draft
+  date/instrument/session now drive the field header; previous code displayed current-run
+  defaults even when an older draft was preserved. No existing draft is overwritten.
+- Run/mode changes dismiss and flush the capture. Successful save restores the appropriate
+  anchor; validation failures leave the draft open. Run evidence and transition history remain
+  unchanged by capture, verified through the full MainWindow with isolated database fixtures.
+- Corrected a prior-checkpoint integration gap: the outer shell could re-show AMDX despite
+  runtime Review disclosure being collapsed. Full-window tests now cover both owners.
+- Four new real-widget tests cover save/return and no inferred link, existing draft/header/
+  validation/reopen, shell disclosure, and Watch-to-Review dismissal/context replacement.
+  Existing five contextual Watch tests pass. Full regression: 1,701 PASS across 141 isolated
+  modules in 103.74 seconds; zero failures/errors/skips. Recovery results accompany the
+  cumulative artifact. Real application and popup renders inspected using
+  a disposable Replay fixture and dark verification palette; no new global theme.
+- Presentation harness explicitly drains Qt deferred deletions before screenshots; otherwise
+  retired transition controls can appear in synthetic renders. No product workaround added.
+- Scope limit: this does not complete run-to-Study provenance or direct question-inbox capture.
+  Existing question payload versions require capture or investigation-review identity; do not
+  fabricate either to represent a trading run. A durable run-source contract remains a future
+  design/integration decision, not a silent extension of historical records.
+- Frozen protocols, research kit and outcome-blind admission manifest remain unchanged.
+  Calendar acquisition, PR116/117 separation and no-publication boundaries still apply.
+- Next independent direction: investigate remaining provenance needs against existing source
+  contracts before considering any storage extension. Consolidate deployment/experiential
+  review rather than another isolated operator test. No immediate user action required.
+
+# DELTA RELAY — Dispatch 013 / Review continuity
+
+Baseline: Dispatch 012 dependency realignment, recovery ZIP SHA256
+`0ab58277bfd8b9b1c09abeb73778b927d6984ce205873819153759dbb5e93949`.
+Authority: Aide-de-camp HQ, 2026-12-10. Local engineering only; no publication or merge.
+
+## Implemented and decisions
+- Existing PostMarketReviewWidget now exposes retained Premarket Thesis directly, wraps
+  TDA/Watch entries, distinguishes historical market-reference timestamps from actual
+  recording timestamps, and displays persisted process transitions/reasons (including
+  Stand Down / No Trade). It does not synthesize missing observations or timestamps.
+- Retained TDA is explicitly labeled as potentially later-edited working analysis, not an
+  immutable launch snapshot. No new snapshot, database owner or schema was introduced.
+- Runtime Review initially collapses market-context/AMDX detail behind one explicit
+  control. Other modes retain their own behavior. Working interpretations, launch context
+  and maintained Observed Review judgments remain separate; Unknown is not repaired by
+  copying another channel. Shared panel guidance identifies where each can be inspected.
+- Narrow Review panes stack preparation/evidence and interpretation controls vertically.
+  Unchanged list refreshes preserve selection/reading position. Same-run passive refresh
+  preserves unfinished review text/cursor; switching runs resets from the newly loaded
+  model. This is in-session preservation, not new crash-safe draft persistence.
+- No broad theme, icon, brand, automatic synthesis, qualification or trading-rule work.
+  The dark render is a verification palette, not a newly installed global application theme.
+
+## Verification and limits
+- Seven new isolated Review tests cover thesis/decisions, distinct timestamps, disclosure,
+  wrapping/narrow layout, refresh/edit preservation, absent thesis/AMDX separation,
+  reopened evidence continuity and cross-run draft isolation.
+- Final full regression: 1,697 tests PASS across 140 isolated modules in 104.96 seconds;
+  zero failures, errors or skips. Existing operator acceptance remains unchanged; no new
+  operator acceptance claimed. Seven focused continuity tests also pass independently.
+- Synthetic Review rendered and inspected at 650 and 1100 pixel widths. The narrower
+  standalone page requires vertical scrolling when embedded in a shorter window; no fixed
+  aspect ratio requirement. This is not complete desktop/platform experiential acceptance.
+- A new test initially used a Live fixture and incorrectly expected its current clock to
+  remain fixed across reload. Replaced with an explicit historical Replay fixture; retained
+  evidence/transition equality is now tested without suppressing ordinary Live clock behavior.
+- An exploratory multi-widget screenshot script crashed during Qt teardown after writing
+  images. Isolated single-view rendering with explicit deferred cleanup exits successfully.
+  No authentic workspace was opened or modified.
+
+## Boundaries, blockers, next
+- Branch remains feature/research-acquisition-workflow-v0; committed HEAD remains
+  79fdc92133c291240ee01f5a53c51ca660623656. Cumulative local changes preserved separately.
+  PR116/117 are not modified or integrated. PR117 Replay progression is absent from this
+  branch; integrated Replay-receipt/freshness compatibility is not claimed by these tests.
+- Frozen v1.0/v1.1/v1.2/v1.2.1 remain unchanged. Prior admission counts remain historical
+  verified input: 2,192 dates; 626 weekends; 1 scheduled-ineligible; 1,565 unresolved-calendar;
+  zero admitted. No new admission or outcome computation.
+- HQ confirms Tick Data, TradingHours and CME inquiries SENT; this supersedes Dispatch012's
+  unsent status below. No duplicate outreach. Massive unverified partial coverage; EDI reserve.
+- Next useful work: focused Review-to-existing-Study context traceability assessment and
+  synthetic interface journeys, without automatic evidence linkage or a second data owner.
+  Qualifying calendar arrival remains the trigger for admission reconciliation. Integration
+  with PR117 requires the existing publication/integration boundary to be resolved separately.
+- No immediate user action, test, deployment, payment or Git operation required. Natural-use
+  experiential feedback can be consolidated when a deployment is actually chosen.
+
+# DELTA RELAY — Dispatch 012 / Dependency realignment
+Authority: Aide-de-camp HQ, 2026-12-10. Baseline: Dispatch 011, NQ-Calendar-Policy-v121-Recovery.zip (SHA256 4afdf38657d24bc4a160323af052f68f9961bfbe28d3df0f7fe5d4c624425667). Prior 346 focused tests / 87 restored calendar-admission tests. No methodology revision.
+
+## Verified repository / continuity
+- GitHub main remains 0a10928b3200490848816f1653920446b31db250. Open PRs returned: #116 head6cedf5d1b4e812a70ff1bf1dcf31631bd4b1cdb8 and #117 heada9974f667807f3c3399a595e5923887e1f586d11; both draft/unmerged. Read-only connector checks recorded in github-baseline.json. PR117's description still says operator NOT TESTED, while its accepted head/history and operator record retain 371–373 PASS; no PR metadata was silently corrected.
+- Local feature/research-acquisition-workflow-v0, committed base79fdc92133c291240ee01f5a53c51ca660623656. Dispatch011 work was present; preserved, not reconstructed. New cumulative work remains uncommitted/unpublished. Source files, databases, trading authority and PR116/117 unchanged except the explicitly listed local engineering/documentation delta.
+- Main's Study continuity, captures/images/findings, resumption, review and 281–370 bounded operator acceptance remain useful. TDA/Watch content and whole-loop experiential readiness remain incomplete. Local Replay progression retains separate accepted 371–373 evidence. The existing research engine already owns ingestion, immutable artifacts, frozen experiments, statistics, source QA and recovery; no replacement engine/database is needed.
+
+## Outcome-blind dependency audit and ranking
+|Rank/package|Strategic value / actual owner|Dependency risk|Delegation / user involvement|Disposition|
+|---|---|---|---|---|
+|1 Admission reconciliation + installed-artifact integrity|High: existing research_source_readiness and kit; nine coverage strata and manifest comparison were missing; wheel omitted v1.2/v1.2.1 package files|Low; existing evidence only|Fully automated; no operator exercise|Completed this batch|
+|2 Review continuity/readability from Trial B|High: trading_day_runtime_widget, trading_day_shell_widget, existing Study/Review owners; known clipped thesis, separate AMDX channels and transition-note friction|Medium; preserve distinct expected/observed/prospective records and current source ownership|Automated fixture/UI verification first; one short meaningful use review only when justified|Next independent bounded product package; no broad redesign|
+|3 Research execution/report packaging and reproducibility|High: research_r001.prepare/qa/make_result/verify_result, research_statistics; existing synthetic/oracle coverage|Low–medium; empirical execution depends on source admission|Automate integrity, failure/recovery and synthetic behavior; no real unresolved outcomes|Existing capability retained; add only concrete uncovered risks, not a new runner framework|
+|4 Calendar delivery normalization and reconciliation|High empirical dependency; existing reviewed-calendar receipts and admission ledger|External; qualifying source/permission/revisions required|Delegate source processing after actual evidence; human only for account/payment or substantive source conflict|Blocked externally; no speculative vendor adapter|
+|5 Research-to-Study evidence association / competency development|Medium–high later: existing study_investigation_repository, study_finding_repository, competency_evidence_repository|Medium–high; meaningful results and explicit association semantics needed|Routine engineering delegated; methodology interpretation remains reviewed|Retain; do not invent scores or recommendations before evidence|
+|6 Frontend foundations / identity|Medium eventual utility; existing Qt widgets, roadmap and contextual controls|Medium experiential dependency; no current need for visual overhaul|Automated layout checks when touching relevant surfaces|Dark-first, quiet boundaries, progressive disclosure, contextual actions and truthful status retained as design guidance; cosmetic redesign deferred|
+
+Calendar is a dependency of empirical sample admission, not of all Cockpit development. Full archival coverage, another GUI smoke campaign, a new database/engine, a graphical Trade Plan editor, automated competency scoring and live/broker integration are not prerequisites for package2. No R1 joint-donor inference project or weakened-calendar cohort started.
+
+## Implemented
+- Added deterministic admission_audit / verify_admission_audit to the existing source-readiness owner and tools/research_admission_audit.py. Validates original manifests with existing v1.2 logic; produces nine conserved strata (year, month, weekday, roll adjacency, calendar source, calendar unknown, vendor-quality warning, Status gap, shortened-session evidence), primary/overlapping secondary counts, every date, chronological status spans and immutable input hashes.
+- Optional baseline comparison reports added/removed dates, source receipt changes, status transitions, changes in secondary reasons and provenance-only row changes. Narrowed coverage stays visible; unchanged primary counts cannot hide changed evidence. Report comparison does not choose a sample or approve a source.
+- Roll bins are explicitly descriptive +/-5 calendar days around the frozen roll switch; not revised selection criteria. Window insufficiency does not claim a holiday, halt or actual shortened session. Status spans are not v1.1 bootstrap chunks. No unknown date is counted as a no-event date, even if every admitted count is zero.
+- CLI supports new-output and independent verify modes; rejects duplicate JSON keys/nonfinite values, tampered receipts, existing outputs and symlink targets. Uses existing exclusive atomic writer. No price/label/experiment owner is called. execution_authorized=false and outcomes=NOT_RUN remain explicit even for synthetic admitted samples.
+- Fixed pyproject package-data omissions for frozen v1.2/v1.2.1 and reviewed-calendar registry. Added the audit CLI to the existing portable kit. This prevents checkout-only success with missing installed policy files; no application DB schema/UI changes.
+
+## New evidence / verification
+- 358 focused research tests PASS, 9.46s, including12 new audit tests. New cases cover all-stratum conservation, deterministic repeat, unchanged source input, gate-independent reporting, evidence-only changes, narrowing/disjoint ranges, wrong baseline, corruption, duplicate keys, no-overwrite/symlink behavior and forbidden experiment calls.
+- Current environment initially lacked pytest and PySide6, so test collection could not begin. Installed pytest9.1.1 and PySide6 6.12.0 locally, then ran successfully; no test was marked passing before execution. Full1,623-test regression result remains historical and was not rerun for this bounded report/packaging change.
+- Built wheel and verified33 frozen package files byte-for-byte. Imported from extracted wheel outside source checkout with Python -S and reproduced the real audit. Initial verified wheel SHA256 f10104726c16fc80373ccb40433d38fae8c400f9ea0648dfb8bb486df99003b9 (before roadmap text update); final delivery kit receives its own hash.
+- Applied report only to existing outcome-blind manifests. 2,192 dates conserved:626 WEEKEND,1 SCHEDULED_INELIGIBLE,1,565 UNRESOLVED_CALENDAR,0 ADMITTED. Same-sample comparison found no date or source changes. New report SHA256 bd047ccdcd8813d245f005ddef4dc767fadb6079bf5ffe4e48d83f7e0832f646.
+- Existing admission file remains byte-identical: file SHA25632646c6cfaa7fe65e86de7d80922632b5c226b9c65a4bb561e442066d07dd435; canonical payload SHA256ab0d2a76b08dcd9a852be5aa0c574e64e95a39527494083074ac0a013777e4a1. No admission regeneration, raw price inspection, FVG/control/label/outcome execution or holdout exposure.
+
+## External calendar routes — current public evidence, not qualified source data
+- Massive: GET /futures/v1/schedules, product_code and session_end_date filters, UTC event timestamps, pagination. Included in Futures Basic; endpoint page says two years of history and separately says records date back to2025-03-17. Paid-tier “all history” does not establish older schedule records. Thus potentially useful for a predeclared bounded2025 subset, not verified full2020–2025 coverage. Exact NQ availability, revision/exception completeness and v1.2.1 provenance remain unknown. API key/account required; no authenticated request, account creation or purchase. No narrower cohort selected/adopted. Public docs sample is another product on a staging URL, not NQ production evidence.
+  Sources: https://massive.com/docs/rest/futures/schedules ; https://massive.com/futures .
+- TradingHours.com advertises historical product-level derivative schedules, irregular closures, primary-source research and file/API delivery. Public coverage lists CME Group under CBOT with70 schedules; that is not a verified NQ2020–2025 coverage claim. Exact NQ range/price/revision completeness unknown. Contact form requires reply email/company and terms consent; no fictitious company supplied.
+  Sources: https://www.tradinghours.com/data ; https://www.tradinghours.com/coverage .
+- Tick Data archival product remains relevant; no response per HQ. Verified contact sales@tickdata.com. Source: https://www.tickdata.com/product/historical-calendar-info/ .
+- CME official contact routes include CMEDataSales@cmegroup.com for historical market-data products. Seek archived product schedules, not another limited-retention standard API assumption. Source: https://www.cmegroup.com/tools-information/contacts-list.html .
+- Parallel inquiries are authorized but NOT SENT: no connected email-send capability or supplied reply address. Ready-to-send bounded availability/quote text and contact routes preserved in INQUIRIES.md. This is a delivery dependency, not a new approval request. No automatic purchase/subscription or licensing acceptance.
+
+## Next / minimum involvement
+1. Continue package2 independently using isolated existing fixtures, preserving data and semantic distinctions; consolidate review after useful behavior is complete. No obligatory evening review.
+2. HQ can send the prepared inquiries through its available channel, or provide an authorized sender/reply address. No new methodological approval needed for routine inquiries. Massive account access/export is optional, not a blocker for independent development.
+3. Actual qualifying schedule arrival triggers artifact/revision review, normalization, source-gate validation, new admission manifest and this reconciliation report before permitted experiments. Material conflicts or a changed cohort require Methodology review. No pressure to waive gates.
+4. No user test, purchase, deployment or Git action required now. Publication/merge restrictions remain. Confidence high in tested reporting/recovery and observed repo state; moderate in practical source prospects; unknown in date clearance and market efficacy.
+
+
+---
+Historical checkpoint follows; prior evidence retained.
+
+# Dispatch 011 — calendar evidence integration
+
+Baseline: NQ-Calendar-Source-Gap-Recovery.zip; local branch `feature/research-acquisition-workflow-v0`, committed base `79fdc92133c291240ee01f5a53c51ca660623656`. This checkpoint is uncommitted and unpublished. PRs #116/#117 and authentic operator workspaces are unchanged.
+
+## Completed and verified
+- Preserved all eight supplied v1.2.1 package files byte-for-byte after verifying the supplied SHA256 manifest. Normative SHA256: `2dab177afcc9093771dde88529479fb556c25f9b89e701c839a4498594833f69`. Earlier frozen v1.0/v1.1/v1.2 files unchanged.
+- Existing `research_source_readiness` calendar owner now validates artifact/version/scope-specific independent-review receipts for original CME, archival vendor or bounded CME reconstruction evidence. Field-level diagnostics cover identity, coverage inventory/gaps, timezone/resolution, revisions/exceptions, provenance, permission, completeness, outcome independence and dated CME crosschecks. Receipt and normalized schedule hashes prevent stale review reuse. Per-date documented conflicts remain calendar-unknown with a FAIL source diagnostic; absent evidence is UNKNOWN.
+- Full-session coverage now requires the complete reviewed receipt. The previous minimal direct-CME record format remains usable only for explicit nontrading intervals, preserving SER-9499R's limited closure evidence without inferring other dates. No vendor is approved by name or permanently certified.
+- 346 focused research tests PASS (8.93s), including all 12 supplied fixtures compared through production calendar/gate owners and the independent oracle's three methods. Tests cover missing normative classes, incomplete inventory, artifact/review binding, altered normalized intervals, source conflicts, coverage gaps and DST-offset errors. One external anyio pytest deprecation warning. Previous full regression 1,623 PASS is historical, not rerun for this bounded source-validator change.
+
+## Evidence limits / no admission change
+The validator verifies documented review structure and bindings; it cannot establish truth of vendor statements, confirm licensing or independently discover undisclosed schedule corrections. The source reviewer must inspect actual artifact bytes, confirm their SHA256, verify normalization against the artifact, and independently review every normative evidence class. A supplied `verified` assertion is an auditable attestation, not an automatic discovery of fact. Synthetic receipts are tests only and must never be registered as actual evidence.
+
+No actual new calendar source was supplied. The existing admission manifest was not regenerated or modified: 2,192 dates, 626 WEEKEND, 1 SCHEDULED_INELIGIBLE, 1,565 UNRESOLVED_CALENDAR, zero ADMITTED. Canonical manifest payload SHA256 remains `ab0d2a76b08dcd9a852be5aa0c574e64e95a39527494083074ac0a013777e4a1`. The 1,497 prior price-QA passes are not an admitted sample. No new raw-data inspection, market outcomes, FVG labels, statistical inference or holdout exposure.
+
+## Decisions / next checkpoint
+Methodology's v1.2.1 settles archival-source admissibility; the prior open policy question is closed. Actual historical NQ schedule evidence remains the external blocker. Aide-de-camp coordinates an existing export or authorized availability/quote inquiry. No purchase, account access, inquiry message, publication, merge or trading-rule adoption occurred. No new operator test or workstation deployment is needed.
+
+When evidence arrives: inspect and hash the artifact; populate the receipt with actual sources and limitations, enumerate all dates/gaps, review known exceptions plus predeclared regular/special/roll-adjacent dates against dated CME evidence, verify normalized intervals, then regenerate the complete admission manifest and stratified coverage report before any event/outcome calculation. Do not use a lower-evidence protocol or infer schedule from price/Status. R1 inference remains withheld and v1.1 R3 sufficiency remains unchanged. Reporting strata remain required at actual source admission; no new empty coverage report is substituted here.
+
+---
+
+# Delta Relay — Dispatch 010 historical-calendar evidence blocker
+Recipients: Methodology; Aide-de-camp
+Baseline: NQ-Calendar-State-Evidence-Recovery.zip; 298 focused tests, prior full regression 1,623; 2,192-date ledger, zero formally admitted dates.
+
+## New verified findings
+- CME's official client-system documentation for Reference Data API tradingSchedules specifies one year of historical schedules and two forward-looking years. Therefore its documented standard retention cannot supply the complete 2020–2025 historical sample. Exact live coverage was not queried; no account access or credentials used.
+- Source: https://cmegroupclientsite.atlassian.net/wiki/spaces/EPICSANDBOX/pages/457217339 (CME Group Client Systems Wiki, schedule API page, lines124–146 inspected). Production endpoint is documented as https://refdata.api.cmegroup.com/refdata/v3/tradingSchedules; sandbox/new-release data must not be treated as authoritative production schedules. No endpoint request was made.
+- Tick Data explicitly offers historical regular hours, early closes, late opens, holiday closures and contract dates in text format, available through a subscription with TickWrite/AWS delivery. NQ coverage, historical depth, source provenance, terms and price for our use are not yet verified. The product page publishes no price. Source: https://www.tickdata.com/product/historical-calendar-info/ . This is a potential acquisition route, not approved evidence or a purchase recommendation.
+- The CME New Year 2024 PDF became readable through indexed extraction, despite direct URL fetch failures. It presents an asset-class overview rather than product-specific detail, and its notes contain inconsistent weekday/year context. Raw PDF/image verification was unavailable. It has not been registered, and no dates were admitted from it. Source: https://www.cmegroup.com/trading-hours/files/new-years-day-2024.pdf . Search snippets alone were not accepted.
+- Additional search hits were settlement, reporting, quoting-obligation, FX or current-year calendars. These do not establish the required historical NQ Globex schedule and were not substituted.
+
+## Engineering conclusion / decision
+The remaining calendar requirement is an external evidence acquisition dependency, not a missing admission engine. Repeated broad searches or more calendar infrastructure are unlikely to be the shortest path. Keep the frozen v1.2 policy and current unknown dates. Do not infer schedule completeness from bars, silently promote vendor Status to the independent schedule gate, or buy a dataset before scope/provenance/price are known.
+
+## Existing demonstrated state retained
+- 1,497 dates passed numeric price QA; not the analytical denominator.
+- Daily reference audit: 1,506 Y, 42 N, 644 unknown; 1,548 inheritance checks pass. All eight prior-date-only warning cases pass current-day snapshot inheritance; required-date degradation remains quarantined.
+- Formal ledger: 626 WEEKEND, 1 SCHEDULED_INELIGIBLE (2025-01-09, CME SER-9499R), 1,565 UNRESOLVED_CALENDAR, 0 ADMITTED.
+- 69 weekday exceptions retain primary and secondary reasons. No new prices, events, controls, labels, outcomes, statistical inference or holdout exposure this delta.
+
+## Narrow decisions / next actions
+1. Methodology: specify whether a licensed archival vendor's product-specific schedule with documented CME provenance qualifies for the existing authoritative-calendar requirement, and what minimum provenance/coverage receipt is required. This does not ask to waive v1.2.
+2. Aide-de-camp: choose the source-resolution route: obtain an existing historical exchange schedule export if available, or authorize a bounded vendor availability/quote inquiry. No paid purchase or account access is requested yet. No messages have been sent.
+3. Availability question for an approved human/vendor inquiry: Can you provide NQ CME Globex historical trading sessions for 2020-01-01 through 2025-12-31, including all early closes, reopenings and unscheduled revisions, with timezone/DST semantics and documented exchange provenance? Is a small sample/export available, and what is the price for this bounded historical extract? This is a data-availability question; provider licensing discussions remain human-led.
+4. If archival evidence is unavailable or disproportionate in cost, Methodology must explicitly decide any alternative evidence policy or bounded sample revision before implementation. Implementation will not weaken calendar requirements independently.
+5. Once acceptable source data is supplied, use the existing reviewed-calendar registry and source-state audit, regenerate/hash the complete day/contract/admission ledger, and only then run permitted experiments.
+
+## Verification / repository / recovery
+This delta changes documentation only. No new software tests were needed or claimed. Existing 298-focused and 1,623-full results remain historical. No source or frozen protocol changes, commits, publication, merge, PR116/117 modification or user-workspace mutation.
+Repository: mehoyminoi/ict-trading-cockpit; local feature/research-acquisition-workflow-v0; committed base79fdc92133c291240ee01f5a53c51ca660623656. Current remote state not reverified.
+Confidence: high in documented API retention and existence of the archival product; unknown in vendor's NQ coverage, price and acceptability until evidenced. Calendar-source requirement remains the material blocker. No operator GUI acceptance or data repurchase justified yet.
+
+---
+# Calendar evidence and daily reference verification — Dispatch 010 continuation
+
+Baseline: v1.2 integration checkpoint, 291 focused / 1,623 full regression tests. Same local branch feature/research-acquisition-workflow-v0, committed base 79fdc92133c291240ee01f5a53c51ca660623656. Cumulative work uncommitted/unpublished; PRs #116/#117 untouched.
+
+## Completed
+- Existing readiness owner now validates exact UTC-midnight Definition/Status snapshots, instrument/publisher identity, current-day available source conditions, request bounds, active unexpired quarter-point NQ definitions, simultaneous Definition consistency, and the daily Status chain with later bounding evidence. Prior-day warnings can pass inherited-state checks only through valid current-day snapshots. This is vendor-source verification, not independent exchange-feed certification or clearance of degraded required dates.
+- Existing admission CLI accepts either a preserved reference audit or source archives to build a new one; binds audit hashes, readiness receipt and identity. Existing outputs cannot be overwritten. No duplicate engine or price data is produced.
+- Added reviewed exchange-calendar registry support. Exact NQ/CME Globex schedule intervals and source revision are required; absent dates remain unknown. Nontrading intervals prove only overlapping unavailability; they cannot prove the rest of the day was available. Complete-session evidence is separately represented.
+- Registered CME SER-9499R (January 7, 2025), superseding SER-9499. It specifies US equity-index Globex closure on January 9 from 08:30 CT until 17:00 CT. This makes 2025-01-09 schedule-ineligible for 08:45–11:30 NY. The authoritative revised PDF text was inspected through web extraction. Direct PDF download returned HTTP503; no archived-PDF hash is claimed. The registry hashes reviewed facts and provenance, not unavailable original PDF bytes.
+
+## Real outcome-blind results
+2,192 dates conserved: 626 WEEKEND, 1 SCHEDULED_INELIGIBLE, 1,565 UNRESOLVED_CALENDAR; ADMITTED remains 0. The prior 1,497 numeric price-QA passes remain intact.
+Vendor Status result: 1,506 Y (continuous window), 42 N (verified nontrading overlap, including possible scheduled closures), 644 unknown (including weekends). Status/Definition inheritance passes on 1,548 dates. All eight prior-date-only warning cases have valid current-day snapshots and pass inheritance; this does not override pending calendar or unperformed numeric QA.
+All 69 weekday exceptions remain explicit: one schedule-ineligible, 68 calendar-unresolved. Their secondary Status results are 42 N / 18 unknown / 9 Y. Of the 36 previously flagged in-window nontrading cases, 34 verify N; two remain unknown because their daily chains lack later bounding evidence. The nine originally nontrading/initial cases that remain unknown lack bounding evidence and are not converted into verified holiday closures. Nine required-date degradation cases remain quarantined; 2021-02-15 09:02 NY remains missing with cause unknown.
+No new price inspection, FVG/control/label calculation, empirical inference or trading claims.
+
+## Validation
+298 focused research tests PASS (8.89s), including seven additional cases for exact calendar intervals, boundary behavior, provenance/product/venue rejection, missing/ambiguous snapshots, current-date degradation and prior-warning inheritance. Final admission-specific rerun: 39 PASS. Prior full regression 1,623 PASS remains historical; not rerun for this source-admission slice. One third-party pytest deprecation warning. Ledger verification reconstructs classifications, counts and hash. Frozen v1.0/v1.1/v1.2 untouched; supplied Markdown hard-break whitespace preserved.
+
+## Sources and remaining work
+- https://www.cmegroup.com/content/dam/cmegroup/notices/ser/2025/01/ser-9499r.pdf — page 1 EQUITY INDEX section; authoritative schedule fact.
+- https://investor.cmegroup.com/news-releases/news-release-details/cme-group-announces-trading-hours-us-national-day-mourning-honor — corroborating earlier announcement, superseded by revised notice for authoritative registration.
+- https://databento.com/docs/schemas/status — UTC-midnight snapshots and best-efforts state semantics, previously reviewed.
+Historical schedule discovery remains the main sample-admission blocker. The 2024 New Year schedule URL was found but could not be fetched; current schedules, settlement calendars, FX calendars and holiday names were not substituted for historical NQ hours. Continue recovering date-specific exchange schedules and register exact evidence. Maintain unresolved dates and statistical gaps. No user testing, purchases or account access required at present.
+
+## Reproduction
+Use tools/research_admission_ledger.py with --readiness and --exceptions pointing to the previous QA reports; --calendar src/ict_cockpit/research_protocols/calendar_evidence_v1.json; --definition and --status pointing to original licensed archives; --reference-state-output NEW_AUDIT.json and --output NEW_LEDGER.json. Alternatively use --reference-state to consume the preserved audit. No source files are modified. Recovery includes predecessor QA reports required by this command but not licensed raw archives.
+
+---
+# Dispatch010 / sample admission v1.2 integration checkpoint
+
+Verified and retained every supplied Methodology artifact byte-for-byte using SHA256SUMS. Normative v1.2 SHA256 ccff0d9bc3627a5a745f649e8c9f2a5ab49aae22e999faa1ad7cd45f7c43a635. Original v1.0/v1.1 files unchanged. Four supplied oracle methods PASS; production reducer matches24 acceptance cases; every2020–2025 date matches independent roll oracle and existing2,192-row candidate map. Canonical NQH24-style identities remain distinct from vendor NQH4 raw symbols, resolved through Definition IDs.
+
+Implemented in existing research_source_readiness: immutable policy check; fail-closed gate reducer retaining secondary faults; deterministic roll map; nanosecond half-open event-time Status intervals with independent receipt audit, duplicate snapshot preservation, identity and conflicting-state checks; complete-date conservation and deterministic manifest hashing. Missing initial/stream verification never becomes tradability. Unsupported/conflicting actions or clocks remain unknown. Prior legacy window_status remains separate; it is not silently relabeled v1.2.
+
+Existing research_r001.prepare now accepts explicit admission_v1_2 alongside its historical manifest. It verifies ledger hash/recomputation, exact date coverage, dataset/source and contract binding before events/controls. Nonadmitted dates are rejected consistently. Weekends and verified full closures preserve exchange_closed semantics for v1.1; unresolved/quality exclusions remain dependence gaps. Legacy manifests remain supported for historical reproducibility and do not claim v1.2 conformance. Null supplied admission cannot downgrade to legacy mode.
+
+New tools/research_admission_ledger.py builds an outcome-blind provisional ledger from existing receipts. Real ledger conserves2,192 dates:626 WEEKEND +1,566 UNRESOLVED_CALENDAR; ADMITTED0. This is not a loss of the1,497 price-QA passes. v1.2 additionally requires authoritative historical schedules and source-state/lineage verification. No complete historical NQ schedule table has been recovered yet. All69 weekday exceptions remain primary UNRESOLVED_CALENDAR, preserving their raw Status intervals, missing-minute counts, vendor scope and other gate flags. Complete-bar interruptions are not admitted. 15initialnontrading/36in-window/18source cases remain inspectable; source cases9required-dateflags/8prior-date-only/1missingminute. No new prices/labels inspected.
+
+Evidence limits: the diagnostic records are insufficient alone to attest an authoritative complete Status chain/inherited state; interval verification flags default false. The ledger deliberately preserves that uncertainty rather than claiming verified interruptions or holiday closures. Unperformed numeric QA is labeled NOT_VERIFIED, not demonstrated price corruption, even where the bar gate is unsatisfied. Hashes establish immutable records, not truth of external attestations. The provisional real ledger is not an executable research input: datasets and verified evidence still need registration. Final source-specific clearance remains pending.
+
+Public-source research: CME roll page confirms Monday-before-third-Friday convention and2025dates; CME current hours page provides2026/27 schedules, not a recovered2020–25 NQ table. Search results for2021 yielded settlement schedules, FX guides and reporting calendars; none were substituted for NQ Globex hours. Databento Status documentation confirms best-efforts Y/N/~ and UTC-midnight snapshots; it does not by itself verify each downloaded interval.
+References:
+- https://www.cmegroup.com/trading/equity-index/rolldates.html
+- https://www.cmegroup.com/trading-hours
+- https://databento.com/docs/schemas/status
+
+Validation:291 focused research tests PASS;1,623 full regression tests across137 isolated modules PASS, zero failures/errors/skips (112.04s). Four independent oracle methods PASS. New tests cover24fixturevectors,2,192roll dates,1ns interruption, half-open endpoints, delayed receipt, unknown/conflicting state, identity mismatch, missing evidence, hash tampering, null-admission bypass, secondary faults and event-path exclusion/dependence behavior. Initial integration test correctly exposed a legacy synthetic NQZ25 fixture used before the frozen roll; new fixture moved to October without weakening contract enforcement. An attempted test invocation referenced a nonexistent statistical filename; corrected focused/full runs passed. git diff --check passes for implementation edits; supplied DELTA_RELAY.md has two intentional Markdown hard-break trailing spaces preserved to retain hashes.
+
+Scope: no product/schema/trading-rule changes, purchase/account access, holdout relaxation, real-data experiments, commit/publication/merge or PR116/117 modification. Branch feature/research-acquisition-workflow-v0; base79fdc92133c291240ee01f5a53c51ca660623656; cumulative work uncommitted. Roadmap updated to distinguish candidates from admitted sample.
+
+Next: recover/register historical NQ exchange schedules; verify Status/Definition inheritance against complete source chains; apply v1.2 to clear or quarantine dates; regenerate/hash final admission/contract manifests before any events or labels. No operator test or new purchase presently required. This is integrated admission machinery with pending source evidence, not completed empirical readiness.
+
+---
+# Sample-policy reconciliation — delta from weekday exception checkpoint
+
+Objective: Dispatch009/R001 pre-label sample readiness; no protocol revision or experiment execution.
+
+Verified normative distinction: v1.0 data_contract.required_slot_policy requires33 contiguous5-minute bars08:45–11:30NY, no gaps/duplicates/DST ambiguity/intra-window roll. It does NOT explicitly prohibit every intra-bar trading interruption. Current source-readiness continuous-trading gate is conservative engineering, not a separately adopted analytical exclusion. Existing research_r001.prepare verifies declared calendar bounds and bar coverage; it does not independently inspect Status transitions. Do not conflate these layers.
+
+Evidence retained:69 unresolved weekdays =15 initial nontrading +36 in-window nontrading +18 source/coverage.28 of36 interrupted dates have complete minute coverage. New source-only condition_scope diagnostic splits18 into9 warnings on the required UTC date,8 warnings confined to prior UTC dates,1 missing minute without vendor warning. Missing minute is2021-02-15T14:02:00Z (09:02NY). It is absence of a source record, not proof of feed failure; no fill fabricated. Prior-date status/definition state can still affect window interpretation, so8 cases are not automatically cleared. No new prices/outcomes accessed;1,497 candidate count unchanged.
+
+Engineering decision: preserve existing gate until sample policy is explicit; no ad-hoc duration threshold, holiday inference, blanket degradation waiver or silent admission. Added diagnostic to existing readiness owner, with missing schema/date yielding UNKNOWN. Source data and frozen protocol bytes preserved.
+
+Methodology handoff — minimum decisions needed:
+1. For a brief vendor-reported nontrading interval with complete valid5-minute bars, should R001 retain the date with an interruption annotation or exclude it under a predeclared source-quality rule? Define scope prospectively, including intervals affecting formation/outcome bars. Recommendation for review: do not impose a new blanket exclusion solely from the engineering gate; establish provider semantics and explicitly choose policy before labels. No such recommendation implemented.
+2. Define treatment of dataset-level degraded-day flags, including prior-date-only warnings where initial status is inherited. Completeness alone cannot verify correctness, but a dataset-level flag does not establish NQ contamination.
+3. Confirm candidate Monday-before-third-Friday roll map or replace it before cohort registration. Historical closures still require explicit evidence; unknown days must break statistical runs rather than disappear.
+
+No additional account access/purchase, operator GUI testing, broker authority, holdout unlock, remote publication or PR116/117 changes requested. Source datasets already sufficient to investigate; no new acquisition prerequisite established. Final sample registration and experiment execution remain pending these evidence/policy boundaries. Existing R1 confirmatory withholding and R3 v1.1 rules remain unchanged.
+
+Verification:259 focused research tests PASS; one third-party pytest deprecation warning. Prior1,581 full-suite result remains historical, not rerun. Local base79fdc92133c291240ee01f5a53c51ca660623656, branchfeature/research-acquisition-workflow-v0; cumulative work uncommitted/unpublished.
+
+---
+# Weekday exception evidence checkpoint
+
+Delta from R001 window QA (1,497 candidate dates, 253 tests). Added source-only exception_evidence() to existing research_source_readiness owner. Validates original Status archive identity and emits exact event/receive timestamps, raw action/reason/state codes, initial state, missing-minute counts and vendor conditions. It does not infer closures, promote eligibility, inspect prices/outcomes or alter input reports. Initial state may be stale and is expressly diagnostic.
+
+All 69 unresolved weekdays now have inspectable records: 15 start nontrading; 36 contain in-window nontrading records; 18 have source/coverage issues. Of the 36, 28 have all 165 required minute bars. Complete OHLC coverage therefore does not prove uninterrupted trading. Conversely, the current conservative status gate is not itself a frozen methodological mandate to exclude every brief interruption. Automatic exclusion could alter sample composition. Preserve this as a Methodology decision before registering the cohort; do not loosen the gate or silently describe such dates as missing data. Example 2025-10-23 NQZ5: raw action1/reason3/is_tradingN at14:24:42.251574235Z, then action6/7 is_tradingY at14:24:47.251Z. This demonstrates recorded state transitions, not independently verified market-wide causes.
+
+18 source/coverage cases: 17 have complete required bars but conservative vendor-condition flags; 2021-02-15 has one missing minute. Do not fill the bar or assume the dataset-level flag proves an NQ defect. 626 weekend dates still await explicit calendar registration; 15 initial nontrading dates are not automatically certified holidays. Candidate count stays1,497; no new price exposure.
+
+Verification: 254 focused research tests PASS (8.81s). Initial new test exposed an optional is_quoting field assumption; diagnostic output now retains absent optional fields as null, test passes. One external pytest deprecation warning. Prior full-suite1,581 remains historical, not rerun for this diagnostic-only slice. No frozen protocol bytes, schema, trading rules, PRs116/117 or operator workspaces changed. No commit/publication/merge. Branchfeature/research-acquisition-workflow-v0; base79fdc92133c291240ee01f5a53c51ca660623656.
+
+Next: resolve status-interruption inclusion with Methodology, using this evidence; verify historical closures and source-flag treatment; then register the outcome-independent day/contract map. No purchases or operator GUI tests needed.
+
+---
+# R001 window-scope readiness checkpoint
+
+Scope correction: frozen v1.0 data_contract requires 33 contiguous 5m bars in
+[08:45,11:30) NY, not an uninterrupted full futures day. Existing full-session audit
+remains available and unchanged as a separate diagnostic; it is no longer treated
+as synonymous with R1/R3 input-window readiness. R4 overnight eligibility is NOT
+established by this window check. No frozen definitions or experiment code changed.
+
+Added metadata.window_status(): requires trading state both received and effective
+by window start, rejects nontrading/unknown transitions touching the window (including
+reports received late), rejects clock inversions touching it, and requires later status
+evidence bounding the span. Timestamp comparisons use integer nanoseconds, including
+1 ns boundary tests. This is vendor-state evidence, not independent feed completeness.
+Existing quality/condition flags and source identities remain required. Added optional
+--price-scope r001_window; full_session stays default. Both classifications survive
+in reports; research_execution_allowed remains false.
+
+Real results: 1,497 R001-window candidates, all price QA PASS using existing adapter;
+247,005 minute records / 49,401 complete five-minute bars. All previous 1,332 candidates
+remain; 165 additional QA-exposed dates recorded in the existing exposure registry.
+No events, controls, labels, outcomes, effect estimates or strategy claims.
+
+Date dispositions: 1,497 window/price QA pass; 626 weekend-window dates tracked
+separately (historical calendar registration pending); 51 weekdays need status/calendar
+review; 18 weekdays need source-quality/coverage review. The latter breakdown reflects
+the source gates, not result-driven exclusions. Unknown days must not disappear from
+sample manifests or dependence accounting. Normal weekend hours were checked against
+CME references; absence of bars alone is not being used to certify closures.
+
+Tests: 253 focused research tests PASS after the final additive exposure entry (8.31s); prior
+full regression remains 1,581 PASS (not rerun this slice). Four added tests cover outside
+versus in-window halts, late reports, missing bounding evidence, and nanosecond availability.
+
+Next: finalize closed-day/exception evidence and register the explicit outcome-independent
+contract/day manifest. The contract map is still PROPOSED_NOT_FROZEN; no executable cohort
+or broker/trading authorization is created by these diagnostics. No new purchase or
+operator test needed. Local cumulative uncommitted work remains based on 79fdc92;
+no remote publication, merge, or PR116/117 modification.
+
+References:
+- Immutable R001_EXPERIMENT_FREEZE_v1.0.json data_contract (required_daily_coverage_local / required_slot_policy).
+- https://www.cmegroup.com/markets/equities/sp-500-and-nasdaq-100-futures.html (normal weekly hours).
+- https://www.cmegroup.com/education/articles-and-reports/e-mini-nasdaq-100-monday-and-wednesday-weekly-options-frequently-asked-questions (historical weekly-hours context).
+
+---
+
+# Candidate price QA checkpoint — 2026-12-06 America/Denver
+
+Verification: 1,581 tests PASS across 136 isolated modules (111.01 seconds); zero failures/errors/skips. Fifty restored tests and standalone-kit launch also PASS. Independent Fraction QA passed 219,780 records.
+
+Existing readiness command now supports `--validate-prices`. Only structural candidate
+08:45–11:30 NY windows reach the existing Databento adapter: no alternate numerical engine.
+Exact source archive/query hashes are rechecked before numeric access. Derived-window
+receipts retain source SHA256, dataset/ingestion IDs and explicit QA-materialization time;
+this time is not represented as the original source download time. Other dates do not
+reach the price validator. No FVG events, labels, P&L, inference or holdout evaluation.
+
+Observed scheduled early closes at/after 11:30 NY may now support session QA when their
+open, scheduled close and interior-state evidence pass. Ambiguous close sets, missing
+boundaries and unexpected intraday nontrading still block; no holiday names or closures
+are inferred. Twelve additional sessions qualify without weakening the required window.
+
+Real results: 1,332 structural candidates all PASS existing OHLC bounds, finite/magnitude,
+quarter-tick, integral/nonnegative volume, ordering and complete five-minute aggregation.
+219,780 minute rows -> 43,956 complete five-minute bars. Independent Fraction-based
+checker passed all selected rows and exact window-source hashes, without engine imports.
+846 dates remain CALENDAR_UNRESOLVED (includes weekends), 14 SOURCE_CONDITION_UNRESOLVED.
+These are not an approved cohort: do not silently discard unresolved dates or equate
+structural/price QA with representativeness or profitable/valid strategy evidence.
+
+The 1,332 inspected dates were added to the existing mutable known-exposure registry,
+with source/report fingerprints. Frozen v1.0/v1.1 normative protocol bytes unchanged.
+A synthetic unlock test used newly QA-exposed 2025 dates; it correctly began rejecting
+those dates. The fixture now uses explicitly synthetic 2027 bars/contract/expiry. No
+production exposure guard was relaxed. Previously accepted smoke/UI evidence preserved.
+
+Next: finalize unresolved calendar handling and explicit outcome-independent sample
+registration, retaining exclusion accounting, before event-level descriptive measurements.
+No user action, additional purchase, deployment, PR116/117 edit or merge is requested.
+Local branch remains feature/research-acquisition-workflow-v0 at 79fdc92 plus cumulative
+uncommitted changes. Recovery includes complete history and cumulative patch.
+
+---
+
+# Integrated source readiness checkpoint
+
+Adds `research_source_readiness.py` owner/CLI to the existing research kit; no database,
+UI, model or competing experiment engine. Verifies all three source ZIP manifests and
+query/format metadata before reusing existing session QA. Hashes the candidate day map
+and implementation; rejects holdout and conflicting partitions before opening sources.
+Checks explicit contract ID/expiry, definition activation as known at session open,
+minute order/identity, provider conditions and the R001 08:45–11:30 NY minute window.
+No OHLC/volume values, event detection, labels or statistical inference are evaluated.
+Reports structural candidates only; price validation remains NOT_RUN and research
+execution is explicitly false. The candidate map is still PROPOSED_NOT_FROZEN.
+
+Real input result across 2,192 dates: 1,320 STRUCTURAL_CANDIDATE,
+14 SOURCE_CONDITION_UNRESOLVED, 858 CALENDAR_UNRESOLVED. All structural candidates
+have complete minute timestamps in the R001 required window; this does not establish
+valid OHLC prices, final sample eligibility, an independent exchange calendar or edge.
+Earlier whole-session missing-minute counts must not be used as R001 eligibility gates.
+
+A source Definition Modify record for NQH5 changes activation from 2023-11-17 14:30Z
+to 22:30Z, received 2023-11-17 00:23:44Z. Identity, expiry and tick remain consistent.
+Readiness permits A/M only with stable required identity fields, and uses the last
+received definition available at open to check activation. Later changes do not
+retroactively change earlier session assessment. Synthetic tests cover both cases.
+Provider field meaning: https://databento.com/docs/schemas/instrument-definitions
+
+Verification: 246 focused research tests PASS, including 13 new structural-readiness
+checks. Real three-source CLI completed without price/outcome inspection. No full
+GUI suite rerun for this source-only batch. Original data/protocols/user work preserved.
+Local branch remains feature/research-acquisition-workflow-v0 at 79fdc92 plus cumulative
+uncommitted changes. No publication or merge; prior PR116/117 remain untouched.
+
+Next: resolve remaining calendar cases and complete OHLC source validation before
+registering an executable sample. Keep candidate-map registration distinct from
+methodological/protocol adoption. No operator action or additional purchase needed.
+
+---
+
+# Calendar source QA checkpoint (2026-12-06 America/Denver)
+
+Local 79fdc92 plus cumulative uncommitted acquisition and metadata corrections.
+233 focused research tests PASS, including 36 metadata tests; full GUI suite not rerun.
+Source QA only; no new outcomes, holdout access, account calls, purchases or publication.
+
+Official Databento documentation distinguishes unadjusted publisher event timestamps
+from receive-clock timestamps; clock agreement cannot be assumed. Opt-in Status archive
+audit now retains event-after-receive records instead of failing the entire multi-year
+archive. Default archive behavior stays strict. Session certification rejects unresolved
+inversions involving that session; no arbitrary skew tolerance or timestamp repair.
+Real NQZ0 selection: 304 Definition / 2,835 Status rows for 2020; 182 / 968 later
+2030-identity rows excluded with explicit counts and original whole-member hashes.
+
+CME SER-8788 section 5 announced removal of 15:15–15:30 CT halt effective 2021-06-28.
+Optional historical NQ session QA recognizes 16:15–16:30 America/New_York break only
+for weekdays from 2020-01-01 before that effective date, with actual scheduled N/Y
+boundary evidence. Unscheduled/unknown interior states, missing break endpoints and
+post-removal pauses still fail. Default continuous-session policy stays available.
+Existing experiment continuity requirements, frozen protocol bytes, manifests and
+sample selections are unchanged. This does not yet wire a new calendar into assess().
+
+Rerun candidate-map diagnostics: 2,192 dates (2020–2023 development, 2024–2025 validation;
+no holdout dates purchased). 1,334 preliminary session passes versus 1,025 previously;
+1,213 have every expected regular-session minute outside the evidenced historical break.
+858 UNKNOWN: 697 missing scheduled endpoints (includes weekends/holidays), 155 other
+nontrading/unknown interior states, six unresolved clock-ordering sessions. These are
+NOT final eligible-day counts; vendor condition, per-session source checks and proposed
+mapping registration still apply. Status-clock anomalies remain preserved, not explained
+causally by generic provider documentation. No price fields used in these diagnostics.
+
+Next: finish session/calendar evidence and source-QA integration, explicitly register
+outcome-independent contract/day mapping, then evaluate frozen experiment eligibility.
+Do not select favorable dates, reinterpret missing bars as closures or erase QA exposure.
+No operator action needed. No PR116/117 changes, remote publication or merge.
+
+Sources consulted:
+- https://databento.com/docs/conventions/common-fields-enums-types (timestamps and index timestamp)
+- https://databento.com/docs/schemas/status (action/reason/trading event enums)
+- https://www.cmegroup.com/notices/ser/2021/06/SER-8788.pdf (section 5)
+
+---
+
+# Broad source readiness checkpoint
+
+Implemented optional instrument-ID selection in the existing reference archive reader.
+Default remains strict. Opt-in preserves whole-file hashes and original bytes, reports
+excluded identities/counts, requires selected identity present, rejects overlapping
+receive-time spans, and retains schema/publisher/symbol/time checks. It does not yet
+change assess() or authorize a multi-contract manifest. 223 focused research tests PASS,
+including two new identity tests; no full GUI regression rerun for this bounded change.
+
+Real Definition NQZ0 selection succeeds: instrument 16337 (2020) separated from
+42005663 (2030). Real Status selection remains BLOCKED by event-after-receive validation.
+Across outright Status files, 145 rows in six files have positive event-minus-receive,
+maximum 2,149,622,490 ns (~2.15 seconds). Cause unknown; no tolerance introduced.
+
+Candidate-map audit covers 2,192 calendar dates in 2020–2025: development 2020–2023,
+validation 2024–2025; no frozen holdout dates are in this purchase. Mapping remains
+PROPOSED_NOT_FROZEN. Identity selected by intended expiry year, instrument ID and publisher.
+1,025 candidate regular sessions pass the existing endpoint/interior-state check;
+928 of those have every minute timestamp in the assumed regular interval.
+1,167 remain UNKNOWN (697 missing endpoints, 470 interior nontrading/unknown states).
+626 of UNKNOWN dates are Saturdays/Sundays, but closures are not inferred from silence.
+1,016 of the 1,025 have available vendor conditions across all source UTC dates.
+These counts are diagnostics, NOT accepted eligible-day counts: this pass does not
+apply the full metadata validator, which still rejects some provider timestamps.
+
+NQH0 interior-status inspection shows recurring 16:15 and 16:29:30 NY nontrading
+records with reason=1, plus other states. This demonstrates that assuming a continuous
+18:00–17:00 session would overexclude older dates; schedule/interruptions must be modeled
+from appropriate evidence, not deleted as noise. No calendar rule changed here.
+
+No price/volume values analyzed; timestamps and metadata only. No FVG events, outcomes,
+statistical inference, strategy claims or holdout outputs. Prior source QA already touched
+these files; structural QA does not establish untouched validation. No corpus-wide
+research manifest was created. Source files and frozen protocols unchanged.
+
+Next: verify provider timestamp semantics and distinguish known scheduled interruptions
+from genuine unknown/halt periods; implement bounded calendar intervals without relaxing
+required event/outcome continuity. Register the outcome-independent contract/day mapping
+before computing new results. Current sample cannot yet be described as research-ready.
+No user action, data purchase, account access, PR modification or publication required.
+
+Git: feature/research-acquisition-workflow-v0 at 79fdc92133c291240ee01f5a53c51ca660623656,
+uncommitted cumulative acquisition timestamp fixes plus metadata selection change.
+Earlier local work preserved; recovery includes cumulative patch and complete history.
+
+---
+
+# Authorized acquisition handoff
+
+Operator returned authenticated estimates: OHLCV-1m 11.189442723989 USD,
+definition 0.045257851481, status 0.032489150763; total 11.267189726233.
+Operator authorized the three jobs with a refreshed estimated-cost ceiling of $12,
+acknowledging this is not a final billing guarantee. Standalone launcher uses only
+existing quote workspace; --acquire submits once per durable ledger, --collect
+never purchases. No agent account access, purchase, research exposure, or publication.
+Provider nanosecond compatibility also applied to exact job-query/reconciliation
+comparisons. Existing protocols and plan unchanged. Six synthetic launcher scenarios
+pass with network forbidden. Live acquisition outcome remains pending workstation.
+
+# Quote compatibility correction — 2026-12-06 America/Denver
+
+Uncommitted correction over `79fdc92`: operator quote stopped on provider coverage
+`2010-06-06T00:00:00.000000000Z`. Acquisition-only exact integer-nanosecond
+parser avoids Python 3.10 fractional parsing limitations, retains raw provider
+coverage receipts and leaves research timestamp semantics and protocols unchanged.
+220 focused research tests PASS (45 acquisition), including emulated older-parser behavior and 1 ns
+coverage-shortfall rejection. No real Python 3.10 runtime available here; live quote
+still awaits operator rerun. No purchase/account access/publication or merge.
+Corrected standalone quote-only launcher reuses the same NEW workspace safely.
+
+# Active checkpoint — acquisition workflow (2026-12-06 America/Denver)
+
+Local `feature/research-acquisition-workflow-v0`, based on `4374b20`; read
+[acquisition workflow](RESEARCH_ACQUISITION_WORKFLOW_V1.md). Saved three-schema plans,
+quote/approval binding, conservative paid-job retry handling, verified resumable collection
+and private source receipts now extend the existing engine/kit. No account, purchase, new
+data or holdout was accessed; provider interface verified against public docs/source only.
+Verification: 210 focused tests and 1,542 full tests PASS across 135 isolated modules;
+zero failures/errors/skips. Synthetic provider/transport tests only; no paid/live validation.
+Next narrow external check: an explicitly authorized workstation quote, then budget review.
+No repeated GUI/operator tests. Broader source coverage/day-map registration still precedes
+outcomes. Original frozen protocols, previous pilot findings and PR116/117 preserved.
+No remote publication or merge. Historical handoffs below retain their original evidence.
+
+# Active checkpoint — pilot metadata integration (2026-12-06)
+
+Local `feature/research-metadata-qa-v0`, based on `5c7d781`; read
+[reference QA and pilot evidence](RESEARCH_METADATA_QA_V1.md). Actual uploaded NQH4
+OHLCV/Definition/Status verified; five pilot dates pass existing calendar/coverage QA.
+Source validation is now repeatable through the offline metadata command and local kit.
+Central exposure ledger includes all five QA dates. Original frozen definitions unchanged.
+Verification: 175 focused and 1,507 full tests PASS (134 isolated modules; zero failures/errors/skips).
+First descriptive R001 run reproduced: 14 events, four matched cases/one unmatched;
+R1 withheld and R3 insufficient, no edge/holdout/strategy conclusion. Operator supplied
+private-use licensing clarification; historical local-only receipt text remains immutable.
+
+Next: broader sample contract/day/metadata coverage and cost before acquisition; avoid
+repeat operator deployment, UI tests or joint R1 inference work. No purchase, publication,
+merge, account access or PR116/117 change. Original recovery and source archives preserved.
+Earlier checkpoints below are historical; do not revive resolved pilot blockers.
+
+# Active handoff — Dispatch 009 (2026-12-03)
+
+Current local branch `feature/research-statistical-v1-1`, based on Dispatch 006
+`12358b3855891904f302a1712749a05e0c1189d3`. Read
+[statistical conformance](RESEARCH_R001_STATISTICAL_V1_1.md) and
+[local pilot QA](RESEARCH_LOCAL_PILOT_QA_V1.md). Immutable v1.0 plus additive frozen v1.1;
+R1 nominal inference always withheld. Do not revive joint R1 inference as a prerequisite.
+Local pilot acquired; user-reported archive/manifest checks pass, but engine QA on licensed
+source is pending workstation execution. One isolated standard-library kit handles it; no
+Cockpit checkout change, raw-data upload or repeated operator acceptance needed.
+
+Preserve prior history and recovery. No remote publication, PR116/117 modification, merge,
+purchase, restricted account use, holdout exposure or trading-rule adoption. Detailed
+validation and recovery receipts accompany this checkpoint. Next: receive no-price local
+QA report, resolve source coverage/calendar/contract mapping, then registered descriptive
+research subject to licensing and exposure boundaries. Annual/sensitivity interpretation
+remains explicitly reviewed, not automatically promoted.
+
+Earlier handoffs below are historical and do not override this checkpoint.
+
+# Active handoff — Dispatch 006 (2026-12-03)
+
+Read the leading [PROJECT_STATE.md](PROJECT_STATE.md) checkpoint and
+[RESEARCH_R001_FROZEN_V1.md](RESEARCH_R001_FROZEN_V1.md). Current local branch:
+`feature/research-r001-frozen-v1`, preserving ed93440 and d89d8bb history. Frozen R001
+supersedes exploratory conventions; original files and checksum manifest are bundled.
+115 focused / 1,447 full tests pass; public QA is not empirical experiment evidence.
+
+Next authorized engineering frontier: licensed source ingestion/QA and reproducible
+execution under existing protocol, with unresolved inference choices escalated to
+Methodology before confirmatory interpretation. Use [acquisition procedure](RESEARCH_DATA_ACQUISITION_V1.md).
+No user-data, UI/schema/trading changes or repeat manual acceptance. No publication,
+purchase, restricted account access or merge authorized. Preserve #116/#117 and old
+workspaces. Complete-history archive and patch are the recovery mechanism; scratch
+alone is not durable. Do not request remote publication merely for backup convenience.
+
+# Active handoff — Dispatch 004 (2026-12-03)
+
+Read the leading [PROJECT_STATE.md](PROJECT_STATE.md) checkpoint and
+[RESEARCH_R001_INTEGRATION_V0.md](RESEARCH_R001_INTEGRATION_V0.md).
+Local branch `feature/research-fvg-data-v0` preserves d89d8bb as its parent checkpoint.
+R001 references recovered; research inventory and offline provider adapter implemented.
+No real data, statistical effect, adopted rule, new DB, UI expansion or execution permission.
+Next: authorized source pilot and frozen Methodology comparison contract. Keep original
+raw/ingestion/result artifacts; preserve explicit uncertainty, calendar and contract provenance.
+No repetitive operator acceptance needed. #116/#117 remain untouched draft/unmerged.
+Remote preservation still requires authorization; the cumulative bundle/patch is the recovery path.
+
+# Active handoff — Directive 002 (2026-12-03)
+
+Read the leading checkpoint in [PROJECT_STATE.md](PROJECT_STATE.md) first. It reconciles
+verified main `0a10928`, draft/unmerged #116/#117, historical operator acceptance and Trial B
+limits. Current local work is `feature/research-reproducibility-v0`, based on main.
+No existing draft or user data is modified. Schema 53 / Alpha 0.7 unchanged.
+
+The current frontier is empirical research and narrow workflow utility, with routine
+engineering delegated. Follow [RESEARCH_REPRODUCIBILITY_V0.md](RESEARCH_REPRODUCIBILITY_V0.md)
+for implemented contracts and the next Methodology / Design-Roadmap boundary. Historical
+frontier statements below are not current priorities. Existing source precedence applies.
+
+Use focused source/requirements/tests by default; escalate to applicable architecture,
+persistence, provenance, safety, definition and supersession records for cross-owner or
+contract changes and conflicts. Run focused tests during work, affected subsystem tests
+at integration, full regression at acceptance/merge boundaries or earlier for high risk.
+Prefer automated numerical/behavioral/interface checks. Manual acceptance targets actual
+interpretation, usability or unavailable real-environment behavior; never invent a PASS.
+This updates the older blanket manual-check/small-slice wording below under Directive 002.
+
+Completion reports give implemented behavior, executed evidence/limits, operator acceptance,
+canonical documentation/roadmap changes, exact Git state and next checkpoint. Preserve
+explicit publication and merge boundaries. No artificial repeat smoke campaign is required.
+
+## Historical handoff below
+
 # ICT Trading Cockpit — Handoff Protocol
+
+## Current checkpoint — bounded manual Replay reference
+
+`feature/replay-reference-v0` is based on main `0a10928b3200490848816f1653920446b31db250`. Implements the Design & Roadmap-authorized Trial B prerequisite only: one manual forward reference command within the original 18:00 New York futures day, an atomic administrative receipt/shared-context capture, preserved launch/evidence ownership and a persistent Replay-only qualification hold. No SQL/schema migration (53), Trade Plan Alpha 0.7 change or adopted strategy. Draft documentation PR #116 remains independent and unmerged; its content is not silently incorporated.
+
+Validation: **187 distinct focused automated cases PASS**, zero failures/errors/skips in final JUnit records: 163 adjacent regressions across 15 isolated module processes, 20 new Replay cases, and four smoke-document cases. Final new module: 20 PASS in 43.31s. A final affected subset (new tests, smoke document, quiet composition, journey) passed 33 in 114.87s; overlap is not counted twice. Python 3.12.14 / PySide6 6.12.0 / pytest 9.1.1 offscreen. Native Watch inspected at 1120×800 and the reference editor inspected separately. Existing dense Watch content still scrolls/clips at narrow widths; no final layout approval is claimed. New-module Python 3.10 grammar and diff checks passed. Earlier two new-test assertion failures were corrected (Qt deferred-deletion inspection and uppercase display expectation); no remaining failures. Full suite was not rerun; the historical 1,332-pass main gate retains its original scope.
+
+Operator **371–373 PASS**, reported 2026-11-03 against published implementation `ef7914d8819380ee94c0cdab4300b7276a2d8009`, draft PR #117. This accepts the bounded guide behavior, not strategy validity or complete workflow readiness. No additional TradingView coordination details were supplied. This acceptance update changes documentation/roadmap only; the 187-case developer result is retained, not rerun. Prior smoke text/results are byte-for-byte preserved. Help → Development roadmap now identifies this prerequisite and the remaining manual-first Trial B rehearsal, without claiming TDA/Watch are fit for intended use.
+
+PR #117 remains draft, targeting main and unmerged; merge is not authorized. The older `feature/study-review-question-capture-v0` checkout is preserved. No material deviation from the approved specification; no additional design decision is required. Known limits: no interactive requalification, safe downgrade, market-data synchronization, automatic observation or complete Watch-to-Study provenance. Next checkpoint is exploratory manual-first NYAM Silver Bullet Trial B—not strategy validation. No repeat prerequisite smoke exercise is requested. Preserve the original broader product mission and outstanding Rev A discovery.
+
+Earlier checkpoint descriptions below are historical and do not override this frontier.
 
 ## Current checkpoint — consolidated main baseline
 
@@ -10,7 +931,7 @@ This final main handoff changes documentation and the bundled Markdown roadmap o
 
 Everyday launch: `python tools/open_cockpit.py --workspace "$HOME/ict-study-workspaces/study-v0"`. Follow `COCKPIT_MAIN_SYNC_GUIDE.md` to preserve local notes and switch to main. Keep the existing workspace; do not recreate, relocate or import it. Default module launch and older trial launchers are not substitutes for this command. Retained trial provenance and existing trading authorization boundaries remain.
 
-**Architectural frontier / next task:** the accepted personal Study/TDA/Watch baseline is consolidated. Continue ordinary use and prioritize observed workflow friction, data continuity, navigation, status feedback and chart-facing efficiency. No new feature is selected or implemented by this handoff; propose a bounded next slice from evidence. Advanced analytics, full investigation lifecycle, chart reconstruction, broad themes and companion-window refinements remain deferred. Help → Development roadmap reflects the completed integration. No consolidation blocker remains; routine-use evidence will guide the next change.
+**Architectural frontier / next task:** detailed Rev A analytical discovery and progressive synthesis: how HTF observations contribute to W5/W6 weekly outlook and conditional scenarios. Rev A remains an evidence-informed candidate process, not an adopted Trade Plan. See [discovery checkpoint](DECISIONS.md#2026-11-01--trading-process-discovery-checkpoint-v1) for W0–W7, evidence classifications and unresolved mechanisms. The earlier unavailable amendments are reconstructed from recorded approvals on verified main `0a10928`, not recovered from a patch. Current scope is documentation-only editing; no commit/publication, merge, product/schema change or trading-rule adoption is authorized. Historical acceptance remains valid within scope; complete TDA/Watch/integrated-loop functional and experiential readiness is not established. No repeat smoke exercise is requested.
 
 Earlier checkpoints below are historical and do not override this merged-main state.
 
@@ -37,7 +958,7 @@ A new development chat should read these documents in this order:
 7. **Relevant code/tests** — Git is authoritative for what is actually implemented.
 8. **Historical source material** — consult only when clarification is still needed after the canonical package.
 
-For UX work, also read **`UX_DESIGN_TOUCHSTONES.md`** and **`WORKSPACE_PARITY.md`** before proposing a layout. They preserve the compact design motifs and the four-pane TradingView-to-TDA positional mapping that broad architecture summaries can otherwise flatten.
+For UX work, also read **`UX_DESIGN_TOUCHSTONES.md`** and **`WORKSPACE_PARITY.md`** before proposing a layout. They preserve the compact design motifs and configurable TradingView-to-TDA positional parity (including four-pane examples) that broad architecture summaries can otherwise flatten.
 
 Do **not** infer current priority from the recency, detail, or enthusiasm of an older feature discussion. First check whether that idea was later implemented, refined, deferred, or superseded.
 

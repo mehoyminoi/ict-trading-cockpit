@@ -1,3 +1,4 @@
+from ict_cockpit.gui.chart_image_dialog import ChartImageDialog
 from ict_cockpit.media.workspace_paths import resolve_study_image
 from pathlib import Path
 
@@ -6,8 +7,6 @@ from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import (
     QApplication,
     QDialog,
-    QDialogButtonBox,
-    QScrollArea,
     QHBoxLayout,
     QLabel,
     QListWidget,
@@ -232,22 +231,7 @@ class StudyFindReviewWidget(QWidget):
         # Make the viewer a child dialog of the active containing window instead.
         if self.full_size_viewer is not None:
             self.full_size_viewer.close()
-        viewer = QDialog(self.window())
-        viewer.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-        viewer.setWindowModality(Qt.WindowModality.WindowModal)
-        viewer.setWindowTitle(Path(self.image_paths[row]).name)
-        layout = QVBoxLayout(viewer)
-        scroll = QScrollArea(viewer)
-        chart = QLabel()
-        chart.setPixmap(pixmap)
-        chart.resize(pixmap.size())
-        scroll.setWidget(chart)
-        scroll.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        layout.addWidget(scroll)
-        buttons = QDialogButtonBox(QDialogButtonBox.StandardButton.Close, parent=viewer)
-        buttons.rejected.connect(viewer.reject)
-        layout.addWidget(buttons)
-        viewer.resize(min(pixmap.width() + 48, 1400), min(pixmap.height() + 100, 900))
+        viewer = ChartImageDialog(pixmap, Path(self.image_paths[row]).name, self.window())
 
         def released(_result):
             if self.full_size_viewer is viewer:

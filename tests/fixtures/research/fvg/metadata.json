@@ -1,0 +1,11 @@
+{
+  "instrument": "NQ",
+  "contract": "NQH24",
+  "adjustment": "unadjusted",
+  "source": "SYNTHETIC",
+  "retrieved_at": "2026-12-03T00:00:00Z",
+  "timestamp_semantics": "bar_open",
+  "interval_seconds": 300,
+  "price_unit": "index_points",
+  "coverage_note": "INVENTED"
+}

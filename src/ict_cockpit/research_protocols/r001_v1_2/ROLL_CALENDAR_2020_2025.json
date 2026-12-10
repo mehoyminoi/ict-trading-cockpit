@@ -1,0 +1,218 @@
+[
+  {
+    "year": 2020,
+    "quarter_month": 3,
+    "contract_code": "H",
+    "third_friday": "2020-03-20",
+    "roll_monday": "2020-03-16",
+    "new_lead_contract": "NQM20",
+    "expiring_contract": "NQH20"
+  },
+  {
+    "year": 2020,
+    "quarter_month": 6,
+    "contract_code": "M",
+    "third_friday": "2020-06-19",
+    "roll_monday": "2020-06-15",
+    "new_lead_contract": "NQU20",
+    "expiring_contract": "NQM20"
+  },
+  {
+    "year": 2020,
+    "quarter_month": 9,
+    "contract_code": "U",
+    "third_friday": "2020-09-18",
+    "roll_monday": "2020-09-14",
+    "new_lead_contract": "NQZ20",
+    "expiring_contract": "NQU20"
+  },
+  {
+    "year": 2020,
+    "quarter_month": 12,
+    "contract_code": "Z",
+    "third_friday": "2020-12-18",
+    "roll_monday": "2020-12-14",
+    "new_lead_contract": "NQH21",
+    "expiring_contract": "NQZ20"
+  },
+  {
+    "year": 2021,
+    "quarter_month": 3,
+    "contract_code": "H",
+    "third_friday": "2021-03-19",
+    "roll_monday": "2021-03-15",
+    "new_lead_contract": "NQM21",
+    "expiring_contract": "NQH21"
+  },
+  {
+    "year": 2021,
+    "quarter_month": 6,
+    "contract_code": "M",
+    "third_friday": "2021-06-18",
+    "roll_monday": "2021-06-14",
+    "new_lead_contract": "NQU21",
+    "expiring_contract": "NQM21"
+  },
+  {
+    "year": 2021,
+    "quarter_month": 9,
+    "contract_code": "U",
+    "third_friday": "2021-09-17",
+    "roll_monday": "2021-09-13",
+    "new_lead_contract": "NQZ21",
+    "expiring_contract": "NQU21"
+  },
+  {
+    "year": 2021,
+    "quarter_month": 12,
+    "contract_code": "Z",
+    "third_friday": "2021-12-17",
+    "roll_monday": "2021-12-13",
+    "new_lead_contract": "NQH22",
+    "expiring_contract": "NQZ21"
+  },
+  {
+    "year": 2022,
+    "quarter_month": 3,
+    "contract_code": "H",
+    "third_friday": "2022-03-18",
+    "roll_monday": "2022-03-14",
+    "new_lead_contract": "NQM22",
+    "expiring_contract": "NQH22"
+  },
+  {
+    "year": 2022,
+    "quarter_month": 6,
+    "contract_code": "M",
+    "third_friday": "2022-06-17",
+    "roll_monday": "2022-06-13",
+    "new_lead_contract": "NQU22",
+    "expiring_contract": "NQM22"
+  },
+  {
+    "year": 2022,
+    "quarter_month": 9,
+    "contract_code": "U",
+    "third_friday": "2022-09-16",
+    "roll_monday": "2022-09-12",
+    "new_lead_contract": "NQZ22",
+    "expiring_contract": "NQU22"
+  },
+  {
+    "year": 2022,
+    "quarter_month": 12,
+    "contract_code": "Z",
+    "third_friday": "2022-12-16",
+    "roll_monday": "2022-12-12",
+    "new_lead_contract": "NQH23",
+    "expiring_contract": "NQZ22"
+  },
+  {
+    "year": 2023,
+    "quarter_month": 3,
+    "contract_code": "H",
+    "third_friday": "2023-03-17",
+    "roll_monday": "2023-03-13",
+    "new_lead_contract": "NQM23",
+    "expiring_contract": "NQH23"
+  },
+  {
+    "year": 2023,
+    "quarter_month": 6,
+    "contract_code": "M",
+    "third_friday": "2023-06-16",
+    "roll_monday": "2023-06-12",
+    "new_lead_contract": "NQU23",
+    "expiring_contract": "NQM23"
+  },
+  {
+    "year": 2023,
+    "quarter_month": 9,
+    "contract_code": "U",
+    "third_friday": "2023-09-15",
+    "roll_monday": "2023-09-11",
+    "new_lead_contract": "NQZ23",
+    "expiring_contract": "NQU23"
+  },
+  {
+    "year": 2023,
+    "quarter_month": 12,
+    "contract_code": "Z",
+    "third_friday": "2023-12-15",
+    "roll_monday": "2023-12-11",
+    "new_lead_contract": "NQH24",
+    "expiring_contract": "NQZ23"
+  },
+  {
+    "year": 2024,
+    "quarter_month": 3,
+    "contract_code": "H",
+    "third_friday": "2024-03-15",
+    "roll_monday": "2024-03-11",
+    "new_lead_contract": "NQM24",
+    "expiring_contract": "NQH24"
+  },
+  {
+    "year": 2024,
+    "quarter_month": 6,
+    "contract_code": "M",
+    "third_friday": "2024-06-21",
+    "roll_monday": "2024-06-17",
+    "new_lead_contract": "NQU24",
+    "expiring_contract": "NQM24"
+  },
+  {
+    "year": 2024,
+    "quarter_month": 9,
+    "contract_code": "U",
+    "third_friday": "2024-09-20",
+    "roll_monday": "2024-09-16",
+    "new_lead_contract": "NQZ24",
+    "expiring_contract": "NQU24"
+  },
+  {
+    "year": 2024,
+    "quarter_month": 12,
+    "contract_code": "Z",
+    "third_friday": "2024-12-20",
+    "roll_monday": "2024-12-16",
+    "new_lead_contract": "NQH25",
+    "expiring_contract": "NQZ24"
+  },
+  {
+    "year": 2025,
+    "quarter_month": 3,
+    "contract_code": "H",
+    "third_friday": "2025-03-21",
+    "roll_monday": "2025-03-17",
+    "new_lead_contract": "NQM25",
+    "expiring_contract": "NQH25"
+  },
+  {
+    "year": 2025,
+    "quarter_month": 6,
+    "contract_code": "M",
+    "third_friday": "2025-06-20",
+    "roll_monday": "2025-06-16",
+    "new_lead_contract": "NQU25",
+    "expiring_contract": "NQM25"
+  },
+  {
+    "year": 2025,
+    "quarter_month": 9,
+    "contract_code": "U",
+    "third_friday": "2025-09-19",
+    "roll_monday": "2025-09-15",
+    "new_lead_contract": "NQZ25",
+    "expiring_contract": "NQU25"
+  },
+  {
+    "year": 2025,
+    "quarter_month": 12,
+    "contract_code": "Z",
+    "third_friday": "2025-12-19",
+    "roll_monday": "2025-12-15",
+    "new_lead_contract": "NQH26",
+    "expiring_contract": "NQZ25"
+  }
+]

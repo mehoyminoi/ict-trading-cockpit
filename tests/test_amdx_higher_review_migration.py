@@ -47,7 +47,7 @@ c.close()
     if injected:
         c.set_authorizer(lambda action,a,b,*_:sqlite3.SQLITE_DENY if action==sqlite3.SQLITE_PRAGMA and a=='user_version' and b=='53' else sqlite3.SQLITE_OK)
         with pytest.raises(sqlite3.DatabaseError):initialize_schema(c)
-        c.set_authorizer(None)
+        c.set_authorizer(lambda *_: sqlite3.SQLITE_OK)
         assert c.execute('PRAGMA user_version').fetchone()[0]==45
         assert {name:c.execute('SELECT * FROM '+name).fetchall() for name in names}==before
     initialize_schema(c)

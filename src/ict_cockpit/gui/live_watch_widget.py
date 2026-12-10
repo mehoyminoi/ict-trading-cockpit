@@ -1,4 +1,4 @@
-from PySide6.QtCore import Signal
+from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QLineEdit,
     QListWidget,
+    QListView,
     QPushButton,
     QVBoxLayout,
     QWidget,
@@ -112,7 +113,13 @@ class LiveWatchWidget(QWidget):
         self.qt_stack_watch_label = QLabel("QT stack watch · No repeated raw-quarter alignment")
         self.qt_stack_watch_label.setWordWrap(True)
         self.watch_points_list = QListWidget()
-        self.watch_points_list.setMaximumHeight(145)
+        self.watch_points_list.setWordWrap(True)
+        self.watch_points_list.setTextElideMode(Qt.TextElideMode.ElideNone)
+        self.watch_points_list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.watch_points_list.setResizeMode(QListView.ResizeMode.Adjust)
+        self.watch_points_list.setSpacing(5)
+        self.watch_points_list.setMinimumHeight(145)
+        self.watch_points_list.setMaximumHeight(220)
         tda_layout.addWidget(tda_heading)
         tda_layout.addWidget(self.tda_summary_label)
         tda_layout.addWidget(self.qt_summary_label)
@@ -168,6 +175,8 @@ class LiveWatchWidget(QWidget):
         risk_heading.setStyleSheet("font-weight: 600;")
         self.risk_instrument_label = QLabel("Instrument / account context: inherited when configured")
         self.risk_stop_label = QLabel("Model stop rule: see setup candidate")
+        self.risk_instrument_label.setWordWrap(True)
+        self.risk_stop_label.setWordWrap(True)
         self.risk_status_label = QLabel()
         self.risk_status_label.setWordWrap(True)
         risk_layout.addWidget(risk_heading)
@@ -221,8 +230,8 @@ class LiveWatchWidget(QWidget):
         dashboard.setContentsMargins(0, 0, 0, 0)
         dashboard.setHorizontalSpacing(8)
         dashboard.setVerticalSpacing(8)
-        dashboard.addWidget(self.tda_frame, 0, 0, 2, 1)
-        dashboard.addWidget(self.authorization_frame, 0, 1)
+        dashboard.addWidget(self.tda_frame, 0, 0, 1, 2)
+        dashboard.addWidget(self.authorization_frame, 1, 0)
         dashboard.addWidget(self.risk_frame, 1, 1)
         dashboard.setColumnStretch(0, 3)
         dashboard.setColumnStretch(1, 2)
@@ -289,7 +298,9 @@ class LiveWatchWidget(QWidget):
         self.evidence_list.clear()
         for item in reversed(evidence[-12:]):
             time_text = item.created_at[11:19] if len(item.created_at) >= 19 else item.created_at
-            if item.kind is RunEvidenceKind.THESIS_STATE:
+            if "manual_replay_reference_receipt_v1" in item.market_time_context:
+                text = f"{time_text} · Administrative · {item.note}"
+            elif item.kind is RunEvidenceKind.THESIS_STATE:
                 detail = item.thesis_state.value + (f" — {item.note}" if item.note else "")
                 text = f"{time_text} · Thesis: {detail}"
             else:
@@ -365,10 +376,16 @@ class LiveWatchWidget(QWidget):
         )
         self._load_tda_context(tda_session, blueprint)
         self._render_authorization_gates(trading_run)
+        if trading_run.replay_qualification_withheld:
+            from ict_cockpit.analysis.replay_reference import FRESHNESS_MESSAGE
+            self.authorization_summary_label.setText(FRESHNESS_MESSAGE)
         if trading_run.setup_candidates:
             self._render_candidates(trading_run.setup_candidates, tda_session, trading_run)
         else:
             self._render_base_policy(trading_run.entry_condition_states, trading_run.watch_point_states, tda_session)
+        if trading_run.replay_qualification_withheld:
+            self.readiness_count_label.setText("Retained criteria · not revalidated at current Replay reference")
+            self.readiness_status_label.setText(FRESHNESS_MESSAGE)
 
     def _render_authorization_gates(self, trading_run: TradingRun) -> None:
         self._clear_layout(self.authorization_layout)
@@ -432,10 +449,9 @@ class LiveWatchWidget(QWidget):
         if not populated:
             self.watch_points_list.addItem("○ No TDA synthesis observations recorded")
         for station_id, observation in populated:
-            compact = observation.replace("\n", " ")
-            if len(compact) > 180:
-                compact = compact[:177] + "..."
-            self.watch_points_list.addItem(f"○ {station_names.get(station_id, station_id)} · {compact}")
+            self.watch_points_list.addItem(
+                f"○ {station_names.get(station_id, station_id)}\n{observation}"
+            )
 
     def _render_candidates(self, candidates: list[SetupCandidate], tda_session: TDAStationSession | None, trading_run: TradingRun | None) -> None:
         self._clear_layout(self.criteria_layout)
@@ -603,7 +619,10 @@ class LiveWatchWidget(QWidget):
         required = snapshot.get("required_entry_count")
         if criteria:
             satisfied = sum(candidate.entry_condition_states.get(str(item.get("id", "")), False) for item in criteria)
-            layout.addWidget(QLabel(f"Setup readiness: {satisfied}/{len(criteria)} · required {required}/{len(criteria)}"))
+            layout.addWidget(QLabel(
+                f"Retained assessment: {satisfied}/{len(criteria)} · not revalidated"
+                if trading_run and trading_run.replay_qualification_withheld else
+                f"Setup readiness: {satisfied}/{len(criteria)} · required {required}/{len(criteria)}"))
             for item in criteria:
                 criterion_id = str(item.get("id", ""))
                 checkbox = QCheckBox(str(item.get("name", criterion_id)))
