@@ -559,3 +559,23 @@ See PROJECT_STATE.md for exact refs and RESEARCH_REPRODUCIBILITY_V0.md for bound
 ## 2026-11-02 — Replay reference progression refinement
 
 Historical/deterministic Replay time remains the rule. The formerly fixed current reference now has an explicitly authorized manual forward command; immutable original launch time is not repurposed. Clock movement alone cannot promote retained criteria to Authorized. Administrative reference receipts are distinct from observed market evidence, even though the compatible evidence envelope is reused with a versioned discriminator. No automatic synchronization, interval-observation inference, requalification, cross-day continuation or trading-rule adoption follows. Implemented on `feature/replay-reference-v0`; operator 371–373 pending. See [REPLAY_REFERENCE_V0.md](REPLAY_REFERENCE_V0.md). Earlier main integration acceptance does not establish complete Trial B or TDA/Watch usability.
+
+## 2026-11-01 — Design preservation and discovery clarification
+
+See the [discovery checkpoint](DECISIONS.md#2026-11-01--trading-process-discovery-checkpoint-v1) and preceding reconstructed design-preservation checkpoint.
+
+| Earlier interpretation or ambiguity | Current clarification | Status |
+| --- | --- | --- |
+| 16:9/majority-screen target or four-pane example fixes mature geometry | Responsive shared-monitor operation and revision-defined chart/deck parity govern; dimensions, timeframes and equipment remain examples | Superseded constraint; parity retained |
+| Operational presentation can follow content as cosmetic polish | Guidance, hierarchy, feedback, keyboard access and low effort are functional readiness requirements | Clarified |
+| Carry-forward is only nearby records or new forms | Progressively assemble recorded information into usable conclusions while preserving operator authority and provenance | Accepted intent; mechanisms open |
+| Weekly work is only implicit HTF context | Weekly Preparation includes optional continuity, chart preparation and manual news verification; W0–W7 are proposed responsibilities | Direction accepted; procedures/adoption unresolved |
+| Indicators are undifferentiated later enhancements | Purpose-built analytical assistance is high priority after Rev A process definition | Sequencing refined; specific indicators unapproved |
+| Revision/status labels can also imply authorization | Identity, revision, lifecycle, authorization scope and lineage are distinct; stable/candidate coexistence remains | Clarified; lifecycle mechanics unresolved |
+| Procedural completion proves a correct prediction | Completed assessment can yield uncertain/conflicting findings; unresolved work remains visible | Clarified; completion criteria explicit |
+| Attention cues invite entry; H3a/H3b prove a benefit | Cues invite inspection, not trading; divided-attention and decision-time-context hypotheses remain separate | Design direction / research hypotheses |
+| Candidate news preference enables a restriction or exception | No adopted policy, windows, existing-position effect or event whitelist follows from discovery | Candidate only |
+| Structured homework establishes effectiveness or ordinary adherence | Named historical artifacts and self-report motivate research, without causal/statistical conclusions | Evidence limits preserved |
+| Consolidation and synthetic journey imply routine TDA/Watch readiness | Technical/bounded acceptance remains; full functional and experiential readiness is unestablished | Readiness interpretation corrected; results unchanged |
+
+The earlier unpublished amendments are reconstructed from recorded approvals, not recovered as a patch. Original decision entries, source precedence and implementation acceptance remain intact. No schema, new status enumeration, automated inference or trading permission is adopted.
